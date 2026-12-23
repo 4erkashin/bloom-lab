@@ -1,0 +1,26 @@
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  padding: 0;
+  color: var(--quiet-text);
+  font-weight: normal;
+}
+
+.table tbody {
+  border-top: 1px solid var(--border);
+}
+
+.table tbody th {
+  padding: 0.75rem 0 0;
+}
+
+.table td {
+  padding: 0.25rem 0 0.75rem;
+}
