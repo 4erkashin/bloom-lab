@@ -1,0 +1,43 @@
+name: Comment as the agent
+run-name: Comment on pull request ${{ inputs.pull_request }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        required: true
+        type: number
+      reply_to:
+        description: Review comment to answer
+        type: string
+      body:
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    steps:
+      - id: agent
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AGENT_CLIENT_ID }}
+          private-key: ${{ secrets.AGENT_PRIVATE_KEY }}
+          permission-pull-requests: write
+
+      - if: inputs.reply_to
+        run: gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST/comments/$REPLY_TO/replies" --raw-field body="$BODY"
+        env:
+          GH_TOKEN: ${{ steps.agent.outputs.token }}
+          PULL_REQUEST: ${{ inputs.pull_request }}
+          REPLY_TO: ${{ inputs.reply_to }}
+          BODY: ${{ inputs.body }}
+
+      - if: ${{ !inputs.reply_to }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST/comments" --raw-field body="$BODY"
+        env:
+          GH_TOKEN: ${{ steps.agent.outputs.token }}
+          PULL_REQUEST: ${{ inputs.pull_request }}
+          BODY: ${{ inputs.body }}
