@@ -9,7 +9,8 @@
     "typecheck": "next typegen && tsc --build . scripts",
     "build": "next build",
     "start": "next start",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "measure": "node scripts/measure.ts"
   },
   "dependencies": {
     "next": "16.5.2",

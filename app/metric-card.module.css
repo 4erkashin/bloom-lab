@@ -1,0 +1,52 @@
+.card {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--quiet-text);
+  font-size: 0.875rem;
+}
+
+.card strong {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.chart {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.bar {
+  flex: 1;
+  max-width: 1.5rem;
+  border-radius: 4px 4px 0 0;
+  background: var(--quiet-mark);
+}
+
+.latestBar {
+  composes: bar;
+  background: var(--accent);
+}
+
+.baseline {
+  position: absolute;
+  width: 100%;
+  border-top: 1.5px dashed var(--quiet-text);
+}
