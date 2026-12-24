@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "typecheck": "next typegen && tsc --noEmit",
+    "dev:cloud-sandbox": "node scripts/dev-cloud-sandbox.ts",
+    "typecheck": "next typegen && tsc --build . scripts",
     "build": "next build",
     "start": "next start",
-    "format": "prettier --write .",
-    "preview": "node scripts/preview.ts"
+    "format": "prettier --write ."
   },
   "dependencies": {
     "next": "16.5.2",
