@@ -1,12 +1,8 @@
 ## Pull request descriptions
 
-The diff already shows what changed. Write only what it can't, and leave out any part that is empty:
+Say what the change is and where it fits, in about two short sentences. Add a link or a command if there is something to see. Assume the reader hasn't seen earlier changes, and never write "you".
 
-1. **Why:** the problem, in one or two sentences.
-2. **May look odd:** the lines a reader would ask about. First try to change them so nobody has to ask.
-3. **How to see it:** a preview link or a command.
-
-No file lists and no test reports.
+How it works belongs in the code. If a line would still leave a reviewer stuck, fix the line first, and explain it only if that fails.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
