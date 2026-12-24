@@ -1,23 +1,26 @@
-name: Comment as the agent
-run-name: Comment on pull request ${{ inputs.pull_request }}
+name: Open a pull request as the agent
+run-name: Open ${{ inputs.title }}
 
 on:
   workflow_dispatch:
     inputs:
-      pull_request:
+      branch:
         required: true
-        type: number
-      reply_to:
-        description: Review comment to answer
         type: string
-      body:
+      onto:
+        default: main
+        type: string
+      title:
+        required: true
+        type: string
+      description:
         required: true
         type: string
 
 permissions: {}
 
 jobs:
-  comment:
+  open:
     runs-on: ubuntu-latest
     steps:
       - id: agent
@@ -27,17 +30,11 @@ jobs:
           private-key: ${{ secrets.AGENT_PRIVATE_KEY }}
           permission-pull-requests: write
 
-      - if: inputs.reply_to
-        run: gh api "repos/$GITHUB_REPOSITORY/pulls/$PULL_REQUEST/comments/$REPLY_TO/replies" --raw-field body="$BODY"
+      - run: gh pr create --head "$BRANCH" --base "$ONTO" --title "$TITLE" --body "$DESCRIPTION" --reviewer "$GITHUB_REPOSITORY_OWNER"
         env:
           GH_TOKEN: ${{ steps.agent.outputs.token }}
-          PULL_REQUEST: ${{ inputs.pull_request }}
-          REPLY_TO: ${{ inputs.reply_to }}
-          BODY: ${{ inputs.body }}
-
-      - if: ${{ !inputs.reply_to }}
-        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST/comments" --raw-field body="$BODY"
-        env:
-          GH_TOKEN: ${{ steps.agent.outputs.token }}
-          PULL_REQUEST: ${{ inputs.pull_request }}
-          BODY: ${{ inputs.body }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ inputs.branch }}
+          ONTO: ${{ inputs.onto }}
+          TITLE: ${{ inputs.title }}
+          DESCRIPTION: ${{ inputs.description }}
