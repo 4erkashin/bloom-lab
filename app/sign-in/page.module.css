@@ -1,0 +1,22 @@
+.ways {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ways a {
+  display: block;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--quiet-text);
+  text-decoration: none;
+}
+
+.ways strong {
+  display: block;
+  color: var(--text);
+}

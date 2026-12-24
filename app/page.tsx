@@ -1,3 +1,4 @@
+import Link from "next/link";
 import measured from "@/snapshots.json";
 import { MetricCard } from "./metric-card";
 import { metrics } from "./metrics";
@@ -14,6 +15,9 @@ export default function Home() {
         How fast and how big the codebase is after each change. The dashed line
         is the baseline: “{baseline.title}”. Timings can move by 15% on their
         own.
+      </p>
+      <p>
+        <Link href="/sign-in">Ways to sign in</Link>
       </p>
 
       <div className={styles.metrics}>

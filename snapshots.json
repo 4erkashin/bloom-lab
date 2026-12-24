@@ -1,101 +1,101 @@
 {
   "baseline": {
-    "title": "Show the codebase's speed and size on the home page",
+    "title": "Show the codebase's speed and size on the home page (#7)",
     "linesOfCode": 571,
-    "typeCheckMilliseconds": 385,
-    "buildMilliseconds": 2600,
+    "typeCheckMilliseconds": 812,
+    "buildMilliseconds": 3984,
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Show the codebase's speed and size on the home page",
-    "linesOfCode": 571,
-    "typeCheckMilliseconds": 385,
-    "buildMilliseconds": 2600,
-    "javaScriptDownloadBytes": 137171
+    "title": "List the ways to sign in",
+    "linesOfCode": 675,
+    "typeCheckMilliseconds": 844,
+    "buildMilliseconds": 4216,
+    "javaScriptDownloadBytes": 140895
   },
   "snapshots": [
     {
-      "title": "Show the codebase's speed and size on the home page",
+      "title": "List the ways to sign in",
+      "linesOfCode": 675,
+      "typeCheckMilliseconds": 844,
+      "buildMilliseconds": 4216,
+      "javaScriptDownloadBytes": 140895
+    },
+    {
+      "title": "Show the codebase's speed and size on the home page (#7)",
       "linesOfCode": 571,
-      "typeCheckMilliseconds": 385,
-      "buildMilliseconds": 2600,
+      "typeCheckMilliseconds": 812,
+      "buildMilliseconds": 3984,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Run the dev server in a Vercel Sandbox (#1)",
       "linesOfCode": 162,
-      "typeCheckMilliseconds": 360,
-      "buildMilliseconds": 2530,
+      "typeCheckMilliseconds": 793,
+      "buildMilliseconds": 3836,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Let agents open pull requests under their own name (#17)",
       "linesOfCode": 88,
-      "typeCheckMilliseconds": 336,
-      "buildMilliseconds": 2544,
+      "typeCheckMilliseconds": 724,
+      "buildMilliseconds": 3750,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Find the branch and the files to run in the cloud (#9)",
       "linesOfCode": 88,
-      "typeCheckMilliseconds": 333,
-      "buildMilliseconds": 2543,
+      "typeCheckMilliseconds": 758,
+      "buildMilliseconds": 4120,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Ask agents for shorter, easier to read text (#16)",
       "linesOfCode": 67,
-      "typeCheckMilliseconds": 334,
-      "buildMilliseconds": 2496,
+      "typeCheckMilliseconds": 789,
+      "buildMilliseconds": 4005,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Declare the dev:cloud-sandbox command (#13)",
       "linesOfCode": 67,
-      "typeCheckMilliseconds": 339,
-      "buildMilliseconds": 2540,
+      "typeCheckMilliseconds": 772,
+      "buildMilliseconds": 4034,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Teach agents to verify their changes (#12)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 334,
-      "buildMilliseconds": 2540,
+      "typeCheckMilliseconds": 746,
+      "buildMilliseconds": 3845,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Cut the noise in commits and descriptions (#11)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 341,
-      "buildMilliseconds": 2513,
+      "typeCheckMilliseconds": 738,
+      "buildMilliseconds": 3811,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Format the code with Prettier (#5)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 340,
-      "buildMilliseconds": 2548,
+      "typeCheckMilliseconds": 759,
+      "buildMilliseconds": 3915,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Set up previews (#3)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 340,
-      "buildMilliseconds": 2538,
+      "typeCheckMilliseconds": 756,
+      "buildMilliseconds": 3997,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Let agents comment under their own name (#8)",
       "linesOfCode": 29,
-      "typeCheckMilliseconds": 324,
-      "buildMilliseconds": 2510,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Start with a bare Next.js app",
-      "linesOfCode": 29,
-      "typeCheckMilliseconds": 336,
-      "buildMilliseconds": 2495,
+      "typeCheckMilliseconds": 756,
+      "buildMilliseconds": 4006,
       "javaScriptDownloadBytes": 137171
     }
   ]
