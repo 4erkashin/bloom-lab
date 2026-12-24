@@ -1,8 +1,14 @@
 import { Sandbox } from "@vercel/sandbox";
 import { fetchThroughProxy } from "./proxy.ts";
+import {
+  checkOutPullRequest,
+  devServerPort,
+  installDependencies,
+  startDevServer,
+  waitForDevServer,
+} from "./sandbox-commands.ts";
 
-const devServerPort = 3000;
-const clonedFolder = "bloom-lab";
+const stopAfterMinutes = 45;
 
 export async function startCloudSandbox(pullRequest: string) {
   const sandbox = await Sandbox.getOrCreate({
@@ -13,13 +19,12 @@ export async function startCloudSandbox(pullRequest: string) {
       url: "https://github.com/4erkashin/bloom-lab.git",
     },
     ports: [devServerPort],
-    timeout: convertMinutesToMilliseconds(45),
-    /** Every stop saves a copy of about 1 GB, kept for 30 days by default. */
+    timeout: stopAfterMinutes * 60 * 1000,
     keepLastSnapshots: { count: 1 },
   });
 
   await checkOutPullRequest(sandbox, pullRequest);
-  await run(sandbox, "pnpm", ["install", "--frozen-lockfile"]);
+  await installDependencies(sandbox);
   await startDevServer(sandbox);
   await waitForDevServer(sandbox);
 
@@ -33,44 +38,4 @@ export async function deleteCloudSandbox(pullRequest: string) {
   });
 
   await sandbox.delete({ deleteOrphanSnapshots: true });
-}
-
-async function checkOutPullRequest(sandbox: Sandbox, pullRequest: string) {
-  await run(sandbox, "git", ["fetch", "origin", `pull/${pullRequest}/head`]);
-  await run(sandbox, "git", ["checkout", "FETCH_HEAD"]);
-
-  const commit = await run(sandbox, "git", ["log", "--oneline", "-1"]);
-  console.log(`Running ${commit}`);
-}
-
-async function startDevServer(sandbox: Sandbox) {
-  await sandbox.runCommand({
-    cmd: "pnpm",
-    args: ["dev"],
-    cwd: clonedFolder,
-    detached: true,
-  });
-}
-
-async function waitForDevServer(sandbox: Sandbox) {
-  await run(sandbox, "curl", [
-    "--retry-connrefused",
-    "--retry=30",
-    "--retry-delay=1",
-    `localhost:${devServerPort}`,
-  ]);
-}
-
-async function run(sandbox: Sandbox, cmd: string, args: string[]) {
-  const result = await sandbox.runCommand({ cmd, args, cwd: clonedFolder });
-
-  if (result.exitCode !== 0) {
-    throw new Error(await result.output("both"));
-  }
-
-  return result.stdout();
-}
-
-function convertMinutesToMilliseconds(minutes: number) {
-  return minutes * 60 * 1000;
 }
