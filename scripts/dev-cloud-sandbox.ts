@@ -1,5 +1,5 @@
 import { parseArgs } from "node:util";
-import { currentBranch, workingFiles } from "./git.ts";
+import { getCurrentBranch, listWorkingTreeFiles } from "./git.ts";
 import { deleteCloudSandbox, startCloudSandbox } from "./cloud-sandbox.ts";
 
 const flags = parseArgs({
@@ -8,11 +8,11 @@ const flags = parseArgs({
   },
 }).values;
 
-const branch = currentBranch();
+const branch = getCurrentBranch();
 
 if (flags.delete) {
   await deleteCloudSandbox(branch);
 } else {
-  const link = await startCloudSandbox(branch, workingFiles());
+  const link = await startCloudSandbox(branch, listWorkingTreeFiles());
   console.log(link);
 }

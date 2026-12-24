@@ -21,6 +21,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vercel/sandbox": "5.4.1",
+    "es-git": "0.7.0",
     "prettier": "3.10.3",
     "typescript": "7.0.2",
     "undici": "8.14.1"
