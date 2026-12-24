@@ -3,42 +3,49 @@ import type { Sandbox } from "@vercel/sandbox";
 export const devServerPort = 3000;
 const clonedFolder = "bloom-lab";
 
-async function run(sandbox: Sandbox, cmd: string, args: string[]) {
+async function runAndWait(sandbox: Sandbox, cmd: string, args: string[]) {
   const result = await sandbox.runCommand({ cmd, args, cwd: clonedFolder });
+  const output = await result.output();
 
   if (result.exitCode !== 0) {
-    throw new Error(await result.output("both"));
+    throw new Error(output);
   }
 
-  return result.stdout();
+  return output;
+}
+
+async function runInBackground(sandbox: Sandbox, cmd: string, args: string[]) {
+  await sandbox.runCommand({ cmd, args, cwd: clonedFolder, detached: true });
 }
 
 export async function checkOutPullRequest(
   sandbox: Sandbox,
   pullRequest: string,
 ) {
-  await run(sandbox, "git", ["fetch", "origin", `pull/${pullRequest}/head`]);
-  await run(sandbox, "git", ["checkout", "FETCH_HEAD"]);
+  await runAndWait(sandbox, "git", [
+    "fetch",
+    "origin",
+    `pull/${pullRequest}/head`,
+  ]);
 
-  const commit = await run(sandbox, "git", ["log", "--oneline", "-1"]);
-  console.log(`Running ${commit}`);
+  const gitMessage = await runAndWait(sandbox, "git", [
+    "switch",
+    "--detach",
+    "FETCH_HEAD",
+  ]);
+  console.log(gitMessage);
 }
 
 export async function installDependencies(sandbox: Sandbox) {
-  await run(sandbox, "pnpm", ["install", "--frozen-lockfile"]);
+  await runAndWait(sandbox, "pnpm", ["install", "--frozen-lockfile"]);
 }
 
 export async function startDevServer(sandbox: Sandbox) {
-  await sandbox.runCommand({
-    cmd: "pnpm",
-    args: ["dev"],
-    cwd: clonedFolder,
-    detached: true,
-  });
+  await runInBackground(sandbox, "pnpm", ["dev"]);
 }
 
 export async function waitForDevServer(sandbox: Sandbox) {
-  await run(sandbox, "curl", [
+  await runAndWait(sandbox, "curl", [
     "--retry-connrefused",
     "--retry=30",
     "--retry-delay=1",
