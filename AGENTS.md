@@ -1,3 +1,13 @@
+## Pull request descriptions
+
+The diff already shows what changed. Write only what it can't, and leave out any part that is empty:
+
+1. **Why:** the problem, in one or two sentences.
+2. **May look odd:** the lines a reader would ask about. First try to change them so nobody has to ask.
+3. **How to see it:** a preview link or a command.
+
+No file lists and no test reports.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
