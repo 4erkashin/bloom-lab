@@ -1,70 +1,74 @@
-import { readFileSync } from "node:fs";
 import { Sandbox } from "@vercel/sandbox";
 import { fetchThroughProxy } from "./proxy.ts";
 
-export async function startCloudSandbox(name: string, files: string[]) {
+const devServerPort = 3000;
+const clonedFolder = "bloom-lab";
+
+export async function startCloudSandbox(pullRequest: string) {
   const sandbox = await Sandbox.getOrCreate({
-    name,
+    name: `pr-${pullRequest}`,
     fetch: fetchThroughProxy,
-    ports: [3000],
+    source: {
+      type: "git",
+      url: "https://github.com/4erkashin/bloom-lab.git",
+    },
+    ports: [devServerPort],
     timeout: convertMinutesToMilliseconds(45),
+    /** Every stop saves a copy of about 1 GB, kept for 30 days by default. */
     keepLastSnapshots: { count: 1 },
   });
 
-  await replaceFiles(sandbox, files);
+  await checkOutPullRequest(sandbox, pullRequest);
   await run(sandbox, "pnpm", ["install", "--frozen-lockfile"]);
   await startDevServer(sandbox);
+  await waitForDevServer(sandbox);
 
-  return sandbox.domain(3000);
+  return sandbox.domain(devServerPort);
 }
 
-export async function deleteCloudSandbox(name: string) {
-  const sandbox = await Sandbox.get({ name, fetch: fetchThroughProxy });
+export async function deleteCloudSandbox(pullRequest: string) {
+  const sandbox = await Sandbox.get({
+    name: `pr-${pullRequest}`,
+    fetch: fetchThroughProxy,
+  });
+
   await sandbox.delete({ deleteOrphanSnapshots: true });
 }
 
-async function replaceFiles(sandbox: Sandbox, files: string[]) {
-  const copies = files.map((path) => ({
-    path: `incoming/${path}`,
-    content: readFileSync(path),
-  }));
+async function checkOutPullRequest(sandbox: Sandbox, pullRequest: string) {
+  await run(sandbox, "git", ["fetch", "origin", `pull/${pullRequest}/head`]);
+  await run(sandbox, "git", ["checkout", "FETCH_HEAD"]);
 
-  await sandbox.fs.rm("incoming", { recursive: true, force: true });
-  await sandbox.writeFiles(copies);
-  await sandbox.fs.mkdir("app", { recursive: true });
-  await run(sandbox, "rsync", [
-    "--recursive",
-    "--checksum",
-    "--delete",
-    "--exclude=node_modules",
-    "--exclude=.next",
-    "../incoming/",
-    ".",
-  ]);
+  const commit = await run(sandbox, "git", ["log", "--oneline", "-1"]);
+  console.log(`Running ${commit}`);
 }
 
 async function startDevServer(sandbox: Sandbox) {
   await sandbox.runCommand({
     cmd: "pnpm",
     args: ["dev"],
-    cwd: "app",
+    cwd: clonedFolder,
     detached: true,
   });
+}
+
+async function waitForDevServer(sandbox: Sandbox) {
   await run(sandbox, "curl", [
-    "--silent",
+    "--retry-connrefused",
     "--retry=30",
     "--retry-delay=1",
-    "--retry-connrefused",
-    "localhost:3000",
+    `localhost:${devServerPort}`,
   ]);
 }
 
 async function run(sandbox: Sandbox, cmd: string, args: string[]) {
-  const result = await sandbox.runCommand({ cmd, args, cwd: "app" });
+  const result = await sandbox.runCommand({ cmd, args, cwd: clonedFolder });
 
   if (result.exitCode !== 0) {
     throw new Error(await result.output("both"));
   }
+
+  return result.stdout();
 }
 
 function convertMinutesToMilliseconds(minutes: number) {
