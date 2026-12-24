@@ -2,10 +2,6 @@ import { openRepository } from "es-git";
 
 const repository = await openRepository(".");
 
-export function getCurrentBranch() {
-  return repository.head().shorthand();
-}
-
 export function listWorkingTreeFiles() {
   const changes = repository
     .diffIndexToWorkdir(null, {
