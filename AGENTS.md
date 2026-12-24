@@ -1,8 +1,15 @@
 ## Pull request descriptions
 
-Say what the change is and where it fits, in about two short sentences. Add a link or a command if there is something to see. Assume the reader hasn't seen earlier changes, and never write "you".
+Say what the change is and where it fits, in about two short sentences.
+Add a link or a command if there is something to see.
+Assume the reader hasn't seen earlier changes, and never write "you".
 
-How it works belongs in the code. If a line would still leave a reviewer stuck, fix the line first, and explain it only if that fails.
+How it works belongs in the code.
+If a line would still leave a reviewer stuck, fix the line first, and explain it only if that fails.
+
+## Markdown files
+
+In `.md` files, put each sentence on its own line.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
