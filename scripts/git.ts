@@ -1,7 +1,28 @@
-export function currentBranch(): string {
-  throw new Error("Not ready yet: finding the current branch");
+import { openRepository } from "es-git";
+
+const repository = await openRepository(".");
+
+export function getCurrentBranch() {
+  return repository.head().shorthand();
 }
 
-export function workingFiles(): string[] {
-  throw new Error("Not ready yet: listing the files");
+export function listWorkingTreeFiles() {
+  const changes = repository
+    .diffIndexToWorkdir(null, {
+      includeUnmodified: true,
+      includeUntracked: true,
+      recurseUntrackedDirs: true,
+    })
+    .deltas();
+
+  return changes.reduce<string[]>((paths, change) => {
+    const file = change.newFile();
+    const path = file.path();
+
+    if (file.exists() && path !== null) {
+      paths.push(path);
+    }
+
+    return paths;
+  }, []);
 }
