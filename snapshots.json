@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Say why a sign-in was refused",
-    "linesOfCode": 975,
-    "typeCheckMilliseconds": 567,
-    "buildMilliseconds": 3978,
+    "title": "Sign in with a code by email",
+    "linesOfCode": 1100,
+    "typeCheckMilliseconds": 560,
+    "buildMilliseconds": 3954,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Sign in with a code by email",
+      "linesOfCode": 1100,
+      "typeCheckMilliseconds": 560,
+      "buildMilliseconds": 3954,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Say why a sign-in was refused",
       "linesOfCode": 975,
@@ -89,13 +96,6 @@
       "linesOfCode": 680,
       "typeCheckMilliseconds": 482,
       "buildMilliseconds": 2785,
-      "javaScriptDownloadBytes": 140517
-    },
-    {
-      "title": "Turn off Cache Components (#30)",
-      "linesOfCode": 673,
-      "typeCheckMilliseconds": 462,
-      "buildMilliseconds": 3009,
       "javaScriptDownloadBytes": 140517
     },
     {
