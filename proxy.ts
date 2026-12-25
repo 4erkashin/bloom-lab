@@ -7,6 +7,7 @@ const openRoutes: string[] = [
   routes.signIn,
   routes.signInWithAuthKit,
   routes.signInWithGoogle,
+  routes.signInWithPassword,
 ];
 
 export async function proxy(request: NextRequest) {

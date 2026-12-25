@@ -2,11 +2,15 @@
   "users": [
     {
       "first_name": "Ana",
-      "email": "ana@demo.example"
+      "email": "ana@demo.example",
+      "email_verified": true,
+      "password": "test"
     },
     {
       "first_name": "Ben",
-      "email": "ben@demo.example"
+      "email": "ben@demo.example",
+      "email_verified": true,
+      "password": "test"
     }
   ]
 }
