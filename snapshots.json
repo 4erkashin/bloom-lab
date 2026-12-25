@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Open the AuthKit page",
-    "linesOfCode": 732,
-    "typeCheckMilliseconds": 496,
-    "buildMilliseconds": 3660,
+    "title": "Come back from the AuthKit page signed in",
+    "linesOfCode": 746,
+    "typeCheckMilliseconds": 495,
+    "buildMilliseconds": 3634,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Come back from the AuthKit page signed in",
+      "linesOfCode": 746,
+      "typeCheckMilliseconds": 495,
+      "buildMilliseconds": 3634,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Open the AuthKit page",
       "linesOfCode": 732,
@@ -89,13 +96,6 @@
       "linesOfCode": 88,
       "typeCheckMilliseconds": 399,
       "buildMilliseconds": 2542,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Ask agents for shorter, easier to read text (#16)",
-      "linesOfCode": 67,
-      "typeCheckMilliseconds": 384,
-      "buildMilliseconds": 2644,
       "javaScriptDownloadBytes": 137171
     }
   ]
