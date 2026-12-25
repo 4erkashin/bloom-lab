@@ -2,100 +2,100 @@
   "baseline": {
     "title": "Show the codebase's speed and size on the home page (#7)",
     "linesOfCode": 571,
-    "typeCheckMilliseconds": 812,
-    "buildMilliseconds": 3984,
+    "typeCheckMilliseconds": 747,
+    "buildMilliseconds": 4508,
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "List the ways to sign in",
-    "linesOfCode": 675,
-    "typeCheckMilliseconds": 844,
-    "buildMilliseconds": 4216,
-    "javaScriptDownloadBytes": 140895
+    "title": "Turn off Cache Components",
+    "linesOfCode": 673,
+    "typeCheckMilliseconds": 724,
+    "buildMilliseconds": 4494,
+    "javaScriptDownloadBytes": 140517
   },
   "snapshots": [
     {
-      "title": "List the ways to sign in",
+      "title": "Turn off Cache Components",
+      "linesOfCode": 673,
+      "typeCheckMilliseconds": 724,
+      "buildMilliseconds": 4494,
+      "javaScriptDownloadBytes": 140517
+    },
+    {
+      "title": "Read the code with fresh eyes, then try to break the app (#26)",
       "linesOfCode": 675,
-      "typeCheckMilliseconds": 844,
-      "buildMilliseconds": 4216,
+      "typeCheckMilliseconds": 806,
+      "buildMilliseconds": 5147,
+      "javaScriptDownloadBytes": 140895
+    },
+    {
+      "title": "List the ways to sign in (#18)",
+      "linesOfCode": 675,
+      "typeCheckMilliseconds": 916,
+      "buildMilliseconds": 5085,
       "javaScriptDownloadBytes": 140895
     },
     {
       "title": "Show the codebase's speed and size on the home page (#7)",
       "linesOfCode": 571,
-      "typeCheckMilliseconds": 812,
-      "buildMilliseconds": 3984,
+      "typeCheckMilliseconds": 747,
+      "buildMilliseconds": 4508,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Run the dev server in a Vercel Sandbox (#1)",
       "linesOfCode": 162,
-      "typeCheckMilliseconds": 793,
-      "buildMilliseconds": 3836,
+      "typeCheckMilliseconds": 714,
+      "buildMilliseconds": 4270,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Let agents open pull requests under their own name (#17)",
       "linesOfCode": 88,
-      "typeCheckMilliseconds": 724,
-      "buildMilliseconds": 3750,
+      "typeCheckMilliseconds": 612,
+      "buildMilliseconds": 3869,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Find the branch and the files to run in the cloud (#9)",
       "linesOfCode": 88,
-      "typeCheckMilliseconds": 758,
-      "buildMilliseconds": 4120,
+      "typeCheckMilliseconds": 595,
+      "buildMilliseconds": 4099,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Ask agents for shorter, easier to read text (#16)",
       "linesOfCode": 67,
-      "typeCheckMilliseconds": 789,
-      "buildMilliseconds": 4005,
+      "typeCheckMilliseconds": 601,
+      "buildMilliseconds": 3913,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Declare the dev:cloud-sandbox command (#13)",
       "linesOfCode": 67,
-      "typeCheckMilliseconds": 772,
-      "buildMilliseconds": 4034,
+      "typeCheckMilliseconds": 605,
+      "buildMilliseconds": 4000,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Teach agents to verify their changes (#12)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 746,
-      "buildMilliseconds": 3845,
+      "typeCheckMilliseconds": 646,
+      "buildMilliseconds": 4143,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Cut the noise in commits and descriptions (#11)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 738,
-      "buildMilliseconds": 3811,
+      "typeCheckMilliseconds": 620,
+      "buildMilliseconds": 4066,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Format the code with Prettier (#5)",
       "linesOfCode": 30,
-      "typeCheckMilliseconds": 759,
+      "typeCheckMilliseconds": 630,
       "buildMilliseconds": 3915,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Set up previews (#3)",
-      "linesOfCode": 30,
-      "typeCheckMilliseconds": 756,
-      "buildMilliseconds": 3997,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Let agents comment under their own name (#8)",
-      "linesOfCode": 29,
-      "typeCheckMilliseconds": 756,
-      "buildMilliseconds": 4006,
       "javaScriptDownloadBytes": 137171
     }
   ]
