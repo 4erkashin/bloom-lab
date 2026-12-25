@@ -1,0 +1,50 @@
+import styles from "./page.module.css";
+
+const ways = [
+  {
+    name: "AuthKit page",
+    description: "WorkOS asks for everything on its own page.",
+    address: "/sign-in/authkit",
+  },
+  {
+    name: "Google",
+    description: "Google says who it is.",
+    address: "/sign-in/google",
+  },
+  {
+    name: "Password",
+    description: "Our own form asks for an email and a password.",
+    address: "/sign-in/password",
+  },
+  {
+    name: "Code by email",
+    description:
+      "Our own form asks for an email, then for the code sent to it.",
+    address: "/sign-in/email-code",
+  },
+  {
+    name: "Company account",
+    description: "The company behind a work email says who it is (SSO).",
+    address: "/sign-in/company",
+  },
+];
+
+export default function SignIn() {
+  return (
+    <>
+      <h1>Ways to sign in</h1>
+      <p>Each one ends with the same proof of who signed in.</p>
+
+      <ul className={styles.ways}>
+        {ways.map((way) => (
+          <li key={way.name}>
+            <a href={way.address}>
+              <strong>{way.name}</strong>
+              {way.description}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
