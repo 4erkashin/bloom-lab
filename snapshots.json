@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Show what WorkOS signed about the visitor",
-    "linesOfCode": 762,
-    "typeCheckMilliseconds": 482,
-    "buildMilliseconds": 3658,
+    "title": "Sign out",
+    "linesOfCode": 788,
+    "typeCheckMilliseconds": 530,
+    "buildMilliseconds": 3711,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Sign out",
+      "linesOfCode": 788,
+      "typeCheckMilliseconds": 530,
+      "buildMilliseconds": 3711,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Show what WorkOS signed about the visitor",
       "linesOfCode": 762,
@@ -89,13 +96,6 @@
       "linesOfCode": 162,
       "typeCheckMilliseconds": 415,
       "buildMilliseconds": 2573,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Let agents open pull requests under their own name (#17)",
-      "linesOfCode": 88,
-      "typeCheckMilliseconds": 385,
-      "buildMilliseconds": 2549,
       "javaScriptDownloadBytes": 137171
     }
   ]

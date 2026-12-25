@@ -1,6 +1,18 @@
-import { getTokenClaims, withAuth } from "@workos-inc/authkit-nextjs";
+import { getTokenClaims, signOut, withAuth } from "@workos-inc/authkit-nextjs";
+import { routes } from "@/app/routes";
 import narrowPage from "../narrow-page.module.css";
 import styles from "./page.module.css";
+
+async function endSession() {
+  "use server";
+
+  await signOut({
+    returnTo: new URL(
+      routes.signIn,
+      process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI,
+    ).href,
+  });
+}
 
 export default async function Me() {
   const { user } = await withAuth({ ensureSignedIn: true });
@@ -15,6 +27,10 @@ export default async function Me() {
       </p>
 
       <pre className={styles.claims}>{JSON.stringify(claims, null, 2)}</pre>
+
+      <form action={endSession}>
+        <button>Sign out</button>
+      </form>
     </main>
   );
 }
