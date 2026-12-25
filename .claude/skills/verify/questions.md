@@ -4,10 +4,38 @@ Read every changed file from the first line to the last, and the code it uses.
 Answer each question with the exact lines and what to do about them, or "none".
 A general "looks good" is not an answer.
 
-1. **Rename it.** Take each name and each fixed value in the change. If it became something else tomorrow, how many places would need an edit? The good answer is one. A type check that finds the others is only second best.
-2. **Say it once.** Is the same fact, or the same few lines, written in two places?
-3. **Look for a ready one.** Does the framework, the language or an installed library already do this? Search its docs, not your memory.
-4. **Take it out.** What breaks without this line, file, setting or option? If nothing does, it should go.
-5. **Read it cold.** Where would a newcomer stop and ask "what is this?" or "why?" Look for vague names, values that seem to come from nowhere, several ideas in one line, and anything used before it is defined.
-6. **Drop the comment.** Could a better name, or removing the odd thing, say the same?
-7. **Break the promise.** What does the code or its text claim that isn't always true?
+1. **Compare with experienced teams.**
+   List the decisions the change makes,
+   such as who may open a page, where settings live or how an error is shown.
+   For each one, open the current official docs of the framework or library
+   and find the way they recommend.
+   Would the change's way still be the obvious one
+   with ten times as many pages, settings or people?
+   Where it differs, link the passage.
+   Then either change it, or say why it differs in one line of the description.
+2. **Rename it.**
+   Take each name and each fixed value in the change.
+   If it became something else tomorrow, how many places would need an edit?
+   The good answer is one.
+   A type check that finds the others is only second best.
+3. **Say it once.**
+   Is the same fact, or the same few lines, written in two places?
+4. **Look for a ready one.**
+   Does the framework, the language or an installed library already do this?
+   Search its docs, not your memory.
+5. **Take it out.**
+   What breaks without this line, file, setting or option?
+   If nothing does, it should go.
+6. **Read it cold.**
+   Where would a newcomer stop and ask "what is this?" or "why?"
+   Look for vague names, values that seem to come from nowhere,
+   several ideas in one line, and anything used before it is defined.
+7. **Drop the comment.**
+   Could a better name, or removing the odd thing, say the same?
+8. **Break the promise.**
+   What does the code or its text claim that isn't always true?
+9. **Count what is new.**
+   How many ideas of the framework or a service
+   must a newcomer learn to follow this change?
+   The good answer is one at most, named in the description.
+   More than one means split.
