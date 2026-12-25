@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Turn off Cache Components",
-    "linesOfCode": 673,
-    "typeCheckMilliseconds": 724,
-    "buildMilliseconds": 4494,
+    "title": "Start one list of addresses",
+    "linesOfCode": 680,
+    "typeCheckMilliseconds": 683,
+    "buildMilliseconds": 3907,
     "javaScriptDownloadBytes": 140517
   },
   "snapshots": [
+    {
+      "title": "Start one list of addresses",
+      "linesOfCode": 680,
+      "typeCheckMilliseconds": 683,
+      "buildMilliseconds": 3907,
+      "javaScriptDownloadBytes": 140517
+    },
     {
       "title": "Turn off Cache Components",
       "linesOfCode": 673,
@@ -89,13 +96,6 @@
       "linesOfCode": 30,
       "typeCheckMilliseconds": 620,
       "buildMilliseconds": 4066,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Format the code with Prettier (#5)",
-      "linesOfCode": 30,
-      "typeCheckMilliseconds": 630,
-      "buildMilliseconds": 3915,
       "javaScriptDownloadBytes": 137171
     }
   ]
