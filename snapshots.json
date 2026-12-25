@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Show real Google from a cloud sandbox",
-    "linesOfCode": 1186,
-    "typeCheckMilliseconds": 922,
-    "buildMilliseconds": 6797,
+    "title": "Log every sign-in and sign-out",
+    "linesOfCode": 1223,
+    "typeCheckMilliseconds": 936,
+    "buildMilliseconds": 6648,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Log every sign-in and sign-out",
+      "linesOfCode": 1223,
+      "typeCheckMilliseconds": 936,
+      "buildMilliseconds": 6648,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Show real Google from a cloud sandbox",
       "linesOfCode": 1186,
@@ -90,13 +97,6 @@
       "typeCheckMilliseconds": 794,
       "buildMilliseconds": 6247,
       "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Send strangers to sign in (#33)",
-      "linesOfCode": 723,
-      "typeCheckMilliseconds": 851,
-      "buildMilliseconds": 5668,
-      "javaScriptDownloadBytes": 140515
     },
     {
       "title": "Show the codebase's speed and size on the home page (#7)",

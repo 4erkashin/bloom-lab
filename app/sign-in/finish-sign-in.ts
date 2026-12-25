@@ -2,11 +2,14 @@ import { saveSession } from "@workos-inc/authkit-nextjs";
 import type { AuthenticationResponse } from "@workos-inc/node";
 import { redirect } from "next/navigation";
 import { getFullAddress, routes } from "@/app/routes";
+import { logSignIn } from "@/app/sign-in-log";
 import { getRefusalOrRethrow } from "./refusal";
 
 export async function finishSignIn(answer: Promise<AuthenticationResponse>) {
   try {
-    await saveSession(await answer, getFullAddress(routes.me));
+    const session = await answer;
+    await saveSession(session, getFullAddress(routes.me));
+    logSignIn(session);
   } catch (error) {
     return getRefusalOrRethrow(error);
   }
