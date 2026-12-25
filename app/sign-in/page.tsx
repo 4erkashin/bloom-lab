@@ -1,10 +1,11 @@
+import { routes } from "@/app/routes";
 import styles from "./page.module.css";
 
 const ways = [
   {
     name: "AuthKit page",
     description: "WorkOS asks for everything on its own page.",
-    address: "/sign-in/authkit",
+    address: routes.signInWithAuthKit,
   },
   {
     name: "Google",

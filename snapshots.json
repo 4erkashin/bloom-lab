@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Send strangers to sign in",
-    "linesOfCode": 724,
-    "typeCheckMilliseconds": 502,
-    "buildMilliseconds": 3380,
-    "javaScriptDownloadBytes": 140515
+    "title": "Open the AuthKit page",
+    "linesOfCode": 732,
+    "typeCheckMilliseconds": 496,
+    "buildMilliseconds": 3660,
+    "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Open the AuthKit page",
+      "linesOfCode": 732,
+      "typeCheckMilliseconds": 496,
+      "buildMilliseconds": 3660,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Send strangers to sign in",
       "linesOfCode": 724,
@@ -89,13 +96,6 @@
       "linesOfCode": 67,
       "typeCheckMilliseconds": 384,
       "buildMilliseconds": 2644,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Declare the dev:cloud-sandbox command (#13)",
-      "linesOfCode": 67,
-      "typeCheckMilliseconds": 393,
-      "buildMilliseconds": 2617,
       "javaScriptDownloadBytes": 137171
     }
   ]
