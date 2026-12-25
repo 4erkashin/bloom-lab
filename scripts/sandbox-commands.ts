@@ -53,16 +53,37 @@ export async function installDependencies(sandbox: Sandbox) {
   await runAndWait(sandbox, "pnpm", ["install", "--frozen-lockfile"]);
 }
 
-export async function startDevServer(sandbox: Sandbox) {
+async function startDevServer(
+  sandbox: Sandbox,
+  script: "dev" | "dev:app",
+  workosSettings: Record<string, string>,
+) {
   const app = new URL(sandbox.domain(devServerPort));
-  const workos = new URL(sandbox.domain(workosPort));
 
-  await runInBackground(sandbox, "pnpm", ["dev"], {
+  await runInBackground(sandbox, "pnpm", [script], {
     NEXT_PUBLIC_WORKOS_REDIRECT_URI: new URL(routes.callback, app).href,
-    WORKOS_API_HOSTNAME: workos.hostname,
     WORKOS_API_PORT: "443",
     WORKOS_API_HTTPS: "true",
-    WORKOS_EMULATE_REDIRECT_HOSTS: app.hostname,
+    ...workosSettings,
+  });
+}
+
+export async function startDevServerWithEmulator(sandbox: Sandbox) {
+  await startDevServer(sandbox, "dev", {
+    WORKOS_API_HOSTNAME: new URL(sandbox.domain(workosPort)).hostname,
+    WORKOS_EMULATE_REDIRECT_HOSTS: new URL(sandbox.domain(devServerPort))
+      .hostname,
+  });
+}
+
+export async function startDevServerWithWorkosStaging(sandbox: Sandbox) {
+  const emptyToHideEmulatorKey = "";
+  const publicClientId = "client_01MAN45S0SK1H9FYSFEFF891MX";
+
+  await startDevServer(sandbox, "dev:app", {
+    WORKOS_API_HOSTNAME: "api.workos.com",
+    WORKOS_API_KEY: emptyToHideEmulatorKey,
+    WORKOS_CLIENT_ID: publicClientId,
   });
 }
 

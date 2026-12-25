@@ -2,107 +2,107 @@
   "baseline": {
     "title": "Show the codebase's speed and size on the home page (#7)",
     "linesOfCode": 571,
-    "typeCheckMilliseconds": 467,
-    "buildMilliseconds": 2596,
+    "typeCheckMilliseconds": 752,
+    "buildMilliseconds": 4378,
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Sign in with a company account",
-    "linesOfCode": 1143,
-    "typeCheckMilliseconds": 551,
-    "buildMilliseconds": 3851,
+    "title": "Show real Google from a cloud sandbox",
+    "linesOfCode": 1186,
+    "typeCheckMilliseconds": 922,
+    "buildMilliseconds": 6797,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
     {
+      "title": "Show real Google from a cloud sandbox",
+      "linesOfCode": 1186,
+      "typeCheckMilliseconds": 922,
+      "buildMilliseconds": 6797,
+      "javaScriptDownloadBytes": 140514
+    },
+    {
       "title": "Sign in with a company account",
       "linesOfCode": 1143,
-      "typeCheckMilliseconds": 551,
-      "buildMilliseconds": 3851,
+      "typeCheckMilliseconds": 957,
+      "buildMilliseconds": 6485,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Sign in with a code by email",
       "linesOfCode": 1100,
-      "typeCheckMilliseconds": 560,
-      "buildMilliseconds": 3954,
+      "typeCheckMilliseconds": 945,
+      "buildMilliseconds": 6347,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Say why a sign-in was refused",
       "linesOfCode": 975,
-      "typeCheckMilliseconds": 567,
-      "buildMilliseconds": 3978,
+      "typeCheckMilliseconds": 863,
+      "buildMilliseconds": 6076,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Sign in with a password",
       "linesOfCode": 909,
-      "typeCheckMilliseconds": 565,
-      "buildMilliseconds": 4043,
+      "typeCheckMilliseconds": 870,
+      "buildMilliseconds": 6311,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Sign in with Google",
       "linesOfCode": 832,
-      "typeCheckMilliseconds": 541,
-      "buildMilliseconds": 4018,
+      "typeCheckMilliseconds": 830,
+      "buildMilliseconds": 6299,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Show the AuthKit page from a cloud sandbox",
       "linesOfCode": 812,
-      "typeCheckMilliseconds": 551,
-      "buildMilliseconds": 3935,
+      "typeCheckMilliseconds": 830,
+      "buildMilliseconds": 6209,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Sign out",
       "linesOfCode": 788,
-      "typeCheckMilliseconds": 530,
-      "buildMilliseconds": 3711,
+      "typeCheckMilliseconds": 886,
+      "buildMilliseconds": 6440,
       "javaScriptDownloadBytes": 140514
     },
     {
       "title": "Show what WorkOS signed about the visitor",
       "linesOfCode": 762,
-      "typeCheckMilliseconds": 482,
-      "buildMilliseconds": 3658,
+      "typeCheckMilliseconds": 775,
+      "buildMilliseconds": 5862,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Come back from the AuthKit page signed in",
-      "linesOfCode": 746,
-      "typeCheckMilliseconds": 495,
-      "buildMilliseconds": 3634,
+      "title": "Come back from the AuthKit page signed in (#35)",
+      "linesOfCode": 745,
+      "typeCheckMilliseconds": 812,
+      "buildMilliseconds": 6150,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Open the AuthKit page",
-      "linesOfCode": 732,
-      "typeCheckMilliseconds": 496,
-      "buildMilliseconds": 3660,
+      "title": "Open the AuthKit page (#34)",
+      "linesOfCode": 731,
+      "typeCheckMilliseconds": 794,
+      "buildMilliseconds": 6247,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Send strangers to sign in",
-      "linesOfCode": 724,
-      "typeCheckMilliseconds": 502,
-      "buildMilliseconds": 3380,
+      "title": "Send strangers to sign in (#33)",
+      "linesOfCode": 723,
+      "typeCheckMilliseconds": 851,
+      "buildMilliseconds": 5668,
       "javaScriptDownloadBytes": 140515
-    },
-    {
-      "title": "Share the page styles (#32)",
-      "linesOfCode": 672,
-      "typeCheckMilliseconds": 467,
-      "buildMilliseconds": 2719,
-      "javaScriptDownloadBytes": 140517
     },
     {
       "title": "Show the codebase's speed and size on the home page (#7)",
       "linesOfCode": 571,
-      "typeCheckMilliseconds": 467,
-      "buildMilliseconds": 2596,
+      "typeCheckMilliseconds": 752,
+      "buildMilliseconds": 4378,
       "javaScriptDownloadBytes": 137171
     }
   ]
