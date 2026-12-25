@@ -12,5 +12,21 @@
       "email_verified": true,
       "password": "test"
     }
+  ],
+  "organizations": [
+    {
+      "name": "Demo",
+      "domains": [
+        {
+          "domain": "demo.example"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "name": "Demo's own sign-in page",
+      "organization": "Demo"
+    }
   ]
 }
