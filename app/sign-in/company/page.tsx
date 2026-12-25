@@ -1,6 +1,7 @@
 import { getWorkOS } from "@workos-inc/authkit-nextjs";
 import type { Route } from "next";
 import { redirect } from "next/navigation";
+import { logRefusal } from "@/app/sign-in-log";
 import { getDirectSignInUrl } from "@/app/sign-in/direct-sign-in-url";
 import { SignInForm } from "@/app/sign-in/form";
 
@@ -15,7 +16,9 @@ async function openCompanySignIn(form: FormData) {
   });
   const company = companies.data[0];
   if (!company) {
-    return `No company here uses ${domain}.`;
+    const refusal = `No company here uses ${domain}.`;
+    logRefusal(refusal);
+    return refusal;
   }
 
   const signInUrl = await getDirectSignInUrl({
