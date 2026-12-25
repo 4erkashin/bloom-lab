@@ -5,6 +5,7 @@ export const routes = {
   me: "/me",
   signIn: "/sign-in",
   signInWithAuthKit: "/sign-in/authkit",
+  signInWithGoogle: "/sign-in/google",
 } satisfies Record<string, Route>;
 
 export function getFullAddress(path: Route) {
