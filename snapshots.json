@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Sign in with a password",
-    "linesOfCode": 909,
-    "typeCheckMilliseconds": 565,
-    "buildMilliseconds": 4043,
+    "title": "Say why a sign-in was refused",
+    "linesOfCode": 975,
+    "typeCheckMilliseconds": 567,
+    "buildMilliseconds": 3978,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Say why a sign-in was refused",
+      "linesOfCode": 975,
+      "typeCheckMilliseconds": 567,
+      "buildMilliseconds": 3978,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Sign in with a password",
       "linesOfCode": 909,
@@ -90,13 +97,6 @@
       "typeCheckMilliseconds": 462,
       "buildMilliseconds": 3009,
       "javaScriptDownloadBytes": 140517
-    },
-    {
-      "title": "Read the code with fresh eyes, then try to break the app (#26)",
-      "linesOfCode": 675,
-      "typeCheckMilliseconds": 528,
-      "buildMilliseconds": 2867,
-      "javaScriptDownloadBytes": 140895
     },
     {
       "title": "Show the codebase's speed and size on the home page (#7)",
