@@ -6,3 +6,7 @@ export const routes = {
   signIn: "/sign-in",
   signInWithAuthKit: "/sign-in/authkit",
 } satisfies Record<string, Route>;
+
+export function getFullAddress(path: Route) {
+  return new URL(path, process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI).href;
+}

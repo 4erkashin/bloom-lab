@@ -1,6 +1,8 @@
 import type { Sandbox } from "@vercel/sandbox";
+import { routes } from "../app/routes.ts";
 
 export const devServerPort = 3000;
+export const workosPort = 4100;
 const clonedFolder = "bloom-lab";
 
 async function runAndWait(sandbox: Sandbox, cmd: string, args: string[]) {
@@ -14,8 +16,19 @@ async function runAndWait(sandbox: Sandbox, cmd: string, args: string[]) {
   return output;
 }
 
-async function runInBackground(sandbox: Sandbox, cmd: string, args: string[]) {
-  await sandbox.runCommand({ cmd, args, cwd: clonedFolder, detached: true });
+async function runInBackground(
+  sandbox: Sandbox,
+  cmd: string,
+  args: string[],
+  env: Record<string, string>,
+) {
+  await sandbox.runCommand({
+    cmd,
+    args,
+    env,
+    cwd: clonedFolder,
+    detached: true,
+  });
 }
 
 export async function checkOutPullRequest(
@@ -41,7 +54,16 @@ export async function installDependencies(sandbox: Sandbox) {
 }
 
 export async function startDevServer(sandbox: Sandbox) {
-  await runInBackground(sandbox, "pnpm", ["dev"]);
+  const app = new URL(sandbox.domain(devServerPort));
+  const workos = new URL(sandbox.domain(workosPort));
+
+  await runInBackground(sandbox, "pnpm", ["dev"], {
+    NEXT_PUBLIC_WORKOS_REDIRECT_URI: new URL(routes.callback, app).href,
+    WORKOS_API_HOSTNAME: workos.hostname,
+    WORKOS_API_PORT: "443",
+    WORKOS_API_HTTPS: "true",
+    WORKOS_EMULATE_REDIRECT_HOSTS: app.hostname,
+  });
 }
 
 export async function waitForDevServer(sandbox: Sandbox) {

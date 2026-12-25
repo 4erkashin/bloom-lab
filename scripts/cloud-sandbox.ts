@@ -6,6 +6,7 @@ import {
   installDependencies,
   startDevServer,
   waitForDevServer,
+  workosPort,
 } from "./sandbox-commands.ts";
 
 const stopAfterMinutes = 45;
@@ -18,7 +19,7 @@ export async function startCloudSandbox(pullRequest: string) {
       type: "git",
       url: "https://github.com/4erkashin/bloom-lab.git",
     },
-    ports: [devServerPort],
+    ports: [devServerPort, workosPort],
     timeout: stopAfterMinutes * 60 * 1000,
     keepLastSnapshots: { count: 1 },
   });
