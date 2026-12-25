@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Start one list of addresses",
-    "linesOfCode": 680,
-    "typeCheckMilliseconds": 683,
-    "buildMilliseconds": 3907,
+    "title": "Share the page styles",
+    "linesOfCode": 672,
+    "typeCheckMilliseconds": 698,
+    "buildMilliseconds": 4038,
     "javaScriptDownloadBytes": 140517
   },
   "snapshots": [
+    {
+      "title": "Share the page styles",
+      "linesOfCode": 672,
+      "typeCheckMilliseconds": 698,
+      "buildMilliseconds": 4038,
+      "javaScriptDownloadBytes": 140517
+    },
     {
       "title": "Start one list of addresses",
       "linesOfCode": 680,
@@ -89,13 +96,6 @@
       "linesOfCode": 30,
       "typeCheckMilliseconds": 646,
       "buildMilliseconds": 4143,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Cut the noise in commits and descriptions (#11)",
-      "linesOfCode": 30,
-      "typeCheckMilliseconds": 620,
-      "buildMilliseconds": 4066,
       "javaScriptDownloadBytes": 137171
     }
   ]
