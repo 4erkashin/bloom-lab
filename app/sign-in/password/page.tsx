@@ -1,40 +1,16 @@
-import { getWorkOS, saveSession } from "@workos-inc/authkit-nextjs";
-import {
-  GenericServerException,
-  UnprocessableEntityException,
-} from "@workos-inc/node";
-import { redirect } from "next/navigation";
-import { getFullAddress, routes } from "@/app/routes";
-import { SignInForm } from "../form";
-
-const emailField = "email";
-const passwordField = "password";
-
-function getRefusalOrRethrow(error: unknown) {
-  if (
-    (error instanceof GenericServerException && error.status < 500) ||
-    error instanceof UnprocessableEntityException
-  ) {
-    return error.message;
-  }
-
-  throw error;
-}
+import { getWorkOS } from "@workos-inc/authkit-nextjs";
+import { finishSignIn } from "@/app/sign-in/finish-sign-in";
+import { SignInForm } from "@/app/sign-in/form";
 
 async function checkPassword(form: FormData) {
   "use server";
 
-  try {
-    const answer = await getWorkOS().userManagement.authenticateWithPassword({
-      email: String(form.get(emailField)),
-      password: String(form.get(passwordField)),
-    });
-    await saveSession(answer, getFullAddress(routes.signInWithPassword));
-  } catch (error) {
-    return getRefusalOrRethrow(error);
-  }
-
-  redirect(routes.me);
+  return finishSignIn(
+    getWorkOS().userManagement.authenticateWithPassword({
+      email: String(form.get("email")),
+      password: String(form.get("password")),
+    }),
+  );
 }
 
 export default function Password() {
@@ -46,12 +22,12 @@ export default function Password() {
       <SignInForm submit={checkPassword}>
         <label>
           Email
-          <input name={emailField} type="email" autoComplete="email" required />
+          <input name="email" type="email" autoComplete="email" required />
         </label>
         <label>
           Password
           <input
-            name={passwordField}
+            name="password"
             type="password"
             autoComplete="current-password"
             required

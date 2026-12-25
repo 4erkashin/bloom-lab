@@ -21,7 +21,7 @@ const ways = [
     name: "Code by email",
     description:
       "Our own form asks for an email, then for the code sent to it.",
-    address: "/sign-in/email-code",
+    address: routes.signInWithEmailCode,
   },
   {
     name: "Company account",

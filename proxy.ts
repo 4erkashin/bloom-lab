@@ -1,20 +1,8 @@
 import { authkit, handleAuthkitProxy } from "@workos-inc/authkit-nextjs";
-import { NextResponse, type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { routes } from "@/app/routes";
 
-const openRoutes: string[] = [
-  routes.callback,
-  routes.signIn,
-  routes.signInWithAuthKit,
-  routes.signInWithGoogle,
-  routes.signInWithPassword,
-];
-
 export async function proxy(request: NextRequest) {
-  if (openRoutes.includes(request.nextUrl.pathname)) {
-    return NextResponse.next();
-  }
-
   const { session, headers } = await authkit(request);
   if (!session.user) {
     return handleAuthkitProxy(request, headers, { redirect: routes.signIn });
@@ -25,21 +13,22 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   /**
-   * Runs `proxy` for every address, except the files Next.js serves itself.
-   * The sign-in page needs those too, for its styles and scripts.
+   * Closes every address to strangers, except the ones needed to sign in:
+   * our sign-in pages, `/callback`, and the styles and scripts in `/_next/`.
    *
    * How to read it, piece by piece:
    * - `/` starts every address
-   * - `(?!_next/)` means "not if `_next/` comes next"
+   * - `(?!_next/|callback|sign-in)` means "not if one of these comes next"
    * - `.*` means "then anything, or nothing"
    *
    * @example
-   * "/"                      // runs
-   * "/me"                    // runs
-   * "/sign-in/password"      // runs
-   * "/_next/static/page.css" // skipped
+   * "/"                      // closed
+   * "/me"                    // closed
+   * "/sign-in"               // open
+   * "/sign-in/password"      // open
+   * "/_next/static/page.css" // open
    *
    * @see {@link https://nextjs.org/docs/app/api-reference/file-conventions/proxy#matcher | All the rules}
    */
-  matcher: "/((?!_next/).*)",
+  matcher: "/((?!_next/|callback|sign-in).*)",
 };
