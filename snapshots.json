@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Mark the current section in the navigation",
-    "linesOfCode": 1292,
-    "typeCheckMilliseconds": 750,
-    "buildMilliseconds": 5395,
-    "javaScriptDownloadBytes": 140471
+    "title": "Animate the navigation",
+    "linesOfCode": 1341,
+    "typeCheckMilliseconds": 757,
+    "buildMilliseconds": 5284,
+    "javaScriptDownloadBytes": 140615
   },
   "snapshots": [
+    {
+      "title": "Animate the navigation",
+      "linesOfCode": 1341,
+      "typeCheckMilliseconds": 757,
+      "buildMilliseconds": 5284,
+      "javaScriptDownloadBytes": 140615
+    },
     {
       "title": "Mark the current section in the navigation",
       "linesOfCode": 1292,
@@ -89,13 +96,6 @@
       "linesOfCode": 788,
       "typeCheckMilliseconds": 647,
       "buildMilliseconds": 4918,
-      "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Show what WorkOS signed about the visitor",
-      "linesOfCode": 762,
-      "typeCheckMilliseconds": 671,
-      "buildMilliseconds": 4921,
       "javaScriptDownloadBytes": 140514
     },
     {
