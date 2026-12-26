@@ -26,6 +26,9 @@ Skip this part if the change can't affect what the app shows or does.
    empty, odd or huge data, the same tap twice, a reload halfway,
    the back button, dark mode, the narrowest screen.
 4. Fix what broke, then go back to step 2.
+   Don't add code for a break that is rare and that a reload recovers from:
+   give it one line in the report.
+   Lost data, or the wrong person getting in, is always fixed.
 
 ## Report
 
