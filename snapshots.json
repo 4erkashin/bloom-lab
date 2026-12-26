@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Sign out",
-    "linesOfCode": 788,
-    "typeCheckMilliseconds": 530,
-    "buildMilliseconds": 3711,
+    "title": "Show the AuthKit page from a cloud sandbox",
+    "linesOfCode": 812,
+    "typeCheckMilliseconds": 551,
+    "buildMilliseconds": 3935,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Show the AuthKit page from a cloud sandbox",
+      "linesOfCode": 812,
+      "typeCheckMilliseconds": 551,
+      "buildMilliseconds": 3935,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Sign out",
       "linesOfCode": 788,
@@ -89,13 +96,6 @@
       "linesOfCode": 571,
       "typeCheckMilliseconds": 467,
       "buildMilliseconds": 2596,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Run the dev server in a Vercel Sandbox (#1)",
-      "linesOfCode": 162,
-      "typeCheckMilliseconds": 415,
-      "buildMilliseconds": 2573,
       "javaScriptDownloadBytes": 137171
     }
   ]

@@ -1,5 +1,5 @@
 import { getTokenClaims, signOut, withAuth } from "@workos-inc/authkit-nextjs";
-import { routes } from "@/app/routes";
+import { getFullAddress, routes } from "@/app/routes";
 import narrowPage from "../narrow-page.module.css";
 import styles from "./page.module.css";
 
@@ -7,10 +7,7 @@ async function endSession() {
   "use server";
 
   await signOut({
-    returnTo: new URL(
-      routes.signIn,
-      process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI,
-    ).href,
+    returnTo: getFullAddress(routes.signIn),
   });
 }
 

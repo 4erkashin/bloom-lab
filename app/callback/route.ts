@@ -1,9 +1,9 @@
 import { handleAuth } from "@workos-inc/authkit-nextjs";
 import { NextResponse } from "next/server";
-import { routes } from "@/app/routes";
+import { getFullAddress, routes } from "@/app/routes";
 
 export const GET = handleAuth({
+  baseURL: process.env.NEXT_PUBLIC_WORKOS_REDIRECT_URI,
   returnPathname: routes.me,
-  onError: ({ request }) =>
-    NextResponse.redirect(new URL(routes.signIn, request.url)),
+  onError: () => NextResponse.redirect(getFullAddress(routes.signIn)),
 });
