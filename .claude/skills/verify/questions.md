@@ -39,3 +39,11 @@ A general "looks good" is not an answer.
    must a newcomer learn to follow this change?
    The good answer is one at most, named in the description.
    More than one means split.
+10. **Count the users.**
+    For each file the change adds, list every file that imports it.
+    A user that only arrives in a later pull request doesn't count.
+    With one user, move the code into that file.
+    Two kinds of file may stay alone:
+    one that has to, such as a page, a stylesheet or `"use client"`
+    (a `"use server"` function can sit in the page that calls it),
+    and one step of a file that reads like a plan.
