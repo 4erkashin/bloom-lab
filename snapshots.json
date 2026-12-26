@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Add a navigation",
-    "linesOfCode": 1264,
-    "typeCheckMilliseconds": 749,
-    "buildMilliseconds": 5271,
-    "javaScriptDownloadBytes": 140514
+    "title": "Mark the current section in the navigation",
+    "linesOfCode": 1292,
+    "typeCheckMilliseconds": 750,
+    "buildMilliseconds": 5395,
+    "javaScriptDownloadBytes": 140471
   },
   "snapshots": [
+    {
+      "title": "Mark the current section in the navigation",
+      "linesOfCode": 1292,
+      "typeCheckMilliseconds": 750,
+      "buildMilliseconds": 5395,
+      "javaScriptDownloadBytes": 140471
+    },
     {
       "title": "Add a navigation",
       "linesOfCode": 1264,
@@ -89,13 +96,6 @@
       "linesOfCode": 762,
       "typeCheckMilliseconds": 671,
       "buildMilliseconds": 4921,
-      "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Come back from the AuthKit page signed in (#35)",
-      "linesOfCode": 745,
-      "typeCheckMilliseconds": 647,
-      "buildMilliseconds": 4860,
       "javaScriptDownloadBytes": 140514
     },
     {
