@@ -17,3 +17,11 @@
   color: inherit;
   font: inherit;
 }
+
+.form button:disabled {
+  opacity: 0.5;
+}
+
+.form p {
+  margin: 0;
+}
