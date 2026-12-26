@@ -10,7 +10,7 @@ const ways = [
   {
     name: "Google",
     description: "Google says who it is.",
-    address: "/sign-in/google",
+    address: routes.signInWithGoogle,
   },
   {
     name: "Password",

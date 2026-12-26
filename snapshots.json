@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Show the AuthKit page from a cloud sandbox",
-    "linesOfCode": 812,
-    "typeCheckMilliseconds": 551,
-    "buildMilliseconds": 3935,
+    "title": "Sign in with Google",
+    "linesOfCode": 832,
+    "typeCheckMilliseconds": 541,
+    "buildMilliseconds": 4018,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Sign in with Google",
+      "linesOfCode": 832,
+      "typeCheckMilliseconds": 541,
+      "buildMilliseconds": 4018,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Show the AuthKit page from a cloud sandbox",
       "linesOfCode": 812,
