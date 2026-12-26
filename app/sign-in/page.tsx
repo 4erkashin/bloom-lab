@@ -26,7 +26,7 @@ const ways = [
   {
     name: "Company account",
     description: "The company behind a work email says who it is (SSO).",
-    address: "/sign-in/company",
+    address: routes.signInWithCompany,
   },
 ];
 

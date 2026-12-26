@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Sign in with a code by email",
-    "linesOfCode": 1100,
-    "typeCheckMilliseconds": 560,
-    "buildMilliseconds": 3954,
+    "title": "Sign in with a company account",
+    "linesOfCode": 1143,
+    "typeCheckMilliseconds": 551,
+    "buildMilliseconds": 3851,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Sign in with a company account",
+      "linesOfCode": 1143,
+      "typeCheckMilliseconds": 551,
+      "buildMilliseconds": 3851,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Sign in with a code by email",
       "linesOfCode": 1100,
@@ -89,13 +96,6 @@
       "linesOfCode": 672,
       "typeCheckMilliseconds": 467,
       "buildMilliseconds": 2719,
-      "javaScriptDownloadBytes": 140517
-    },
-    {
-      "title": "Start one list of addresses (#31)",
-      "linesOfCode": 680,
-      "typeCheckMilliseconds": 482,
-      "buildMilliseconds": 2785,
       "javaScriptDownloadBytes": 140517
     },
     {
