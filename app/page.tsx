@@ -3,6 +3,7 @@ import measured from "@/snapshots.json";
 import { MetricCard } from "./metric-card";
 import { metrics } from "./metrics";
 import styles from "./page.module.css";
+import { routes } from "./routes";
 import { SnapshotTable } from "./snapshot-table";
 
 const { baseline, latest, snapshots } = measured;
@@ -17,7 +18,7 @@ export default function Home() {
         own.
       </p>
       <p>
-        <Link href="/sign-in">Ways to sign in</Link>
+        <Link href={routes.signIn}>Ways to sign in</Link>
       </p>
 
       <div className={styles.metrics}>
