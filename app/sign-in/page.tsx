@@ -15,7 +15,7 @@ const ways = [
   {
     name: "Password",
     description: "Our own form asks for an email and a password.",
-    address: "/sign-in/password",
+    address: routes.signInWithPassword,
   },
   {
     name: "Code by email",

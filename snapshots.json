@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Sign in with Google",
-    "linesOfCode": 832,
-    "typeCheckMilliseconds": 541,
-    "buildMilliseconds": 4018,
+    "title": "Sign in with a password",
+    "linesOfCode": 909,
+    "typeCheckMilliseconds": 565,
+    "buildMilliseconds": 4043,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
+    {
+      "title": "Sign in with a password",
+      "linesOfCode": 909,
+      "typeCheckMilliseconds": 565,
+      "buildMilliseconds": 4043,
+      "javaScriptDownloadBytes": 140514
+    },
     {
       "title": "Sign in with Google",
       "linesOfCode": 832,
@@ -89,13 +96,6 @@
       "linesOfCode": 675,
       "typeCheckMilliseconds": 528,
       "buildMilliseconds": 2867,
-      "javaScriptDownloadBytes": 140895
-    },
-    {
-      "title": "List the ways to sign in (#18)",
-      "linesOfCode": 675,
-      "typeCheckMilliseconds": 477,
-      "buildMilliseconds": 2875,
       "javaScriptDownloadBytes": 140895
     },
     {
