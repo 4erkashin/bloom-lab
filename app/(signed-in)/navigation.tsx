@@ -12,18 +12,37 @@ const sections = [
 
 export function Navigation() {
   const currentAddress = usePathname();
+  const currentIndex = sections.findIndex(
+    (section) => section.address === currentAddress,
+  );
+
+  const sectionWidth = 100 / sections.length;
+  const hiddenOnTheLeft = currentIndex * sectionWidth;
+  const hiddenOnTheRight = 100 - sectionWidth - hiddenOnTheLeft;
 
   return (
     <nav className={styles.navigation}>
-      {sections.map((section) => (
+      {sections.map((section, index) => (
         <Link
           key={section.name}
           href={section.address}
-          aria-current={section.address === currentAddress ? "page" : false}
+          aria-current={index === currentIndex ? "page" : false}
         >
           {section.name}
         </Link>
       ))}
+
+      <div
+        className={styles.invertedCopy}
+        style={{
+          clipPath: `inset(0 ${hiddenOnTheRight}% 0 ${hiddenOnTheLeft}% round 999px)`,
+        }}
+        aria-hidden
+      >
+        {sections.map((section) => (
+          <span key={section.name}>{section.name}</span>
+        ))}
+      </div>
     </nav>
   );
 }
