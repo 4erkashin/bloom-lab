@@ -1,6 +1,7 @@
 import type { Route } from "next";
 
 export const routes = {
+  home: "/",
   callback: "/callback",
   me: "/me",
   signIn: "/sign-in",
