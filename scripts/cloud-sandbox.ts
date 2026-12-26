@@ -4,16 +4,23 @@ import {
   checkOutPullRequest,
   devServerPort,
   installDependencies,
-  startDevServer,
+  startDevServerWithEmulator,
+  startDevServerWithWorkosStaging,
   waitForDevServer,
   workosPort,
 } from "./sandbox-commands.ts";
 
 const stopAfterMinutes = 45;
 
-export async function startCloudSandbox(pullRequest: string) {
+type CloudSandbox = { pullRequest: string; workosStaging?: boolean };
+
+function getSandboxName({ pullRequest, workosStaging }: CloudSandbox) {
+  return workosStaging ? `pr-${pullRequest}-staging` : `pr-${pullRequest}`;
+}
+
+export async function startCloudSandbox(cloudSandbox: CloudSandbox) {
   const sandbox = await Sandbox.getOrCreate({
-    name: `pr-${pullRequest}`,
+    name: getSandboxName(cloudSandbox),
     fetch: fetchThroughProxy,
     source: {
       type: "git",
@@ -24,17 +31,21 @@ export async function startCloudSandbox(pullRequest: string) {
     keepLastSnapshots: { count: 1 },
   });
 
-  await checkOutPullRequest(sandbox, pullRequest);
+  await checkOutPullRequest(sandbox, cloudSandbox.pullRequest);
   await installDependencies(sandbox);
-  await startDevServer(sandbox);
+  if (cloudSandbox.workosStaging) {
+    await startDevServerWithWorkosStaging(sandbox);
+  } else {
+    await startDevServerWithEmulator(sandbox);
+  }
   await waitForDevServer(sandbox);
 
   return sandbox.domain(devServerPort);
 }
 
-export async function deleteCloudSandbox(pullRequest: string) {
+export async function deleteCloudSandbox(cloudSandbox: CloudSandbox) {
   const sandbox = await Sandbox.get({
-    name: `pr-${pullRequest}`,
+    name: getSandboxName(cloudSandbox),
     fetch: fetchThroughProxy,
   });
 
