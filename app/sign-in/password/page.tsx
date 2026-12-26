@@ -5,7 +5,7 @@ import {
 } from "@workos-inc/node";
 import { redirect } from "next/navigation";
 import { getFullAddress, routes } from "@/app/routes";
-import { SignInForm } from "../form";
+import { SignInForm } from "@/app/sign-in/form";
 
 const emailField = "email";
 const passwordField = "password";

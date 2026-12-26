@@ -2,107 +2,107 @@
   "baseline": {
     "title": "Show the codebase's speed and size on the home page (#7)",
     "linesOfCode": 571,
-    "typeCheckMilliseconds": 467,
-    "buildMilliseconds": 2596,
+    "typeCheckMilliseconds": 452,
+    "buildMilliseconds": 2628,
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Say why a sign-in was refused",
-    "linesOfCode": 970,
-    "typeCheckMilliseconds": 567,
-    "buildMilliseconds": 3978,
+    "title": "Check the code with Oxlint",
+    "linesOfCode": 999,
+    "typeCheckMilliseconds": 533,
+    "buildMilliseconds": 3737,
     "javaScriptDownloadBytes": 140514
   },
   "snapshots": [
     {
-      "title": "Say why a sign-in was refused",
+      "title": "Check the code with Oxlint",
+      "linesOfCode": 999,
+      "typeCheckMilliseconds": 533,
+      "buildMilliseconds": 3737,
+      "javaScriptDownloadBytes": 140514
+    },
+    {
+      "title": "Say why a sign-in was refused (#37)",
       "linesOfCode": 970,
-      "typeCheckMilliseconds": 567,
-      "buildMilliseconds": 3978,
+      "typeCheckMilliseconds": 525,
+      "buildMilliseconds": 3724,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Sign in with a password",
+      "title": "Sign in with a password (#22)",
       "linesOfCode": 904,
-      "typeCheckMilliseconds": 565,
-      "buildMilliseconds": 4043,
+      "typeCheckMilliseconds": 534,
+      "buildMilliseconds": 3676,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Sign in with Google",
+      "title": "Sign in with Google (#21)",
       "linesOfCode": 838,
-      "typeCheckMilliseconds": 541,
-      "buildMilliseconds": 4018,
+      "typeCheckMilliseconds": 506,
+      "buildMilliseconds": 3664,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Show the AuthKit page from a cloud sandbox",
+      "title": "Leave rare breaks alone (#45)",
       "linesOfCode": 812,
-      "typeCheckMilliseconds": 551,
-      "buildMilliseconds": 3935,
+      "typeCheckMilliseconds": 508,
+      "buildMilliseconds": 3663,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Sign out",
+      "title": "Show the AuthKit page from a cloud sandbox (#20)",
+      "linesOfCode": 812,
+      "typeCheckMilliseconds": 508,
+      "buildMilliseconds": 3670,
+      "javaScriptDownloadBytes": 140514
+    },
+    {
+      "title": "Sign out (#19)",
       "linesOfCode": 788,
-      "typeCheckMilliseconds": 530,
-      "buildMilliseconds": 3711,
+      "typeCheckMilliseconds": 512,
+      "buildMilliseconds": 3645,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Show what WorkOS signed about the visitor",
+      "title": "Show what WorkOS signed about the visitor (#36)",
       "linesOfCode": 762,
-      "typeCheckMilliseconds": 482,
-      "buildMilliseconds": 3658,
+      "typeCheckMilliseconds": 498,
+      "buildMilliseconds": 3579,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Come back from the AuthKit page signed in",
+      "title": "Come back from the AuthKit page signed in (#35)",
       "linesOfCode": 746,
-      "typeCheckMilliseconds": 495,
-      "buildMilliseconds": 3634,
-      "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Open the AuthKit page",
-      "linesOfCode": 732,
       "typeCheckMilliseconds": 496,
-      "buildMilliseconds": 3660,
+      "buildMilliseconds": 3541,
       "javaScriptDownloadBytes": 140514
     },
     {
-      "title": "Send strangers to sign in",
+      "title": "Open the AuthKit page (#34)",
+      "linesOfCode": 732,
+      "typeCheckMilliseconds": 488,
+      "buildMilliseconds": 3569,
+      "javaScriptDownloadBytes": 140514
+    },
+    {
+      "title": "Send strangers to sign in (#33)",
       "linesOfCode": 724,
-      "typeCheckMilliseconds": 502,
-      "buildMilliseconds": 3380,
+      "typeCheckMilliseconds": 482,
+      "buildMilliseconds": 3257,
       "javaScriptDownloadBytes": 140515
     },
     {
-      "title": "Share the page styles (#32)",
+      "title": "Ask who uses each new file (#42)",
       "linesOfCode": 672,
-      "typeCheckMilliseconds": 467,
-      "buildMilliseconds": 2719,
-      "javaScriptDownloadBytes": 140517
-    },
-    {
-      "title": "Start one list of addresses (#31)",
-      "linesOfCode": 680,
-      "typeCheckMilliseconds": 482,
-      "buildMilliseconds": 2785,
-      "javaScriptDownloadBytes": 140517
-    },
-    {
-      "title": "Turn off Cache Components (#30)",
-      "linesOfCode": 673,
-      "typeCheckMilliseconds": 462,
-      "buildMilliseconds": 3009,
+      "typeCheckMilliseconds": 472,
+      "buildMilliseconds": 2705,
       "javaScriptDownloadBytes": 140517
     },
     {
       "title": "Show the codebase's speed and size on the home page (#7)",
       "linesOfCode": 571,
-      "typeCheckMilliseconds": 467,
-      "buildMilliseconds": 2596,
+      "typeCheckMilliseconds": 452,
+      "buildMilliseconds": 2628,
       "javaScriptDownloadBytes": 137171
     }
   ]
