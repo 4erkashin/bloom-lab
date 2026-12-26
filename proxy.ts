@@ -2,16 +2,11 @@ import { authkit, handleAuthkitProxy } from "@workos-inc/authkit-nextjs";
 import { NextResponse, type NextRequest } from "next/server";
 import { routes } from "@/app/routes";
 
-const openRoutes: string[] = [
-  routes.callback,
-  routes.signIn,
-  routes.signInWithAuthKit,
-  routes.signInWithGoogle,
-  routes.signInWithPassword,
-];
+const openRoutes = [routes.callback, routes.signIn];
 
 export async function proxy(request: NextRequest) {
-  if (openRoutes.includes(request.nextUrl.pathname)) {
+  const { pathname } = request.nextUrl;
+  if (openRoutes.some((route) => pathname.startsWith(route))) {
     return NextResponse.next();
   }
 
