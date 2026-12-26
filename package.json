@@ -7,6 +7,7 @@
     "dev": "next dev",
     "dev:cloud-sandbox": "node scripts/dev-cloud-sandbox.ts",
     "typecheck": "next typegen && tsc --build . scripts",
+    "lint": "oxlint",
     "build": "next build",
     "start": "next start",
     "format": "prettier --write .",
@@ -23,6 +24,8 @@
     "@types/react-dom": "19.3.0",
     "@vercel/sandbox": "5.4.1",
     "es-git": "0.7.0",
+    "oxlint": "1.99.0",
+    "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.3",
     "typescript": "7.0.2",
     "undici": "8.14.1"

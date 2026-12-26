@@ -2,100 +2,100 @@
   "baseline": {
     "title": "Show the codebase's speed and size on the home page (#7)",
     "linesOfCode": 571,
-    "typeCheckMilliseconds": 747,
-    "buildMilliseconds": 4508,
+    "typeCheckMilliseconds": 565,
+    "buildMilliseconds": 3428,
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Share the page styles",
-    "linesOfCode": 672,
-    "typeCheckMilliseconds": 698,
-    "buildMilliseconds": 4038,
+    "title": "Check the code with Oxlint",
+    "linesOfCode": 685,
+    "typeCheckMilliseconds": 609,
+    "buildMilliseconds": 3748,
     "javaScriptDownloadBytes": 140517
   },
   "snapshots": [
     {
-      "title": "Share the page styles",
+      "title": "Check the code with Oxlint",
+      "linesOfCode": 685,
+      "typeCheckMilliseconds": 609,
+      "buildMilliseconds": 3748,
+      "javaScriptDownloadBytes": 140517
+    },
+    {
+      "title": "Start from the established way, one new idea at a time (#39)",
       "linesOfCode": 672,
-      "typeCheckMilliseconds": 698,
-      "buildMilliseconds": 4038,
+      "typeCheckMilliseconds": 604,
+      "buildMilliseconds": 3561,
       "javaScriptDownloadBytes": 140517
     },
     {
-      "title": "Start one list of addresses",
+      "title": "Share the page styles (#32)",
+      "linesOfCode": 672,
+      "typeCheckMilliseconds": 591,
+      "buildMilliseconds": 3591,
+      "javaScriptDownloadBytes": 140517
+    },
+    {
+      "title": "Start one list of addresses (#31)",
       "linesOfCode": 680,
-      "typeCheckMilliseconds": 683,
-      "buildMilliseconds": 3907,
+      "typeCheckMilliseconds": 577,
+      "buildMilliseconds": 3418,
       "javaScriptDownloadBytes": 140517
     },
     {
-      "title": "Turn off Cache Components",
+      "title": "Turn off Cache Components (#30)",
       "linesOfCode": 673,
-      "typeCheckMilliseconds": 724,
-      "buildMilliseconds": 4494,
+      "typeCheckMilliseconds": 564,
+      "buildMilliseconds": 3497,
       "javaScriptDownloadBytes": 140517
     },
     {
       "title": "Read the code with fresh eyes, then try to break the app (#26)",
       "linesOfCode": 675,
-      "typeCheckMilliseconds": 806,
-      "buildMilliseconds": 5147,
+      "typeCheckMilliseconds": 557,
+      "buildMilliseconds": 3645,
       "javaScriptDownloadBytes": 140895
     },
     {
       "title": "List the ways to sign in (#18)",
       "linesOfCode": 675,
-      "typeCheckMilliseconds": 916,
-      "buildMilliseconds": 5085,
+      "typeCheckMilliseconds": 553,
+      "buildMilliseconds": 3509,
       "javaScriptDownloadBytes": 140895
     },
     {
       "title": "Show the codebase's speed and size on the home page (#7)",
       "linesOfCode": 571,
-      "typeCheckMilliseconds": 747,
-      "buildMilliseconds": 4508,
+      "typeCheckMilliseconds": 565,
+      "buildMilliseconds": 3428,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Run the dev server in a Vercel Sandbox (#1)",
       "linesOfCode": 162,
-      "typeCheckMilliseconds": 714,
-      "buildMilliseconds": 4270,
+      "typeCheckMilliseconds": 499,
+      "buildMilliseconds": 3526,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Let agents open pull requests under their own name (#17)",
       "linesOfCode": 88,
-      "typeCheckMilliseconds": 612,
-      "buildMilliseconds": 3869,
+      "typeCheckMilliseconds": 498,
+      "buildMilliseconds": 3449,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Find the branch and the files to run in the cloud (#9)",
       "linesOfCode": 88,
-      "typeCheckMilliseconds": 595,
-      "buildMilliseconds": 4099,
+      "typeCheckMilliseconds": 504,
+      "buildMilliseconds": 3546,
       "javaScriptDownloadBytes": 137171
     },
     {
       "title": "Ask agents for shorter, easier to read text (#16)",
       "linesOfCode": 67,
-      "typeCheckMilliseconds": 601,
-      "buildMilliseconds": 3913,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Declare the dev:cloud-sandbox command (#13)",
-      "linesOfCode": 67,
-      "typeCheckMilliseconds": 605,
-      "buildMilliseconds": 4000,
-      "javaScriptDownloadBytes": 137171
-    },
-    {
-      "title": "Teach agents to verify their changes (#12)",
-      "linesOfCode": 30,
-      "typeCheckMilliseconds": 646,
-      "buildMilliseconds": 4143,
+      "typeCheckMilliseconds": 479,
+      "buildMilliseconds": 3420,
       "javaScriptDownloadBytes": 137171
     }
   ]
