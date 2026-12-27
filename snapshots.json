@@ -9,15 +9,24 @@
     "javaScriptDownloadBytes": 140514
   },
   "latest": {
-    "title": "Give the app warmer colors and the sign-in page a card",
-    "linesOfCode": 1050,
-    "typeCheckMilliseconds": 714,
-    "lintMilliseconds": 476,
-    "formatCheckMilliseconds": 806,
-    "buildMilliseconds": 4427,
+    "title": "Return to the wanted page after signing in",
+    "linesOfCode": 1066,
+    "typeCheckMilliseconds": 728,
+    "lintMilliseconds": 467,
+    "formatCheckMilliseconds": 787,
+    "buildMilliseconds": 4411,
     "javaScriptDownloadBytes": 140379
   },
   "snapshots": [
+    {
+      "title": "Return to the wanted page after signing in",
+      "linesOfCode": 1066,
+      "typeCheckMilliseconds": 728,
+      "lintMilliseconds": 467,
+      "formatCheckMilliseconds": 787,
+      "buildMilliseconds": 4411,
+      "javaScriptDownloadBytes": 140379
+    },
     {
       "title": "Give the app warmer colors and the sign-in page a card",
       "linesOfCode": 1050,
