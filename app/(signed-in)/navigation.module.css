@@ -17,6 +17,35 @@
 .navigation a {
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
-  color: inherit;
+  color: var(--quiet-text);
   text-decoration: none;
+}
+
+.navigation a[aria-current="page"] {
+  anchor-name: --current-page;
+  color: var(--text);
+}
+
+.navigation::before {
+  content: "";
+  position: absolute;
+  position-anchor: --current-page;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation {
+    transition: scale 160ms ease-out;
+  }
+
+  .navigation:active {
+    scale: 0.97;
+  }
+
+  .navigation::before {
+    transition: inset 250ms ease-out;
+  }
 }
