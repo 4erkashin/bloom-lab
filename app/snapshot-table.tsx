@@ -1,4 +1,4 @@
-import type { Snapshot, Metric } from "./metrics";
+import type { Metric, Snapshot } from "./metrics";
 import styles from "./snapshot-table.module.css";
 
 export function SnapshotTable({

@@ -1,4 +1,5 @@
 import type measured from "@/snapshots.json";
+
 import { formatKilobytes, formatLines, formatSeconds } from "./format";
 
 export type Snapshot = (typeof measured.snapshots)[number];

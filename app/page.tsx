@@ -1,5 +1,7 @@
 import Link from "next/link";
+
 import measured from "@/snapshots.json";
+
 import { MetricCard } from "./metric-card";
 import { metrics } from "./metrics";
 import styles from "./page.module.css";

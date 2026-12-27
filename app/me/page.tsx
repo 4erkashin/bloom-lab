@@ -1,6 +1,8 @@
 import { getTokenClaims, signOut, withAuth } from "@workos-inc/authkit-nextjs";
-import { getFullAddress, routes } from "@/app/routes";
+
 import narrowPage from "@/app/narrow-page.module.css";
+import { getFullAddress, routes } from "@/app/routes";
+
 import styles from "./page.module.css";
 
 async function endSession() {

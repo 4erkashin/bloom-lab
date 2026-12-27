@@ -1,4 +1,5 @@
-import { openRepository, type Commit } from "es-git";
+import { openRepository } from "es-git";
+import type { Commit } from "es-git";
 
 const repository = await openRepository(".");
 

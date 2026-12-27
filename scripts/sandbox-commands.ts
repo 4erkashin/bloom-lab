@@ -1,4 +1,5 @@
 import type { Sandbox } from "@vercel/sandbox";
+
 import { routes } from "../app/routes.ts";
 
 export const devServerPort = 3000;
