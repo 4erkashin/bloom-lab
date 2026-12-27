@@ -2,7 +2,7 @@ import type { Route } from "next";
 
 export const routes = {
   me: "/me",
-  signInWithPassword: "/sign-in/password",
+  welcome: "/welcome",
 } satisfies Record<string, Route>;
 
 export function getFullAddress(path: Route) {
