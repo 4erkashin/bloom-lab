@@ -9,13 +9,7 @@
 }
 
 .form input {
-  min-width: 0;
-  padding: 0.625rem;
-  border: 1px solid var(--quiet-text);
-  border-radius: 0.625rem;
   background: var(--page);
-  color: inherit;
-  font: inherit;
 }
 
 .form button:disabled {
