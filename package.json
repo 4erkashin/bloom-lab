@@ -7,7 +7,7 @@
     "postinstall": "cp .env.example .env.development",
     "dev": "concurrently pnpm:dev:app pnpm:dev:workos",
     "dev:app": "next dev",
-    "dev:workos": "workos-emulate --interactive",
+    "dev:workos": "workos-emulate",
     "dev:cloud-sandbox": "node scripts/dev-cloud-sandbox.ts",
     "typecheck": "next typegen && tsc --build . scripts",
     "lint": "oxlint && prettier --check .",
