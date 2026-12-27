@@ -9,15 +9,24 @@
     "javaScriptDownloadBytes": 140514
   },
   "latest": {
-    "title": "Add an open membership page",
-    "linesOfCode": 1185,
-    "typeCheckMilliseconds": 732,
-    "lintMilliseconds": 466,
-    "formatCheckMilliseconds": 835,
-    "buildMilliseconds": 4412,
+    "title": "Fill in the sign-in form with a button",
+    "linesOfCode": 1202,
+    "typeCheckMilliseconds": 730,
+    "lintMilliseconds": 484,
+    "formatCheckMilliseconds": 806,
+    "buildMilliseconds": 4277,
     "javaScriptDownloadBytes": 140629
   },
   "snapshots": [
+    {
+      "title": "Fill in the sign-in form with a button",
+      "linesOfCode": 1202,
+      "typeCheckMilliseconds": 730,
+      "lintMilliseconds": 484,
+      "formatCheckMilliseconds": 806,
+      "buildMilliseconds": 4277,
+      "javaScriptDownloadBytes": 140629
+    },
     {
       "title": "Add an open membership page",
       "linesOfCode": 1185,

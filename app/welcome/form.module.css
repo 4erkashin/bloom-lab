@@ -1,6 +1,13 @@
 .form {
   display: grid;
   gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.fillIn {
+  border: 1px solid var(--quiet-text);
+  background: none;
+  color: inherit;
 }
 
 .form label {
