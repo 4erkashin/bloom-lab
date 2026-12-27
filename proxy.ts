@@ -6,6 +6,7 @@ const openRoutes: string[] = [
   routes.callback,
   routes.signIn,
   routes.signInWithAuthKit,
+  routes.signInWithGoogle,
 ];
 
 export async function proxy(request: NextRequest) {
