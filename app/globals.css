@@ -1,13 +1,14 @@
 :root {
   color-scheme: light dark;
 
-  --page: light-dark(#f9f9f9, #0b0b0b);
-  --surface: light-dark(#ffffff, #191919);
-  --border: light-dark(#e7e7e7, #303030);
-  --text: light-dark(#191919, #efefef);
-  --quiet-text: light-dark(#666666, #9c9c9c);
-  --quiet-mark: light-dark(#c2c2c2, #5c5c5c);
-  --accent: light-dark(#257de0, #338ced);
+  --ink: #1e1b3b;
+  --page: light-dark(#faf8f5, #121020);
+  --surface: light-dark(#ffffff, #1c1930);
+  --border: light-dark(#e4dfd6, #37334f);
+  --text: light-dark(var(--ink), #f3f0ea);
+  --quiet-text: light-dark(#6a677f, #a9a5bd);
+  --quiet-mark: light-dark(#99948c, #4a4562);
+  --accent: light-dark(var(--ink), #6f66cc);
 
   --navigation-room: 6rem;
   scroll-padding-bottom: var(--navigation-room);
@@ -36,9 +37,9 @@ main > p {
 }
 
 button {
-  padding: 0.625rem 1rem;
+  padding: 0.625rem 1.25rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 999px;
   background: var(--accent);
   color: white;
   font: inherit;

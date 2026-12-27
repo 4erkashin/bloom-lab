@@ -9,6 +9,7 @@ import narrowPage from "@/app/narrow-page.module.css";
 import { getFullAddress, routes } from "@/app/routes";
 
 import { SignInForm } from "./form";
+import styles from "./page.module.css";
 
 function getRefusalOrRethrow(error: unknown) {
   if (
@@ -39,25 +40,32 @@ async function checkPassword(form: FormData) {
 
 export default function Welcome() {
   return (
-    <main className={narrowPage.page}>
-      <h1>Welcome to bloom-lab</h1>
-      <p>Ana signs in with ana@demo.example and the password “test”.</p>
+    <div className={styles.columns}>
+      <aside className={styles.introduction}>
+        <strong>Built one small step at a time</strong>
+        <p>Agents write the pull requests, and a person reviews each one.</p>
+      </aside>
 
-      <SignInForm submit={checkPassword}>
-        <label>
-          Email
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
-        <label>
-          Password
-          <input
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
-        </label>
-      </SignInForm>
-    </main>
+      <main className={`${narrowPage.page} ${styles.card}`}>
+        <h1>Welcome to bloom-lab</h1>
+        <p>Ana signs in with ana@demo.example and the password “test”.</p>
+
+        <SignInForm submit={checkPassword}>
+          <label>
+            Email
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              required
+            />
+          </label>
+        </SignInForm>
+      </main>
+    </div>
   );
 }
