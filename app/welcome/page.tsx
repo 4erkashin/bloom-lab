@@ -58,23 +58,9 @@ export default async function Welcome({ searchParams }: PageProps<"/welcome">) {
 
       <main className={`${narrowPage.page} ${styles.card}`}>
         <h1>Welcome to bloom-lab</h1>
-        <p>Ana signs in with ana@demo.example and the password “test”.</p>
 
         <SignInForm submit={checkPassword}>
           <input type="hidden" name="returnTo" value={returnTo} />
-          <label>
-            Email
-            <input name="email" type="email" autoComplete="email" required />
-          </label>
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-            />
-          </label>
         </SignInForm>
       </main>
     </div>

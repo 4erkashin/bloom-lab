@@ -1,7 +1,7 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
-import type { ReactNode, SubmitEvent } from "react";
+import { useActionState, useState } from "react";
+import type { ReactNode } from "react";
 
 import styles from "./form.module.css";
 
@@ -16,20 +16,44 @@ export function SignInForm({
     (_previousRefusal: string, form: FormData) => submit(form),
     "",
   );
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  function submitAndKeepTypedText(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    startTransition(() => action(form));
+  function fillInAsAna() {
+    setEmail("ana@demo.example");
+    setPassword("test");
   }
 
   return (
-    <form
-      action={action}
-      onSubmit={submitAndKeepTypedText}
-      className={styles.form}
-    >
+    <form action={action} className={styles.form}>
       {children}
+
+      <button type="button" onClick={fillInAsAna} className={styles.fillIn}>
+        Fill in as Ana
+      </button>
+      <label>
+        Email
+        <input
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+      </label>
+      <label>
+        Password
+        <input
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+        />
+      </label>
+
       <button disabled={isPending}>Sign in</button>
       <p role="alert">{refusal}</p>
     </form>
