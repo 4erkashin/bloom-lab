@@ -14,9 +14,18 @@ const pages = [
   { name: "Metrics", href: routes.metrics },
 ];
 
+function getPillShape(position: number) {
+  const width = 100 / pages.length;
+  const left = position * width;
+  const right = 100 - left - width;
+
+  return `inset(0 ${right}% 0 ${left}% round 999px)`;
+}
+
 export function Navigation() {
   const pathname = usePathname();
   const [current, setCurrent] = useOptimistic(pathname);
+  const position = pages.findIndex(({ href }) => href === current);
 
   return (
     <nav className={styles.navigation}>
@@ -27,9 +36,19 @@ export function Navigation() {
           aria-current={href === current ? "page" : false}
           onNavigate={() => startTransition(() => setCurrent(href))}
         >
-          {name}
+          <span className={styles.label}>{name}</span>
         </Link>
       ))}
+
+      <div
+        aria-hidden
+        className={styles.highlightedCopy}
+        style={{ clipPath: getPillShape(position) }}
+      >
+        {pages.map(({ name }) => (
+          <span key={name}>{name}</span>
+        ))}
+      </div>
     </nav>
   );
 }

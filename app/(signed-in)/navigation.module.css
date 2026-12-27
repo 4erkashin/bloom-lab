@@ -1,10 +1,11 @@
 .navigation {
+  --gap: 0.25rem;
+
   position: fixed;
   inset: auto 0 1rem;
-  display: flex;
   width: fit-content;
   margin: 0 auto;
-  padding: 0.25rem;
+  padding: var(--gap);
   border: 1px solid var(--border);
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 75%, transparent);
@@ -12,40 +13,51 @@
   box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 12%);
   font-size: 0.9375rem;
   font-weight: 500;
+  text-align: center;
+}
+
+.navigation,
+.highlightedCopy {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+.navigation a,
+.highlightedCopy span {
+  padding: 0.75rem 1rem;
 }
 
 .navigation a {
-  padding: 0.75rem 1.25rem;
   border-radius: 999px;
   color: var(--quiet-text);
   text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.navigation a[aria-current="page"] {
-  anchor-name: --current-page;
-  color: var(--text);
+.label {
+  display: block;
 }
 
-.navigation::before {
-  content: "";
+.highlightedCopy {
   position: absolute;
-  position-anchor: --current-page;
-  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
-  z-index: -1;
-  border-radius: 999px;
-  background: var(--border);
+  inset: var(--gap);
+  background: var(--accent);
+  color: white;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .navigation {
-    transition: scale 160ms ease-out;
+  .label {
+    transition: scale 120ms ease-out;
   }
 
-  .navigation:active {
-    scale: 0.97;
+  a:active .label {
+    scale: 0.9;
   }
 
-  .navigation::before {
-    transition: inset 250ms ease-out;
+  .highlightedCopy {
+    transition: clip-path 300ms ease-out;
   }
 }

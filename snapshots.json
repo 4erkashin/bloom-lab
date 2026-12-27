@@ -9,15 +9,24 @@
     "javaScriptDownloadBytes": 140514
   },
   "latest": {
-    "title": "Mark the tapped page before it opens",
-    "linesOfCode": 1208,
-    "typeCheckMilliseconds": 715,
-    "lintMilliseconds": 489,
-    "formatCheckMilliseconds": 793,
-    "buildMilliseconds": 4168,
-    "javaScriptDownloadBytes": 140770
+    "title": "Show the current page with a sliding dark pill",
+    "linesOfCode": 1239,
+    "typeCheckMilliseconds": 692,
+    "lintMilliseconds": 483,
+    "formatCheckMilliseconds": 800,
+    "buildMilliseconds": 4247,
+    "javaScriptDownloadBytes": 140928
   },
   "snapshots": [
+    {
+      "title": "Show the current page with a sliding dark pill",
+      "linesOfCode": 1239,
+      "typeCheckMilliseconds": 692,
+      "lintMilliseconds": 483,
+      "formatCheckMilliseconds": 800,
+      "buildMilliseconds": 4247,
+      "javaScriptDownloadBytes": 140928
+    },
     {
       "title": "Mark the tapped page before it opens",
       "linesOfCode": 1208,
@@ -115,15 +124,6 @@
       "lintMilliseconds": 488,
       "formatCheckMilliseconds": 832,
       "buildMilliseconds": 4165,
-      "javaScriptDownloadBytes": 140515
-    },
-    {
-      "title": "Keep only the password form (#49)",
-      "linesOfCode": 894,
-      "typeCheckMilliseconds": 718,
-      "lintMilliseconds": 473,
-      "formatCheckMilliseconds": 752,
-      "buildMilliseconds": 4124,
       "javaScriptDownloadBytes": 140515
     },
     {
