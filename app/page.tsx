@@ -20,7 +20,7 @@ export default function Home() {
         own.
       </p>
       <p>
-        <Link href={routes.signIn}>Ways to sign in</Link>
+        <Link href={routes.me}>Who is signed in</Link>
       </p>
 
       <div className={styles.metrics}>

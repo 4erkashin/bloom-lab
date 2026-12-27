@@ -1,7 +1,5 @@
 import type { Sandbox } from "@vercel/sandbox";
 
-import { routes } from "../app/routes.ts";
-
 export const devServerPort = 3000;
 export const workosPort = 4100;
 const clonedFolder = "bloom-lab";
@@ -59,7 +57,7 @@ export async function startDevServer(sandbox: Sandbox) {
   const workos = new URL(sandbox.domain(workosPort));
 
   await runInBackground(sandbox, "pnpm", ["dev"], {
-    NEXT_PUBLIC_WORKOS_REDIRECT_URI: new URL(routes.callback, app).href,
+    NEXT_PUBLIC_WORKOS_REDIRECT_URI: app.href,
     WORKOS_API_HOSTNAME: workos.hostname,
     WORKOS_API_PORT: "443",
     WORKOS_API_HTTPS: "true",

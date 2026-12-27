@@ -21,10 +21,4 @@ export default defineConfig({
     "typescript/no-base-to-string": "off",
     "react/rules-of-hooks": "error",
   },
-  overrides: [
-    {
-      files: ["scripts/**"],
-      rules: { "import/no-relative-parent-imports": "off" },
-    },
-  ],
 });

@@ -1,4 +1,5 @@
 import { getTokenClaims, signOut, withAuth } from "@workos-inc/authkit-nextjs";
+import { redirect } from "next/navigation";
 
 import narrowPage from "@/app/narrow-page.module.css";
 import { getFullAddress, routes } from "@/app/routes";
@@ -9,12 +10,16 @@ async function endSession() {
   "use server";
 
   await signOut({
-    returnTo: getFullAddress(routes.signIn),
+    returnTo: getFullAddress(routes.signInWithPassword),
   });
 }
 
 export default async function Me() {
-  const { user } = await withAuth({ ensureSignedIn: true });
+  const { user } = await withAuth();
+  if (!user) {
+    redirect(routes.signInWithPassword);
+  }
+
   const claims = await getTokenClaims();
 
   return (
