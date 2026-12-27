@@ -1,41 +1,44 @@
+import { getTokenClaims, signOut, withAuth } from "@workos-inc/authkit-nextjs";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
-import measured from "@/snapshots.json";
-
-import { MetricCard } from "./metric-card";
-import { metrics } from "./metrics";
+import narrowPage from "./narrow-page.module.css";
 import styles from "./page.module.css";
-import { routes } from "./routes";
-import { SnapshotTable } from "./snapshot-table";
+import { getFullAddress, routes } from "./routes";
 
-const { baseline, latest, snapshots } = measured;
+async function endSession() {
+  "use server";
 
-export default function Home() {
+  await signOut({
+    returnTo: getFullAddress(routes.welcome),
+  });
+}
+
+export default async function Home() {
+  const { user } = await withAuth();
+  if (!user) {
+    redirect(routes.welcome);
+  }
+
+  const claims = await getTokenClaims();
+
   return (
-    <main className={styles.page}>
-      <h1>bloom-lab</h1>
+    <main className={narrowPage.page}>
+      <h1>Hello, {user.firstName ?? user.email}</h1>
       <p>
-        How fast and how big the codebase is after each change. The dashed line
-        is the baseline: “{baseline.title}”. Timings can move by 15% on their
-        own.
-      </p>
-      <p>
-        <Link href={routes.me}>Who is signed in</Link>
+        WorkOS signed this note about who is here, so a fake or changed one is
+        turned away.
       </p>
 
-      <div className={styles.metrics}>
-        {metrics.map((metric) => (
-          <MetricCard
-            key={metric.name}
-            metric={metric}
-            snapshots={snapshots}
-            baseline={baseline}
-            latest={latest}
-          />
-        ))}
-      </div>
+      <pre className={styles.claims}>{JSON.stringify(claims, null, 2)}</pre>
 
-      <SnapshotTable metrics={metrics} snapshots={snapshots} />
+      <p>
+        <Link href={routes.metrics}>Metrics</Link>
+      </p>
+
+      <form action={endSession}>
+        <button>Sign out</button>
+      </form>
     </main>
   );
 }
