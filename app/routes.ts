@@ -2,6 +2,7 @@ import type { Route } from "next";
 
 export const routes = {
   home: "/",
+  chat: "/chat",
   metrics: "/metrics",
   welcome: "/welcome",
 } satisfies Record<string, Route>;

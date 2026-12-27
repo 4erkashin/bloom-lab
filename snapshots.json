@@ -9,15 +9,24 @@
     "javaScriptDownloadBytes": 140514
   },
   "latest": {
-    "title": "Return to the wanted page after signing in",
-    "linesOfCode": 1066,
-    "typeCheckMilliseconds": 728,
-    "lintMilliseconds": 467,
-    "formatCheckMilliseconds": 787,
-    "buildMilliseconds": 4411,
+    "title": "Add a chat page",
+    "linesOfCode": 1156,
+    "typeCheckMilliseconds": 720,
+    "lintMilliseconds": 489,
+    "formatCheckMilliseconds": 832,
+    "buildMilliseconds": 4373,
     "javaScriptDownloadBytes": 140379
   },
   "snapshots": [
+    {
+      "title": "Add a chat page",
+      "linesOfCode": 1156,
+      "typeCheckMilliseconds": 720,
+      "lintMilliseconds": 489,
+      "formatCheckMilliseconds": 832,
+      "buildMilliseconds": 4373,
+      "javaScriptDownloadBytes": 140379
+    },
     {
       "title": "Return to the wanted page after signing in",
       "linesOfCode": 1066,

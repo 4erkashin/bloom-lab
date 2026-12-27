@@ -1,0 +1,44 @@
+.page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  max-width: 48rem;
+}
+
+.keptAtNewest {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+}
+
+.keptAtNewest ol {
+  display: grid;
+  justify-items: end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.keptAtNewest li {
+  max-width: 80%;
+  padding: 0.625rem 1rem;
+  border-radius: 1.25rem;
+  background: var(--accent);
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+.form input {
+  flex: 1;
+  padding-inline: 1rem;
+  border-radius: 999px;
+}
