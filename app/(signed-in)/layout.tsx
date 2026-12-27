@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { routes } from "@/app/routes";
 
+import { NavigationLink } from "./navigation-link";
 import styles from "./navigation.module.css";
 
 export default function SignedInLayout({ children }: LayoutProps<"/">) {
@@ -9,8 +8,8 @@ export default function SignedInLayout({ children }: LayoutProps<"/">) {
     <>
       {children}
       <nav className={styles.navigation}>
-        <Link href={routes.home}>Home</Link>
-        <Link href={routes.metrics}>Metrics</Link>
+        <NavigationLink href={routes.home}>Home</NavigationLink>
+        <NavigationLink href={routes.metrics}>Metrics</NavigationLink>
       </nav>
     </>
   );

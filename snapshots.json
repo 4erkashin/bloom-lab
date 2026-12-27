@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Add a navigation",
-    "linesOfCode": 924,
-    "typeCheckMilliseconds": 706,
-    "buildMilliseconds": 4298,
-    "javaScriptDownloadBytes": 140515
+    "title": "Mark the current page in the navigation",
+    "linesOfCode": 974,
+    "typeCheckMilliseconds": 730,
+    "buildMilliseconds": 4390,
+    "javaScriptDownloadBytes": 140379
   },
   "snapshots": [
+    {
+      "title": "Mark the current page in the navigation",
+      "linesOfCode": 974,
+      "typeCheckMilliseconds": 730,
+      "buildMilliseconds": 4390,
+      "javaScriptDownloadBytes": 140379
+    },
     {
       "title": "Add a navigation",
       "linesOfCode": 924,
@@ -89,13 +96,6 @@
       "linesOfCode": 812,
       "typeCheckMilliseconds": 672,
       "buildMilliseconds": 4837,
-      "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Sign out (#19)",
-      "linesOfCode": 788,
-      "typeCheckMilliseconds": 688,
-      "buildMilliseconds": 4688,
       "javaScriptDownloadBytes": 140514
     },
     {
