@@ -1,11 +1,12 @@
 import { rmSync, writeFileSync } from "node:fs";
-import { copyAndInstallProjectAt } from "./project-copy.ts";
+
 import { listCommitsNewestFirst } from "./commits.ts";
 import {
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,
   measureFastestMilliseconds,
 } from "./measurements.ts";
+import { copyAndInstallProjectAt } from "./project-copy.ts";
 
 const baselineTitle = "Show the codebase's speed and size on the home page";
 

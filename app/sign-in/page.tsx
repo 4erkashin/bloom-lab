@@ -1,4 +1,5 @@
 import { routes } from "@/app/routes";
+
 import styles from "./page.module.css";
 
 const ways = [

@@ -1,5 +1,5 @@
 import styles from "./metric-card.module.css";
-import type { Snapshot, Metric } from "./metrics";
+import type { Metric, Snapshot } from "./metrics";
 
 export function MetricCard({
   metric,

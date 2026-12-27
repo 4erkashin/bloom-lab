@@ -1,5 +1,7 @@
 import { authkit, handleAuthkitProxy } from "@workos-inc/authkit-nextjs";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
 import { routes } from "@/app/routes";
 
 const openRoutes: string[] = [

@@ -1,5 +1,6 @@
 import { handleAuth } from "@workos-inc/authkit-nextjs";
 import { NextResponse } from "next/server";
+
 import { getFullAddress, routes } from "@/app/routes";
 
 export const GET = handleAuth({
