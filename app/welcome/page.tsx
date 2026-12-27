@@ -22,6 +22,14 @@ function getRefusalOrRethrow(error: unknown) {
   throw error;
 }
 
+function getPageToOpen(form: FormData) {
+  const returnTo = form.get("returnTo");
+
+  return (
+    Object.values(routes).find((route) => route === returnTo) ?? routes.home
+  );
+}
+
 async function checkPassword(form: FormData) {
   "use server";
 
@@ -35,10 +43,12 @@ async function checkPassword(form: FormData) {
     return getRefusalOrRethrow(error);
   }
 
-  redirect(routes.home);
+  redirect(getPageToOpen(form));
 }
 
-export default function Welcome() {
+export default async function Welcome({ searchParams }: PageProps<"/welcome">) {
+  const { returnTo } = await searchParams;
+
   return (
     <div className={styles.columns}>
       <aside className={styles.introduction}>
@@ -51,6 +61,7 @@ export default function Welcome() {
         <p>Ana signs in with ana@demo.example and the password “test”.</p>
 
         <SignInForm submit={checkPassword}>
+          <input type="hidden" name="returnTo" value={returnTo} />
           <label>
             Email
             <input name="email" type="email" autoComplete="email" required />

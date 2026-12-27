@@ -11,7 +11,12 @@ export async function proxy(request: NextRequest) {
 
   const { session, headers } = await authkit(request);
   if (!session.user) {
-    return handleAuthkitProxy(request, headers, { redirect: routes.welcome });
+    const returnTo = new URLSearchParams({
+      returnTo: request.nextUrl.pathname,
+    });
+    return handleAuthkitProxy(request, headers, {
+      redirect: `${routes.welcome}?${returnTo}`,
+    });
   }
 
   return handleAuthkitProxy(request, headers);
