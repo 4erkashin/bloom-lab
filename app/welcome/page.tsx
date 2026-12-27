@@ -34,7 +34,7 @@ async function checkPassword(form: FormData) {
     return getRefusalOrRethrow(error);
   }
 
-  redirect(routes.me);
+  redirect(routes.home);
 }
 
 export default function Welcome() {

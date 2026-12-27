@@ -26,7 +26,7 @@ export const metrics: Metric[] = [
   },
   {
     name: "Browser JS",
-    description: "Download for this page",
+    description: "Download for the home page",
     getValue: (snapshot) => snapshot.javaScriptDownloadBytes,
     format: formatKilobytes,
   },

@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Sign in at /welcome, the only open page",
-    "linesOfCode": 886,
-    "typeCheckMilliseconds": 660,
-    "buildMilliseconds": 4187,
+    "title": "Show the claims on the home page",
+    "linesOfCode": 885,
+    "typeCheckMilliseconds": 631,
+    "buildMilliseconds": 4140,
     "javaScriptDownloadBytes": 140515
   },
   "snapshots": [
+    {
+      "title": "Show the claims on the home page",
+      "linesOfCode": 885,
+      "typeCheckMilliseconds": 631,
+      "buildMilliseconds": 4140,
+      "javaScriptDownloadBytes": 140515
+    },
     {
       "title": "Sign in at /welcome, the only open page",
       "linesOfCode": 886,
@@ -89,13 +96,6 @@
       "linesOfCode": 762,
       "typeCheckMilliseconds": 587,
       "buildMilliseconds": 4260,
-      "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Come back from the AuthKit page signed in (#35)",
-      "linesOfCode": 746,
-      "typeCheckMilliseconds": 578,
-      "buildMilliseconds": 4264,
       "javaScriptDownloadBytes": 140514
     },
     {
