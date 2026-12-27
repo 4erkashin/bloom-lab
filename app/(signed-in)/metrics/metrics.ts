@@ -1,6 +1,6 @@
 import type measured from "@/snapshots.json";
 
-import { formatKilobytes, formatLines, formatSeconds } from "./format";
+import { formatCount, formatKilobytes, formatSeconds } from "./format";
 
 export type Snapshot = (typeof measured.snapshots)[number];
 
@@ -19,6 +19,18 @@ export const metrics: Metric[] = [
     format: formatSeconds,
   },
   {
+    name: "Lint",
+    description: "Any likely mistakes?",
+    getValue: (snapshot) => snapshot.lintMilliseconds,
+    format: formatSeconds,
+  },
+  {
+    name: "Format",
+    description: "Is the code tidy?",
+    getValue: (snapshot) => snapshot.formatCheckMilliseconds,
+    format: formatSeconds,
+  },
+  {
     name: "Build",
     description: "Can it ship?",
     getValue: (snapshot) => snapshot.buildMilliseconds,
@@ -32,8 +44,8 @@ export const metrics: Metric[] = [
   },
   {
     name: "Code",
-    description: "TypeScript and CSS",
+    description: "Lines of TypeScript and CSS",
     getValue: (snapshot) => snapshot.linesOfCode,
-    format: formatLines,
+    format: formatCount,
   },
 ];

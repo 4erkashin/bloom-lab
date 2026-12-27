@@ -6,6 +6,6 @@ export function formatKilobytes(bytes: number) {
   return `${Math.round(bytes / 1000)} kB`;
 }
 
-export function formatLines(count: number) {
-  return `${count.toLocaleString("en")} lines`;
+export function formatCount(count: number) {
+  return count.toLocaleString("en");
 }
