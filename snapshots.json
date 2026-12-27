@@ -7,13 +7,20 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Keep only the password form",
-    "linesOfCode": 894,
-    "typeCheckMilliseconds": 612,
-    "buildMilliseconds": 4134,
+    "title": "Sign in at /welcome, the only open page",
+    "linesOfCode": 886,
+    "typeCheckMilliseconds": 660,
+    "buildMilliseconds": 4187,
     "javaScriptDownloadBytes": 140515
   },
   "snapshots": [
+    {
+      "title": "Sign in at /welcome, the only open page",
+      "linesOfCode": 886,
+      "typeCheckMilliseconds": 660,
+      "buildMilliseconds": 4187,
+      "javaScriptDownloadBytes": 140515
+    },
     {
       "title": "Keep only the password form",
       "linesOfCode": 894,
@@ -89,13 +96,6 @@
       "linesOfCode": 746,
       "typeCheckMilliseconds": 578,
       "buildMilliseconds": 4264,
-      "javaScriptDownloadBytes": 140514
-    },
-    {
-      "title": "Open the AuthKit page (#34)",
-      "linesOfCode": 732,
-      "typeCheckMilliseconds": 548,
-      "buildMilliseconds": 4253,
       "javaScriptDownloadBytes": 140514
     },
     {

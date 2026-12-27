@@ -10,14 +10,14 @@ async function endSession() {
   "use server";
 
   await signOut({
-    returnTo: getFullAddress(routes.signInWithPassword),
+    returnTo: getFullAddress(routes.welcome),
   });
 }
 
 export default async function Me() {
   const { user } = await withAuth();
   if (!user) {
-    redirect(routes.signInWithPassword);
+    redirect(routes.welcome);
   }
 
   const claims = await getTokenClaims();

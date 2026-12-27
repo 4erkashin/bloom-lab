@@ -5,11 +5,10 @@ import {
 } from "@workos-inc/node";
 import { redirect } from "next/navigation";
 
+import narrowPage from "@/app/narrow-page.module.css";
 import { getFullAddress, routes } from "@/app/routes";
-import { SignInForm } from "@/app/sign-in/form";
 
-const emailField = "email";
-const passwordField = "password";
+import { SignInForm } from "./form";
 
 function getRefusalOrRethrow(error: unknown) {
   if (
@@ -27,10 +26,10 @@ async function checkPassword(form: FormData) {
 
   try {
     const answer = await getWorkOS().userManagement.authenticateWithPassword({
-      email: String(form.get(emailField)),
-      password: String(form.get(passwordField)),
+      email: String(form.get("email")),
+      password: String(form.get("password")),
     });
-    await saveSession(answer, getFullAddress(routes.signInWithPassword));
+    await saveSession(answer, getFullAddress(routes.welcome));
   } catch (error) {
     return getRefusalOrRethrow(error);
   }
@@ -38,27 +37,27 @@ async function checkPassword(form: FormData) {
   redirect(routes.me);
 }
 
-export default function Password() {
+export default function Welcome() {
   return (
-    <>
-      <h1>Password</h1>
+    <main className={narrowPage.page}>
+      <h1>Welcome to bloom-lab</h1>
       <p>Ana signs in with ana@demo.example and the password “test”.</p>
 
       <SignInForm submit={checkPassword}>
         <label>
           Email
-          <input name={emailField} type="email" autoComplete="email" required />
+          <input name="email" type="email" autoComplete="email" required />
         </label>
         <label>
           Password
           <input
-            name={passwordField}
+            name="password"
             type="password"
             autoComplete="current-password"
             required
           />
         </label>
       </SignInForm>
-    </>
+    </main>
   );
 }

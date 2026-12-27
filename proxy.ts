@@ -5,15 +5,13 @@ import type { NextRequest } from "next/server";
 import { routes } from "@/app/routes";
 
 export async function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname === routes.signInWithPassword) {
+  if (request.nextUrl.pathname === routes.welcome) {
     return NextResponse.next();
   }
 
   const { session, headers } = await authkit(request);
   if (!session.user) {
-    return handleAuthkitProxy(request, headers, {
-      redirect: routes.signInWithPassword,
-    });
+    return handleAuthkitProxy(request, headers, { redirect: routes.welcome });
   }
 
   return handleAuthkitProxy(request, headers);

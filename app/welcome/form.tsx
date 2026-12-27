@@ -30,7 +30,7 @@ export function SignInForm({
       className={styles.form}
     >
       {children}
-      <button disabled={isPending}>Continue</button>
+      <button disabled={isPending}>Sign in</button>
       <p role="alert">{refusal}</p>
     </form>
   );
