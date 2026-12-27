@@ -1,6 +1,6 @@
 import { rmSync, writeFileSync } from "node:fs";
 
-import { listCommitsNewestFirst } from "./commits.ts";
+import { listCommitsBackTo } from "./commits.ts";
 import {
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,
@@ -8,10 +8,10 @@ import {
 } from "./measurements.ts";
 import { copyAndInstallProjectAt } from "./project-copy.ts";
 
-const baselineTitle = "Show the codebase's speed and size on the home page";
-
-const commits = listCommitsNewestFirst().filter(
-  (commit, index) => index < 12 || commit.summary()?.startsWith(baselineTitle),
+const baselineTitle = "Check the code with Oxlint (#41)";
+const newestFirst = listCommitsBackTo(baselineTitle);
+const commits = newestFirst.filter(
+  (commit, index) => index < 12 || commit.summary() === baselineTitle,
 );
 const snapshots = [];
 
@@ -22,6 +22,11 @@ for (const commit of commits) {
     title: commit.summary(),
     linesOfCode: countLinesOfCode(folder),
     typeCheckMilliseconds: measureFastestMilliseconds("pnpm typecheck", folder),
+    lintMilliseconds: measureFastestMilliseconds("pnpm oxlint", folder),
+    formatCheckMilliseconds: measureFastestMilliseconds(
+      "pnpm prettier --check .",
+      folder,
+    ),
     buildMilliseconds: measureFastestMilliseconds("pnpm build", folder),
     javaScriptDownloadBytes: countJavaScriptDownloadBytesAfterBuild(folder),
   });
@@ -30,7 +35,7 @@ for (const commit of commits) {
 }
 
 const measured = {
-  baseline: snapshots.find(({ title }) => title?.startsWith(baselineTitle)),
+  baseline: snapshots.at(-1),
   latest: snapshots[0],
   snapshots,
 };
