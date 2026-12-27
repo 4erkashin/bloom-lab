@@ -1,31 +1,28 @@
 import { authkit, handleAuthkitProxy } from "@workos-inc/authkit-nextjs";
-import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import { routes } from "@/app/routes";
 
+const openRoutes = new Set<string>([routes.membership, routes.welcome]);
+
 export async function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname === routes.welcome) {
-    return NextResponse.next();
-  }
-
+  const { pathname } = request.nextUrl;
   const { session, headers } = await authkit(request);
-  if (!session.user) {
-    const returnTo = new URLSearchParams({
-      returnTo: request.nextUrl.pathname,
-    });
-    return handleAuthkitProxy(request, headers, {
-      redirect: `${routes.welcome}?${returnTo}`,
-    });
+
+  if (session.user || openRoutes.has(pathname)) {
+    return handleAuthkitProxy(request, headers);
   }
 
-  return handleAuthkitProxy(request, headers);
+  const returnTo = new URLSearchParams({ returnTo: pathname });
+  return handleAuthkitProxy(request, headers, {
+    redirect: `${routes.welcome}?${returnTo}`,
+  });
 }
 
 export const config = {
   /**
    * Runs `proxy` for every address, except the files Next.js serves itself.
-   * The open page needs those too, for its styles and scripts.
+   * The open pages need those too, for their styles and scripts.
    *
    * How to read it, piece by piece:
    * - `/` starts every address

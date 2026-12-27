@@ -9,15 +9,24 @@
     "javaScriptDownloadBytes": 140514
   },
   "latest": {
-    "title": "Add a chat page",
-    "linesOfCode": 1156,
-    "typeCheckMilliseconds": 720,
-    "lintMilliseconds": 489,
-    "formatCheckMilliseconds": 832,
-    "buildMilliseconds": 4373,
-    "javaScriptDownloadBytes": 140379
+    "title": "Add an open membership page",
+    "linesOfCode": 1185,
+    "typeCheckMilliseconds": 732,
+    "lintMilliseconds": 466,
+    "formatCheckMilliseconds": 835,
+    "buildMilliseconds": 4412,
+    "javaScriptDownloadBytes": 140629
   },
   "snapshots": [
+    {
+      "title": "Add an open membership page",
+      "linesOfCode": 1185,
+      "typeCheckMilliseconds": 732,
+      "lintMilliseconds": 466,
+      "formatCheckMilliseconds": 835,
+      "buildMilliseconds": 4412,
+      "javaScriptDownloadBytes": 140629
+    },
     {
       "title": "Add a chat page",
       "linesOfCode": 1156,
