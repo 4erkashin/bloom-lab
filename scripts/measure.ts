@@ -24,7 +24,7 @@ for (const commit of commits) {
     typeCheckMilliseconds: measureFastestMilliseconds("pnpm typecheck", folder),
     lintMilliseconds: measureFastestMilliseconds("pnpm oxlint", folder),
     formatCheckMilliseconds: measureFastestMilliseconds(
-      "pnpm prettier --check .",
+      "pnpm format --check",
       folder,
     ),
     buildMilliseconds: measureFastestMilliseconds("pnpm build", folder),

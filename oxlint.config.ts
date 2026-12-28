@@ -15,6 +15,10 @@ export default defineConfig({
   rules: {
     curly: "error",
     "no-use-before-define": "error",
+    "sort-imports": [
+      "error",
+      { ignoreDeclarationSort: true, ignoreCase: true },
+    ],
     "import/no-relative-parent-imports": "error",
     "import/consistent-type-specifier-style": "error",
     "typescript/no-non-null-assertion": "error",
