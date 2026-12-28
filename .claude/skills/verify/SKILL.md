@@ -5,14 +5,15 @@ description: Check a change by having its code read with fresh eyes, then openin
 
 ## Read the code
 
-1. Run `pnpm lint` and fix what it reports.
+1. Run `pnpm fix`, which sorts and formats the code,
+   then `pnpm lint`, and fix what it still reports.
 2. Ask a fresh agent to answer [questions.md](questions.md) about the change.
    Give it the branch, but not your reasoning or what you expect it to find.
 3. Fix the kind of problem, not only the line:
    look for the same thing in the rest of the change
    and in every pull request stacked with it.
    Each fix goes into the lowest pull request that has the problem.
-   Then run `pnpm lint` again.
+   Then run both commands again.
 4. If the fixes were more than a few lines, ask a new agent again.
 
 ## Run the app
