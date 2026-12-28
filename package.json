@@ -17,6 +17,7 @@
     "measure": "node scripts/measure.ts"
   },
   "dependencies": {
+    "@stylexjs/stylex": "0.19.2",
     "@workos-inc/authkit-nextjs": "4.7.0",
     "@workos-inc/node": "12.6.0",
     "next": "16.5.2",
@@ -25,6 +26,8 @@
   },
   "devDependencies": {
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
+    "@stylexjs/babel-plugin": "0.19.2",
+    "@stylexjs/postcss-plugin": "0.19.2",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
