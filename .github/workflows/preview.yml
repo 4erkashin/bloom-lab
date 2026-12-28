@@ -1,0 +1,40 @@
+name: Preview
+
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, closed, reopened]
+
+permissions:
+  contents: write
+
+concurrency: preview-${{ github.event.pull_request.number }}
+
+env:
+  PREVIEW_BRANCH: preview/${{ github.event.pull_request.number }}
+
+jobs:
+  update:
+    if: >-
+      github.event.pull_request.state == 'open' &&
+      contains(github.event.pull_request.labels.*.name, 'preview')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
+      # Vercel builds a branch when it moves, not when it appears, so a new one starts one step behind
+      - run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$PREVIEW_BRANCH" -f sha="$BASE" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+      - run: git push --force origin "HEAD:refs/heads/$PREVIEW_BRANCH"
+
+  delete:
+    if: >-
+      github.event.action == 'unlabeled' && github.event.label.name == 'preview' ||
+      github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$PREVIEW_BRANCH"
+        env:
+          GH_TOKEN: ${{ github.token }}
