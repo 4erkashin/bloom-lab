@@ -4,12 +4,6 @@
   margin-top: 1.5rem;
 }
 
-.fillIn {
-  border: 1px solid var(--quiet-text);
-  background: none;
-  color: inherit;
-}
-
 .form label {
   display: grid;
   gap: 0.25rem;

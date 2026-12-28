@@ -1,15 +1,6 @@
 :root {
   color-scheme: light dark;
 
-  --ink: #1e1b3b;
-  --page: light-dark(#faf8f5, #121020);
-  --surface: light-dark(#ffffff, #1c1930);
-  --border: light-dark(#e4dfd6, #37334f);
-  --text: light-dark(var(--ink), #f3f0ea);
-  --quiet-text: light-dark(#6a677f, #a9a5bd);
-  --quiet-mark: light-dark(#99948c, #4a4562);
-  --accent: light-dark(var(--ink), #6f66cc);
-
   --navigation-room: 6rem;
   scroll-padding-bottom: var(--navigation-room);
 }
@@ -59,3 +50,5 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+@stylex;
