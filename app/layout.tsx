@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Tells the browser about dark mode before the CSS arrives.
- * Without it, a dark page starts with a white blink.
+ * Keeps Chromium dark until the CSS arrives, instead of a white blink.
+ * WebKit, which iPhone browsers use, paints nothing before the CSS anyway.
  *
  * @see {@link https://web.dev/articles/color-scheme | Why the CSS alone is too late}
  */
