@@ -4,13 +4,15 @@ import * as stylex from "@stylexjs/stylex";
 import { useActionState, useState } from "react";
 import type { ReactNode } from "react";
 
+import { colors } from "@/app/colors.stylex";
+
 import styles from "./form.module.css";
 
 const buttonStyles = stylex.create({
   fillIn: {
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "var(--quiet-text)",
+    borderColor: colors["--quiet-text"],
     backgroundColor: "transparent",
     color: "inherit",
   },
