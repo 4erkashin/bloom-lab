@@ -1,3 +1,17 @@
+## How work gets done
+
+Do every change in this repo
+with [the `deliver` skill](.claude/skills/deliver/SKILL.md).
+Whoever writes a change never checks it.
+Separate agents do, so start them without being asked.
+Only docs that no agent or program follows go without a check.
+An agent that was given a role does only that role.
+
+Try a thing before suggesting it, in a comment or an answer too.
+If trying it would change something real, use a copy or ask first.
+"I haven't checked" only counts together with
+what stopped the check and what would unblock it.
+
 ## Before writing code
 
 Look up how the current official docs of the framework and its libraries
@@ -51,7 +65,11 @@ How it works belongs in the code.
 If a line would still leave a reviewer stuck, fix the line first,
 and explain it only if that fails.
 
-Open, stack and answer pull requests with the `pull-request` skill.
+Neither they nor commit messages mention the tool or session that wrote them,
+even if that tool asks for it.
+
+Open, stack and answer pull requests
+with [the `pull-request` skill](.claude/skills/pull-request/SKILL.md).
 
 ## Markdown files
 

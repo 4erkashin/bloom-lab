@@ -1,43 +1,62 @@
 ---
 name: verify
-description: Check a change by having its code read with fresh eyes, then opening the app and trying to break it. Use before finishing any change, except to docs alone.
+description: Have a committed change tested and reviewed by agents that didn't write it, and settle what they find. Use before pushing any change, except to docs that no agent or program follows.
 ---
 
-## Read the code
+Whoever wrote the change doesn't check it, and neither do you if you wrote it.
 
-1. Run `pnpm fix`, which sorts and formats the code,
-   then `pnpm lint`, and fix what it still reports.
-2. Ask a fresh agent to answer [questions.md](questions.md) about the change.
-   Give it the branch, but not your reasoning or what you expect it to find.
-3. Fix the kind of problem, not only the line:
-   look for the same thing in the rest of the change
-   and in every pull request stacked with it.
-   Each fix goes into the lowest pull request that has the problem.
-   Then run both commands again.
-4. If the fixes were more than a few lines, ask a new agent again.
+## Check
 
-## Run the app
+1. Run `pnpm fix` and `pnpm lint`,
+   then do step 1 of "Open" in [pull-request](../pull-request/SKILL.md),
+   which commits the change.
+   Don't push yet.
+   The commit is what gets checked, so nothing may change it afterwards.
+2. Start the `tester` and the `reviewer` together on that commit,
+   or the one that the table in [deliver](../deliver/SKILL.md) names.
+   - Both get the owner's request word for word, the branch
+     and the full hash of the commit.
+   - Both get the acceptance criteria, and the tester how to start the app.
+   - Neither gets your reasoning, the developer's report,
+     the other one's findings or what you expect.
+3. Look at `git status` and `git log`.
+   Neither of them may have changed the branch.
 
-Skip this part if the change can't affect what the app shows or does.
+The roles live in `.claude/agents`.
+If your agent types don't include one,
+start a general agent and tell it to follow only that file.
 
-1. Run `pnpm build`: some mistakes show up only there.
-   Then start the app with `pnpm dev`.
-2. Open every page the change touches at phone size, then desktop.
-   Use the Playwright already on your machine and don't add it to the repo.
-   Look at the screenshots and read the browser console.
-3. Try to break the change on every page and in every message it can show:
-   empty, odd or huge data, the same tap twice, a reload halfway,
-   the back button, dark mode, the narrowest screen.
-4. Fix what broke, then go back to step 2.
-   Don't add code for a break that is rare and that a reload recovers from:
-   give it one line in the report.
-   Lost data, or the wrong person getting in, is always fixed.
+## Settle what they find
 
-## Report
+- Try each finding yourself before you accept or reject it.
+  When two agents disagree, the one who can show it is right.
+- Never drop a finding silently.
+  Each one you reject goes into the result, with what shows it is wrong.
+  If you wrote the change, a "must fix" isn't yours to reject:
+  a new agent in the same role decides, with your evidence.
+- Hand the accepted ones back to whoever wrote the code.
+  Each fix goes into the lowest pull request of a stack that has the problem.
+- A fix makes a new commit.
+  The role that found the problem checks it again,
+  with everything else the fix could affect.
+  The other results still count, with the commit they came from.
+  A fix of more than a few lines also gets a new reviewer.
+- After a rebase the results still count
+  if `git range-diff` shows no change.
+  Put the new commit on top and the one they came from beside them.
+- If the third round still finds something that must be fixed,
+  the approach is wrong.
+  Go back to the facts instead of patching.
 
-Say what the reader found, what you tried in the app and what it showed,
-with a screenshot.
-If the app didn't start, give the error.
+## Result
 
-When a reviewer finds something the questions missed
-and it could happen in other code too, add a question for it.
+Write one line per criterion: **passed** with evidence someone can repeat,
+**failed**, **blocked** by what, or **unverified** and why.
+Without a tester, the reviewer decides each one:
+code needs a command that shows it, instructions need the lines.
+The change is verified when every criterion passed
+and nothing that must be fixed is open.
+Otherwise say "not verified" and what that could hide.
+
+Put the full hash of the commit above the lines.
+For docs that nobody checked, the line is "not checked, docs only".
