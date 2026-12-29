@@ -22,13 +22,10 @@ export function SignInForm({
   submit,
   children,
 }: {
-  submit: (form: FormData) => Promise<string>;
+  submit: (previousRefusal: string, form: FormData) => Promise<string>;
   children: ReactNode;
 }) {
-  const [refusal, action, isPending] = useActionState(
-    (_previousRefusal: string, form: FormData) => submit(form),
-    "",
-  );
+  const [refusal, action, isPending] = useActionState(submit, "");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 

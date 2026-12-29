@@ -30,7 +30,7 @@ function getPageToOpen(form: FormData) {
   );
 }
 
-async function checkPassword(form: FormData) {
+async function checkPassword(_previousRefusal: string, form: FormData) {
   "use server";
 
   try {
