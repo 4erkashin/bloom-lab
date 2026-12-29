@@ -69,8 +69,8 @@ Have the researcher try to show that the step isn't needed:
    with everything else that is open right now?
    Name the order if there is one.
 3. Is this the whole list?
-   Ask once, with links, and only for steps that have been tried or that
-   the current docs describe.
+   Ask once, with links, and only for steps that have been tried.
+   If a step can't be tried, say why and link the current docs for it.
 
 Ask the owner about direction, priorities, cost, risk and taste.
 Everything else is yours to find out.

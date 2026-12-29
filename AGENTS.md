@@ -7,6 +7,11 @@ Separate agents do, so start them without being asked.
 Only docs that no agent or program follows go without a check.
 An agent that was given a role does only that role.
 
+Try a thing before suggesting it, in a comment or an answer too.
+If trying it would change something real, use a copy or ask first.
+"I haven't checked" only counts together with
+what stopped the check and what would unblock it.
+
 ## Before writing code
 
 Look up how the current official docs of the framework and its libraries
