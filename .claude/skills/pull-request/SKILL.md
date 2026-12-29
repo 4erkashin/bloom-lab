@@ -1,22 +1,24 @@
 ---
 name: pull-request
-description: Open, stack, update or answer a pull request. Use before doing any of these on GitHub.
+description: Open, stack, preview, update or answer a pull request. Use before doing any of these on GitHub.
 ---
 
 Agents are signed in to GitHub as the owner of this repo.
 So never approve, submit a review or merge: it would count as the owner's.
 Pull requests and comments go through a GitHub App instead, `lab-implementer`.
 
+Run the commands below inside the repo:
+`gh` fills in `{owner}` and `{repo}` by itself.
+
 ## Open
 
-1. If the code changed, commit it, run `pnpm measure`
-   and add the new `snapshots.json` to the same commit.
+1. Commit the change.
+   Run `pnpm measure` only when the owner asks for it.
 2. Push the branch and open the pull request as the app.
-   One opened as the owner can never be merged,
-   because nobody can approve their own.
+   The owner can't approve one opened under their own name.
 
    ```sh
-   gh api -X POST repos/4erkashin/bloom-lab/actions/workflows/open-pull-request.yml/dispatches \
+   gh api -X POST repos/{owner}/{repo}/actions/workflows/open-pull-request.yml/dispatches \
      -f ref=main \
      -f 'inputs[branch]=claude/example' \
      -f 'inputs[title]=Add an example' \
@@ -35,8 +37,8 @@ Pull requests and comments go through a GitHub App instead, `lab-implementer`.
 Use GitHub's own stacks, listed from the bottom up:
 
 ```sh
-gh api -X POST repos/4erkashin/bloom-lab/stacks --input - <<< '{"pull_requests":[1,2]}'
-gh api -X POST repos/4erkashin/bloom-lab/stacks/STACK/add --input - <<< '{"pull_requests":[3]}'
+gh api -X POST repos/{owner}/{repo}/stacks --input - <<< '{"pull_requests":[1,2]}'
+gh api -X POST repos/{owner}/{repo}/stacks/STACK/add --input - <<< '{"pull_requests":[3]}'
 ```
 
 To insert one in the middle, send a `POST` to `stacks/STACK/unstack`,
@@ -47,15 +49,29 @@ After each merge, fetch before changing anything:
 GitHub usually rebases the ones above, but not always.
 Then check that each one lists only the files it should touch.
 
+## Preview
+
+To let someone try a change, add the label `preview`.
+In a stack, only the top pull request gets it,
+so move the label when the stack grows.
+
+```sh
+gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
+```
+
+Vercel's check on the pull request then links to the preview,
+and every later push updates it,
+except while the pull request has a merge conflict.
+
 ## Update
 
-A push that changes any line removes an approval, even in `snapshots.json`.
+A push that changes any line removes an approval.
 Look at the reviews right before pushing.
 
 ## Answer
 
 ```sh
-gh api -X POST repos/4erkashin/bloom-lab/actions/workflows/comment.yml/dispatches \
+gh api -X POST repos/{owner}/{repo}/actions/workflows/comment.yml/dispatches \
   -f ref=main \
   -f 'inputs[pull_request]=1' \
   -f 'inputs[reply_to]=COMMENT_ID' \
