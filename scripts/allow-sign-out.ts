@@ -1,6 +1,6 @@
 import { WorkOS } from "@workos-inc/node";
 
-import { routes } from "#routes";
+import { routes } from "@/app/routes";
 
 const { VERCEL_BRANCH_URL = "" } = process.env;
 const signOutAddresses = "/user_management/logout_uris";
