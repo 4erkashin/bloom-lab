@@ -9,6 +9,7 @@ jobs:
   checks:
     name: Checks
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
@@ -22,6 +23,6 @@ jobs:
           - name: Type check
             run: pnpm typecheck
             working-directory: ../typecheck
-          - name: Build
-            run: pnpm build
+          - name: Build and test
+            run: pnpm test
             working-directory: ../build
