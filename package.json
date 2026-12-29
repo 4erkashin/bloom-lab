@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#routes": "./app/routes.ts"
+  },
   "scripts": {
     "postinstall": "cp .env.example .env.development",
     "dev": "concurrently pnpm:dev:app pnpm:dev:workos",
