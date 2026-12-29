@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "oxnode scripts/allow-sign-out.ts && pnpm build",
+  "buildCommand": "oxnode scripts/preflight.ts && pnpm build",
   "git": {
     "deploymentEnabled": {
       "**": false,
