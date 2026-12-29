@@ -45,7 +45,7 @@
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "download"
     }
   },
   "packageManager": "pnpm@12.29.0"
