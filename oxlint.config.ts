@@ -21,6 +21,14 @@ export default defineConfig({
     ],
     "import/no-relative-parent-imports": "error",
     "import/consistent-type-specifier-style": "error",
+    "typescript/no-floating-promises": [
+      "error",
+      {
+        allowForKnownSafeCalls: [
+          { from: "package", package: "node:test", name: "test" },
+        ],
+      },
+    ],
     "typescript/no-non-null-assertion": "error",
     "typescript/no-base-to-string": "off",
     "react/rules-of-hooks": "error",

@@ -1,1 +1,4 @@
+# pnpm's usual address for Node also asks unofficial-builds.nodejs.org, which cloud threads can't reach
+nodeDownloadMirrors:
+  release: https://nodejs.org/dist/
 saveExact: true
