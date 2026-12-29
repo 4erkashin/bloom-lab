@@ -16,6 +16,14 @@ on:
       description:
         required: true
         type: string
+      checked_commit:
+        description: Full hash of the commit that was checked
+        required: true
+        type: string
+      evidence:
+        description: One line per criterion, passed, failed, blocked or unverified
+        required: true
+        type: string
 
 permissions: {}
 
@@ -30,6 +38,22 @@ jobs:
           private-key: ${{ secrets.AGENT_PRIVATE_KEY }}
           permission-pull-requests: write
 
+      - name: Refuse work without evidence for its newest commit
+        run: |
+          newest_commit=$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "refs/heads/$BRANCH" | cut -f 1)
+          if [[ -z "$newest_commit" || "$CHECKED_COMMIT" != "$newest_commit" ]]; then
+            echo "::error::Checked $CHECKED_COMMIT, but $BRANCH is at ${newest_commit:-nothing}"
+            exit 1
+          fi
+          if [[ "$EVIDENCE" != *[![:space:]]* ]]; then
+            echo "::error::There is no evidence"
+            exit 1
+          fi
+        env:
+          BRANCH: ${{ inputs.branch }}
+          CHECKED_COMMIT: ${{ inputs.checked_commit }}
+          EVIDENCE: ${{ inputs.evidence }}
+
       - run: gh pr create --head "$BRANCH" --base "$ONTO" --title "$TITLE" --body "$DESCRIPTION" --reviewer "$GITHUB_REPOSITORY_OWNER"
         env:
           GH_TOKEN: ${{ steps.agent.outputs.token }}
@@ -37,4 +61,13 @@ jobs:
           BRANCH: ${{ inputs.branch }}
           ONTO: ${{ inputs.onto }}
           TITLE: ${{ inputs.title }}
-          DESCRIPTION: ${{ inputs.description }}
+          DESCRIPTION: |
+            ${{ inputs.description }}
+
+            <details><summary>How it was checked</summary>
+
+            Commit ${{ inputs.checked_commit }}
+
+            ${{ inputs.evidence }}
+
+            </details>
