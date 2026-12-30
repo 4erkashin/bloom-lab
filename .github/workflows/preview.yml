@@ -4,14 +4,13 @@ on:
   pull_request:
     types: [labeled, unlabeled, synchronize, closed, reopened]
 
-permissions:
-  contents: write
-  pull-requests: write
+permissions: {}
 
 concurrency: preview-${{ github.event.pull_request.number }}
 
 env:
   PREVIEW_BRANCH: preview/${{ github.event.pull_request.number }}
+  PREVIEW_URL: https://bloom-lab-git-preview-${{ github.event.pull_request.number }}-bloom-us.vercel.app
 
 jobs:
   update:
@@ -19,6 +18,9 @@ jobs:
       github.event.pull_request.state == 'open' &&
       contains(github.event.pull_request.labels.*.name, 'preview')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,7 +32,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
       - run: git push --force origin "HEAD:refs/heads/$PREVIEW_BRANCH"
       # Vercel sees only the preview branch, which has no pull request to comment on: https://vercel.com/docs/git/vercel-for-github
-      - run: gh pr comment "$PULL_REQUEST" --edit-last --create-if-none --body "[Open the preview](https://bloom-lab-git-preview-$PULL_REQUEST-bloom-us.vercel.app) once the Vercel check is green."
+      - run: gh pr comment "$PULL_REQUEST" --edit-last --create-if-none --body "[Open the preview]($PREVIEW_URL) once the Vercel check is green."
         env:
           GH_TOKEN: ${{ github.token }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}
@@ -40,6 +42,8 @@ jobs:
       github.event.action == 'unlabeled' && github.event.label.name == 'preview' ||
       github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$PREVIEW_BRANCH"
         env:

@@ -70,7 +70,7 @@ gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
 
 A comment on the pull request then links to the preview,
 which is ready once Vercel's check is green.
-Every later push updates it,
+Every later push updates the preview,
 except while the pull request has a merge conflict.
 
 ## Update
