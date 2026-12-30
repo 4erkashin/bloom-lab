@@ -3,11 +3,14 @@ name: research
 description: Find out whether an idea is worth building, with several independent researchers who answer the same questions. Use for every new idea, before any code.
 ---
 
-Start several researchers, each in a thread of its own,
-with the same brief and no side to defend.
-They aren't the `researcher` role in `.claude/agents`,
+The project chat, which starts the threads, gives several researchers
+the same brief, each in a thread of its own and with no side to defend.
+Afterwards it merges the results and shows where they differ.
+
+These researchers aren't the `researcher` role in `.claude/agents`,
 which settles the facts for a change.
-A thread that was started this way follows only the next section.
+If your brief makes you one of these researchers,
+skip this part and follow the rest of this skill.
 
 ## What each researcher does
 
@@ -38,12 +41,8 @@ If a group's answers sink the idea, stop there and say so.
    - What do we gain if it works?
    - What is the smallest version that would still help?
    - How will people find it?
-4. **How will we know?** Answer for the lab and for Bloom.
+4. **How will we know?**
+   Answer for the lab and for Bloom.
    - What will we measure?
    - How much use do we need before the numbers mean anything?
    - How will we tell its effect from other causes?
-
-## Afterwards
-
-Whoever started the researchers merges the results
-and shows where they differ.
