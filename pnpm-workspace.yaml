@@ -2,3 +2,6 @@
 nodeDownloadMirrors:
   release: https://nodejs.org/dist/
 saveExact: true
+# Convex uses esbuild, which works without the script it wants to run after its install
+allowBuilds:
+  esbuild: false
