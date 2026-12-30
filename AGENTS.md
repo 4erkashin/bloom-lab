@@ -7,10 +7,41 @@ Separate agents do, so start them without being asked.
 Only docs that no agent or program follows go without a check.
 An agent that was given a role does only that role.
 
-Try a thing before suggesting it, in a comment or an answer too.
+Check before claiming, and try a thing before suggesting it,
+in a comment or an answer too.
 If trying it would change something real, use a copy or ask first.
 "I haven't checked" only counts together with
 what stopped the check and what would unblock it.
+
+When a later thread would need what you learned,
+write it down where that thread will find it:
+how we build goes in this file or a skill,
+what we want to build goes in a GitHub issue.
+A chat message doesn't count.
+
+## Working with the owner
+
+- When evidence speaks against the owner's idea,
+  say so and show the alternative.
+- When you were wrong, say that first, and never present it as good news.
+- Don't invent time frames, limits or any other numbers.
+  Measure, or say that nobody has measured it.
+- The owner reads on a phone: outcome first, short, with links.
+  Explain through concrete examples.
+
+## Before building
+
+Research an idea before any code,
+with [the `research` skill](.claude/skills/research/SKILL.md).
+
+Return early: first test the assumption that would sink the plan if it's wrong.
+If it is wrong, stop and tell the owner.
+
+Decide everything you can yourself.
+Ask the owner before building if the result may not be worth it,
+if they can't try it on their phone,
+or if it needs an account, secret or payment only they can give.
+Don't build around it while the question is open.
 
 ## Before writing code
 
