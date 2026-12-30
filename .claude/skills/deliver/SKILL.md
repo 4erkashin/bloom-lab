@@ -10,37 +10,66 @@ because another repo in the same thread may have one with the same name.
 
 ## 1. Choose the size
 
-| The work                                                          | Who takes part                                                |
-| ----------------------------------------------------------------- | ------------------------------------------------------------- |
-| Docs that no agent or program follows                             | You alone                                                     |
-| Words or colors on a page                                         | You write, the tester opens the page                          |
-| Skills, roles and rules, or code that behaves as before           | You write, the reviewer reads                                 |
-| Anything that changes what the app, a script or a workflow does   | You or the developer write, the tester and the reviewer check |
-| Sign-in, stored data, permissions, money, or facts you don't have | The researcher first, then all of the above                   |
+| The work                                                                           | Who takes part                                |
+| ---------------------------------------------------------------------------------- | --------------------------------------------- |
+| Docs that no agent or program follows                                              | You alone                                     |
+| Words or colors on a page                                                          | You write, the tester opens the page          |
+| Skills, roles and rules, or code that behaves as before                            | You write, the reviewer reads                 |
+| A few lines that change what the app, a script or a workflow does                  | You write, the tester and the reviewer check  |
+| Anything bigger, sign-in, stored data, permissions, money, or facts you don't have | All of it: preflight, challenge, build, check |
 
 Give the writing to the developer when it is more than a few lines,
 or when several parts can be written at the same time.
 More agents than the table says need a reason.
+When the work outgrows its row, stop and go on from the new one.
 
-## 2. Settle the facts
+## 2. Preflight
 
-Write down what you believe about the task, and mark what you only assume.
-Check each assumption that the work stands on:
-a quick one yourself, the rest through the researcher.
-Ask for what is true, and don't say what you expect to hear.
+The last row of the table needs all of this.
+For the others, ask yourself two things before you start:
+is the request still true, and what will the owner see at the end?
+If an answer is bad, do the whole preflight.
 
-Then write the acceptance criteria, before any code.
+Have the researcher do the preflight that its role describes.
+It gets the owner's request word for word and links to what it names,
+not your plan and not what you expect to hear.
+
+Send the owner the part of the report that is written for them,
+word for word and before anything is built.
+
+- **go**: carry on without waiting for an answer.
+- **ask**: build nothing until the owner answers.
+  An answer counts only when they give it in the conversation,
+  because agents write on GitHub under the same name.
+- **don't build**: stop, and let the owner decide.
+
+A limit that decides whether the owner can use the result is an **ask** too,
+whoever finds it and however late.
+Never turn it into an acceptance criterion.
+
+## 3. Plan
+
+Write the acceptance criteria before any code.
 Each one is something a stranger could try and see fail.
 Include what must never happen, not only what should.
 
-## 3. Build
+For the last row of the table, also write the plan in ten lines at most.
+Give both to the reviewer with the request and the preflight,
+to challenge them while changing course costs nothing.
+Change the plan, or show what makes a finding wrong.
+The reviewer's questions for the owner are an **ask**.
+
+## 4. Build
+
+Build the riskiest step first.
+Go on only when an agent that didn't write it has seen it work.
 
 The developer gets the owner's request word for word,
-the facts, the criteria and the branch.
+the facts, the plan, the criteria and the branch.
 Changes that don't touch the same files can be built at the same time,
 each in its own worktree.
 
-## 4. Check
+## 5. Check
 
 Follow [verify](../verify/SKILL.md), unless you work alone on docs.
 
@@ -48,7 +77,7 @@ Prefer a check that a machine repeats over an opinion.
 If the tester had to try something by hand that could break again,
 and a test for it stays small, add the test.
 
-## 5. Finish
+## 6. Finish
 
 Push and open it with [pull-request](../pull-request/SKILL.md).
 
