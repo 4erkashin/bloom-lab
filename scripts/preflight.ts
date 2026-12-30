@@ -1,6 +1,7 @@
 import { WorkOS } from "@workos-inc/node";
 
 import { routes } from "@/app/routes";
+import { previewDomain } from "@/preview-domain";
 import emulator from "@/workos-emulate.config.json" with { type: "json" };
 
 const variables = [
@@ -79,7 +80,7 @@ function coverEveryPreview(domain: string) {
  * This never removes an address: another preview may still need it.
  */
 async function allowSignOut() {
-  const address = coverEveryPreview(process.env.VERCEL_BRANCH_URL ?? "");
+  const address = coverEveryPreview(previewDomain ?? "");
   const workos = new WorkOS();
   const answer = await workos.get<{ data: { uri: string }[] }>(
     signOutAddresses,
