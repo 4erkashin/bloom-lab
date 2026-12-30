@@ -1,0 +1,116 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { WorkOS } from "@workos-inc/node";
+
+import {
+  addPreviewAddress,
+  removeAddressesWithoutBranch,
+} from "./sign-out-addresses.ts";
+
+const main = "https://bloom-lab-git-main-bloom-us.vercel.app/welcome";
+const preview96 =
+  "https://bloom-lab-git-preview-96-bloom-us.vercel.app/welcome";
+const preview97 = "https://bloom-lab-git-preview-97-bloom-us.vercel.app/hello";
+const closedPreviews = [
+  "https://bloom-lab-git-preview-9-bloom-us.vercel.app/welcome",
+  "https://bloom-lab-git-preview-9-bloom-us.vercel.app/hello",
+  "https://old-name-git-preview-9-bloom-us.vercel.app/welcome",
+];
+const notOurPreviews = [
+  "https://bloom-lab-*-bloom-us.vercel.app/welcome",
+  "https://bloom-lab-git-preview-*-bloom-us.vercel.app/welcome",
+  "https://*-git-preview-9-bloom-us.vercel.app/welcome",
+  "https://*.vercel.run/sign-in",
+  "http://localhost:3000/sign-in",
+  "https://bloom-lab-git-preview-9-other-team.vercel.app/welcome",
+  "https://bloom-lab-git-preview-9-not-bloom-us.vercel.app/welcome",
+];
+
+/** @workos/emulate has no sign-out addresses, so this answers like WorkOS. */
+function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
+  const answer: typeof fetch = async (input, request) => {
+    const { pathname } = new URL(String(input));
+    const id = decodeURIComponent(pathname.split("/")[3] ?? "");
+
+    if (request?.method === "DELETE") {
+      const status = addresses.delete(id) ? 204 : 404;
+      return new Response(status === 204 ? null : "{}", { status });
+    }
+
+    if (request?.method === "POST") {
+      const { uri } = JSON.parse(String(request.body)) as { uri: string };
+      const status = addresses.has(uri) ? 409 : 201;
+      addresses.add(uri);
+      return Response.json({}, { status });
+    }
+
+    const data = [...addresses].map((uri) => ({
+      id: encodeURIComponent(uri),
+      uri,
+      default: uri === defaultAddress,
+    }));
+    return Response.json({ data });
+  };
+
+  return new WorkOS({ fetchFn: answer });
+}
+
+for (const built of [preview96, preview97]) {
+  test(`Building ${built} removes only closed previews`, async () => {
+    const needed = [main, preview96, preview97, ...notOurPreviews];
+    const addresses = new Set([...closedPreviews, ...needed]);
+
+    await removeAddressesWithoutBranch(pretendWorkOS(addresses), built, () => [
+      "preview/96",
+      "preview/97",
+    ]);
+    assert.deepEqual([...addresses], needed);
+  });
+}
+
+test("The default address and the build's own stay without a branch", async () => {
+  const addresses = new Set([preview96, preview97]);
+  const workos = pretendWorkOS(addresses, preview97);
+
+  await removeAddressesWithoutBranch(workos, preview96, () => []);
+  assert.deepEqual([...addresses], [preview96, preview97]);
+});
+
+test("A preview that starts right after the branches were read stays", async () => {
+  const addresses = new Set([preview96]);
+
+  await removeAddressesWithoutBranch(
+    pretendWorkOS(addresses),
+    preview96,
+    () => {
+      addresses.add(preview97);
+      return ["preview/96"];
+    },
+  );
+  assert.deepEqual([...addresses], [preview96, preview97]);
+});
+
+test("Two builds can add the same address", async () => {
+  const addresses = new Set<string>();
+  const workos = pretendWorkOS(addresses);
+
+  await Promise.all([
+    addPreviewAddress(workos, preview96),
+    addPreviewAddress(workos, preview96),
+  ]);
+  assert.deepEqual([...addresses], [preview96]);
+});
+
+test("Another build can remove the same address first", async () => {
+  const addresses = new Set([preview96, ...closedPreviews]);
+
+  await removeAddressesWithoutBranch(
+    pretendWorkOS(addresses),
+    preview96,
+    () => {
+      closedPreviews.forEach((address) => addresses.delete(address));
+      return ["preview/96"];
+    },
+  );
+  assert.deepEqual([...addresses], [preview96]);
+});

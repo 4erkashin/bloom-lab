@@ -3,6 +3,12 @@ import { WorkOS } from "@workos-inc/node";
 import { routes } from "@/app/routes";
 import emulator from "@/workos-emulate.config.json" with { type: "json" };
 
+import {
+  addPreviewAddress,
+  listPreviewBranches,
+  removeAddressesWithoutBranch,
+} from "./sign-out-addresses.ts";
+
 const variables = [
   {
     name: "WORKOS_API_KEY",
@@ -26,7 +32,10 @@ const variables = [
     pattern: /^\S{32,}$/,
   },
 ];
-const signOutAddresses = "/user_management/logout_uris";
+const { VERCEL_BRANCH_URL, VERCEL_GIT_REPO_OWNER, VERCEL_GIT_REPO_SLUG } =
+  process.env;
+const ownAddress = `https://${VERCEL_BRANCH_URL}${routes.welcome}`;
+const repository = `https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}`;
 
 async function check(item: string, fix: string, test: () => unknown) {
   try {
@@ -59,39 +68,6 @@ async function signInDemoUsers() {
   }
 }
 
-/**
- * `preview-85` and `preview-1200` become `preview-*`, `main` and `preview-test` don't.
- * One address with a `*` covers every preview:
- * https://workos.com/docs/authkit/sessions
- */
-function coverEveryPreview(domain: string) {
-  const everyPreview = domain.replace(/preview-\d+/, "preview-*");
-
-  if (everyPreview === domain) {
-    throw new Error(`"${domain}" isn't the address of a numbered preview`);
-  }
-
-  return `https://${everyPreview}${routes.welcome}`;
-}
-
-/**
- * WorkOS gives no error for an address it doesn't know, it opens its default one.
- * This never removes an address: another preview may still need it.
- */
-async function allowSignOut() {
-  const address = coverEveryPreview(process.env.VERCEL_BRANCH_URL ?? "");
-  const workos = new WorkOS();
-  const answer = await workos.get<{ data: { uri: string }[] }>(
-    signOutAddresses,
-    { query: { limit: 100 } },
-  );
-  const allowed = answer.data.data.map(({ uri }) => uri);
-
-  if (!allowed.includes(address)) {
-    await workos.post(signOutAddresses, { uri: address });
-  }
-}
-
 for (const { name, purpose, source, pattern } of variables) {
   await check(
     `${name} ${purpose}`,
@@ -105,8 +81,17 @@ await check(
   "compare both WorkOS values with the dashboard, and the users in Staging with workos-emulate.config.json",
   signInDemoUsers,
 );
+/** WorkOS gives no error for an address it doesn't know, it opens its default one. */
 await check(
-  "WorkOS lists the address of previews for signing out",
+  "WorkOS lists the address of this preview for signing out",
   "look at Redirects in the WorkOS dashboard",
-  allowSignOut,
+  () => addPreviewAddress(new WorkOS(), ownAddress),
+);
+await check(
+  "WorkOS lists no address of a preview whose branch is gone",
+  `see if \`git ls-remote ${repository}\` works, and look at Redirects in the WorkOS dashboard`,
+  () =>
+    removeAddressesWithoutBranch(new WorkOS(), ownAddress, () =>
+      listPreviewBranches(repository),
+    ),
 );
