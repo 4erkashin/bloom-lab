@@ -23,6 +23,7 @@ jobs:
       url: https://${{ env.PREVIEW_DOMAIN }}
     steps:
       - run: npm install --global vercel@69.11.0
+      # The project's Ignored Build Step cancels every build from Git, and `exit 1` means "go on": https://vercel.com/docs/project-configuration/project-settings#ignored-build-step
       - name: Ask Vercel to build the branch
         run: vercel api /v13/deployments --scope bloom-us --input - <<< "$BUILD" > deployment.json
         env:
@@ -30,6 +31,7 @@ jobs:
           BUILD: >-
             {
               "name": "bloom-lab",
+              "projectSettings": { "commandForIgnoringBuildStep": "exit 1" },
               "gitSource": {
                 "type": "github",
                 "repoId": ${{ github.repository_id }},
