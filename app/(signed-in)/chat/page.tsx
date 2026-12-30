@@ -8,7 +8,11 @@ export default function Chat() {
   const [messages, setMessages] = useState<string[]>([]);
 
   function sendMessage(form: FormData) {
-    const message = String(form.get("message"));
+    const message = form.get("message");
+    if (typeof message !== "string") {
+      throw new TypeError("The form must send the message as text");
+    }
+
     setMessages((earlierMessages) => [...earlierMessages, message]);
   }
 
