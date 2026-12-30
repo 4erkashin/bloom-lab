@@ -2,49 +2,47 @@ name: Preview
 
 on:
   pull_request:
-    types: [labeled, unlabeled, synchronize, closed, reopened]
+    types: [labeled, synchronize, reopened]
 
 permissions: {}
 
-concurrency: preview-${{ github.event.pull_request.number }}
-
 env:
-  PREVIEW_BRANCH: preview/${{ github.event.pull_request.number }}
-  PREVIEW_URL: https://bloom-lab-git-preview-${{ github.event.pull_request.number }}-bloom-us.vercel.app
+  PREVIEW_DOMAIN: bloom-lab-git-preview-${{ github.event.pull_request.number }}-bloom-us.vercel.app
 
 jobs:
-  update:
+  deploy:
     if: >-
-      github.event.pull_request.state == 'open' &&
-      contains(github.event.pull_request.labels.*.name, 'preview')
+      contains(github.event.pull_request.labels.*.name, 'preview') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'preview')
+    concurrency:
+      group: preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
+    environment:
+      name: preview
+      url: https://${{ env.PREVIEW_DOMAIN }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: refs/pull/${{ github.event.pull_request.number }}/head
-      # Vercel builds a branch when it moves, not when it appears, so a new one starts one step behind
-      - run: gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$PREVIEW_BRANCH" -f sha="$BASE" || true
+      - run: npm install --global vercel@69.11.0
+      # The project's Ignored Build Step cancels every build from Git, and `exit 1` means "go on": https://vercel.com/docs/project-configuration/project-settings#ignored-build-step
+      - name: Ask Vercel to build the branch
+        run: vercel api /v13/deployments --scope bloom-us --input - <<< "$BUILD" > deployment.json
         env:
-          GH_TOKEN: ${{ github.token }}
-          BASE: ${{ github.event.pull_request.base.sha }}
-      - run: git push --force origin "HEAD:refs/heads/$PREVIEW_BRANCH"
-      # Vercel sees only the preview branch, which has no pull request to comment on: https://vercel.com/docs/git/vercel-for-github
-      - run: gh pr comment "$PULL_REQUEST" --edit-last --create-if-none --body "[Open the preview]($PREVIEW_URL) once the Vercel check is green."
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          BUILD: >-
+            {
+              "name": "bloom-lab",
+              "projectSettings": { "commandForIgnoringBuildStep": "exit 1" },
+              "gitSource": {
+                "type": "github",
+                "repoId": ${{ github.repository_id }},
+                "ref": ${{ toJSON(github.head_ref) }},
+                "sha": "${{ github.event.pull_request.head.sha }}"
+              }
+            }
+      - name: Give the build the address with the number
+        run: |
+          deployment=$(jq -r .id deployment.json)
+          vercel deploy wait "$deployment" --scope bloom-us
+          vercel alias set "$deployment" "$PREVIEW_DOMAIN" --scope bloom-us
         env:
-          GH_TOKEN: ${{ github.token }}
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
-
-  delete:
-    if: >-
-      github.event.action == 'unlabeled' && github.event.label.name == 'preview' ||
-      github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$PREVIEW_BRANCH"
-        env:
-          GH_TOKEN: ${{ github.token }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

@@ -68,8 +68,12 @@ so move the label when the stack grows.
 gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
 ```
 
-A comment on the pull request then links to the preview,
-which is ready once Vercel's check is green.
+Vercel then builds it and comments with a link,
+which has the name of the branch in it.
+Once the workflow `Preview` is green,
+the same build also opens at an address with the number,
+`https://bloom-lab-git-preview-1-bloom-us.vercel.app`.
+Give the owner that one.
 Every later push updates the preview,
 except while the pull request has a merge conflict.
 
