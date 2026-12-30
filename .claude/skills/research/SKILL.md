@@ -1,20 +1,21 @@
 ---
 name: research
-description: Find out whether an idea is worth building, with several independent researchers who answer the same questions. Use for every new idea, before any code.
+description: Find out whether an idea is worth building, in several independent threads that answer the same questions. Use for every new idea, before any code.
 ---
 
-The project chat, which starts the threads, gives several researchers
-the same brief, each in a thread of its own and with no side to defend.
-Afterwards it merges the results and shows where they differ.
+## In the project chat
 
-These researchers aren't the `researcher` role in `.claude/agents`,
-which settles the facts for a change.
-If your brief makes you one of these researchers,
-skip this part and follow the rest of this skill.
+Give several threads the same brief, and none of them a side to defend.
+Afterwards merge the results and show where they differ.
 
-## What each researcher does
+## In a thread without such a brief
 
-Don't read the other researchers' work.
+Only the project chat can start threads.
+Ask it to start the research.
+
+## In a thread with such a brief
+
+Don't read the other threads' work.
 Test whatever can be tested.
 Give evidence for and against, say what nobody checked, and don't recommend.
 
