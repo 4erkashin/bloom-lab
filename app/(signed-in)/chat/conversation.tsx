@@ -1,14 +1,31 @@
 "use client";
 
+import type { OptimisticLocalStore } from "convex/browser";
 import { useMutation, useQuery } from "convex/react";
 
 import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
 
 import styles from "./page.module.css";
 
+function showAtOnce(store: OptimisticLocalStore, { text }: { text: string }) {
+  const messages = store.getQuery(api.messages.list);
+  if (!messages) {
+    return;
+  }
+
+  const newMessage = {
+    _id: crypto.randomUUID() as Id<"messages">,
+    _creationTime: Date.now(),
+    text,
+  };
+
+  store.setQuery(api.messages.list, {}, [...messages, newMessage]);
+}
+
 export function Conversation() {
   const messages = useQuery(api.messages.list);
-  const send = useMutation(api.messages.send);
+  const send = useMutation(api.messages.send).withOptimisticUpdate(showAtOnce);
 
   /**
    * React empties the form when this ends. Waiting for Convex here
