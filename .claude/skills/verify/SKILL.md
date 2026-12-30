@@ -42,8 +42,12 @@ start a general agent and tell it to follow only that file.
 - A question for the owner, or a limit on who can use the result,
   is an **ask** in [deliver](../deliver/SKILL.md#2-preflight), never an issue.
 - Criteria never grow during a check.
-  Any other finding that isn't a "must fix" and takes more than a few lines
-  becomes an issue, or a line in the result if nobody would miss it.
+  Any other finding that isn't a "must fix" becomes an issue,
+  however small its fix, or a line in the result if nobody would miss it.
+  Fix it right away only if the change itself wrote those lines
+  and they still do the same afterwards, such as a better name.
+- Tell the owner at once about lost data, an exposed key
+  or a person who gets at another person's data, also if `main` already does it.
 - Hand the accepted ones back to whoever wrote the code.
   Each fix goes into the lowest pull request of a stack that has the problem.
 - A fix makes a new commit.
