@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency: preview-${{ github.event.pull_request.number }}
 
@@ -28,6 +29,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ github.event.pull_request.base.sha }}
       - run: git push --force origin "HEAD:refs/heads/$PREVIEW_BRANCH"
+      # Vercel sees only the preview branch, which has no pull request to comment on: https://vercel.com/docs/git/vercel-for-github
+      - run: gh pr comment "$PULL_REQUEST" --edit-last --create-if-none --body "[Open the preview](https://bloom-lab-git-preview-$PULL_REQUEST-bloom-us.vercel.app) once the Vercel check is green."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
 
   delete:
     if: >-
