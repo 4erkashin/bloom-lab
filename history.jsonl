@@ -34,3 +34,4 @@
 {"commit":"a3b8d0b2dca5dfbad407b62f484f937f339e9492","title":"Check the sign-in fields with Zod (#101)","linesOfCode":1479,"timesBaseline":{"typeCheck":1.083,"lint":1.152,"formatCheck":0.22,"build":1.302},"javaScriptDownloadBytes":140965}
 {"commit":"98823f096f860389c2f10bdd606afb32ec98c336","title":"Update the metrics (#104)","linesOfCode":1479,"timesBaseline":{"typeCheck":1.116,"lint":1.123,"formatCheck":0.225,"build":1.29},"javaScriptDownloadBytes":140965}
 {"commit":"4a0f3f33204fdc842da496bfe7c9207bd6dd0c2e","title":"Comment with the link to the preview (#103)","linesOfCode":1479,"timesBaseline":{"typeCheck":1.107,"lint":1.14,"formatCheck":0.219,"build":1.257},"javaScriptDownloadBytes":140965}
+{"commit":"8d82fb98d41ceebb42b56818ad72e1213ef341c7","title":"Measure each change once, after its merge","linesOfCode":1543,"javaScriptDownloadBytes":140965,"timesBaseline":{"typeCheck":1.115,"lint":1.176,"formatCheck":0.2,"build":1.226}}
