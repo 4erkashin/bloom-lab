@@ -29,13 +29,17 @@ const neverRemoved = [
   "http://localhost:3000/sign-in",
   "https://bloom-lab-git-preview-9-other-team.vercel.app/welcome",
   "https://bloom-lab-git-preview-9-not-bloom-us.vercel.app/welcome",
+  "https://bloom-lab-git-preview-9-bloom-us.example.com/welcome",
 ];
 
 /** @workos/emulate has no sign-out addresses, so this answers like WorkOS. */
 function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
   const answer: typeof fetch = async (input, request) => {
     const { pathname, searchParams } = new URL(String(input));
-    const id = decodeURIComponent(pathname.split("/")[3] ?? "");
+    const id = Buffer.from(
+      pathname.split("/")[3] ?? "",
+      "base64url",
+    ).toString();
 
     if (request?.method === "DELETE") {
       const status = addresses.delete(id) ? 204 : 404;
@@ -51,7 +55,7 @@ function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
 
     const limit = Number(searchParams.get("limit") ?? 10);
     const data = [...addresses].slice(0, limit).map((uri) => ({
-      id: encodeURIComponent(uri),
+      id: Buffer.from(uri).toString("base64url"),
       uri,
       default: uri === defaultAddress,
     }));
@@ -64,6 +68,10 @@ function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
 for (const built of [preview96, preview97]) {
   test(`Building ${built} removes only closed previews`, async () => {
     const needed = [main, preview96, preview97, ...neverRemoved];
+    /** WorkOS returns at most 100: https://workos.com/docs/reference/authkit/logout-uri */
+    while (needed.length + closedPreviews.length < 100) {
+      needed.push(`https://example.com/${needed.length}`);
+    }
     const addresses = new Set([...needed, ...closedPreviews]);
 
     await removeAddressesWithoutBranch(pretendWorkOS(addresses), built, () => [
