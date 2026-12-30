@@ -1,19 +1,22 @@
+import type { Entry } from "@/scripts/history";
+
 import styles from "./metric-card.module.css";
-import type { Metric, Snapshot } from "./metrics";
+import type { Metric } from "./metrics";
 
 export function MetricCard({
   metric,
-  snapshots,
+  history,
   baseline,
   latest,
 }: {
   metric: Metric;
-  snapshots: Snapshot[];
-  baseline: Snapshot;
-  latest: Snapshot;
+  history: Entry[];
+  baseline: Entry;
+  latest: Entry;
 }) {
-  const oldestFirst = [...snapshots].reverse();
-  const highest = Math.max(...snapshots.map(metric.getValue));
+  const barsThatFit = 20;
+  const shown = history.slice(-barsThatFit);
+  const highest = Math.max(...[baseline, ...shown].map(metric.getValue));
   const getHeight = (value: number) => `${(value / highest) * 100}%`;
 
   return (
@@ -30,14 +33,14 @@ export function MetricCard({
           className={styles.baseline}
           style={{ bottom: getHeight(metric.getValue(baseline)) }}
         />
-        {oldestFirst.map((snapshot) => (
+        {shown.map((entry) => (
           <div
-            key={snapshot.title}
+            key={entry.commit}
             className={
-              snapshot.title === latest.title ? styles.latestBar : styles.bar
+              entry.commit === latest.commit ? styles.latestBar : styles.bar
             }
-            style={{ height: getHeight(metric.getValue(snapshot)) }}
-            title={`${snapshot.title}: ${metric.format(metric.getValue(snapshot))}`}
+            style={{ height: getHeight(metric.getValue(entry)) }}
+            title={`${entry.title}: ${metric.format(metric.getValue(entry))}`}
           />
         ))}
       </div>

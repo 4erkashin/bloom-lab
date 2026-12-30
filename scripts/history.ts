@@ -15,9 +15,13 @@ export type Entry = {
 
 const file = "history.jsonl";
 
-export function readHistory() {
-  const lines = readFileSync(file, "utf8").split("\n").filter(Boolean);
+export function parseHistory(text: string) {
+  const lines = text.split("\n").filter(Boolean);
   return lines.map((line) => JSON.parse(line) as Entry);
+}
+
+export function readHistory() {
+  return parseHistory(readFileSync(file, "utf8"));
 }
 
 export function appendToHistory(entry: Entry) {

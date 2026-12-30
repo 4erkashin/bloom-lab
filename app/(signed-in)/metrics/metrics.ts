@@ -1,13 +1,11 @@
-import type measured from "@/snapshots.json";
+import type { Entry } from "@/scripts/history";
 
-import { formatCount, formatKilobytes, formatSeconds } from "./format";
-
-export type Snapshot = (typeof measured.snapshots)[number];
+import { formatCount, formatKilobytes, formatRatio } from "./format";
 
 export type Metric = {
   name: string;
   description: string;
-  getValue: (snapshot: Snapshot) => number;
+  getValue: (entry: Entry) => number;
   format: (value: number) => string;
 };
 
@@ -15,37 +13,37 @@ export const metrics: Metric[] = [
   {
     name: "Type check",
     description: "Are the types right?",
-    getValue: (snapshot) => snapshot.typeCheckMilliseconds,
-    format: formatSeconds,
+    getValue: (entry) => entry.relativeToBaseline.typeCheck,
+    format: formatRatio,
   },
   {
     name: "Lint",
     description: "Any likely mistakes?",
-    getValue: (snapshot) => snapshot.lintMilliseconds,
-    format: formatSeconds,
+    getValue: (entry) => entry.relativeToBaseline.lint,
+    format: formatRatio,
   },
   {
     name: "Format",
     description: "Is the code tidy?",
-    getValue: (snapshot) => snapshot.formatCheckMilliseconds,
-    format: formatSeconds,
+    getValue: (entry) => entry.relativeToBaseline.formatCheck,
+    format: formatRatio,
   },
   {
     name: "Build",
     description: "Can it ship?",
-    getValue: (snapshot) => snapshot.buildMilliseconds,
-    format: formatSeconds,
+    getValue: (entry) => entry.relativeToBaseline.build,
+    format: formatRatio,
   },
   {
     name: "Browser JS",
     description: "Download for the home page",
-    getValue: (snapshot) => snapshot.javaScriptDownloadBytes,
+    getValue: (entry) => entry.javaScriptDownloadBytes,
     format: formatKilobytes,
   },
   {
     name: "Code",
     description: "Lines of TypeScript and CSS",
-    getValue: (snapshot) => snapshot.linesOfCode,
+    getValue: (entry) => entry.linesOfCode,
     format: formatCount,
   },
 ];
