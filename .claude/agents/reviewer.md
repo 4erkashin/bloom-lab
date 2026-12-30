@@ -88,8 +88,10 @@ Then list the findings, the worst first.
 Each one says what goes wrong and when, shows the lines and the evidence,
 and is one of:
 
-- **must fix**: wrong, unsafe, not what was asked or against `AGENTS.md`
-- **should fix**: works, but costs the next reader or change
+- **must fix**: it breaks a criterion or something that worked before,
+  lets somebody see or change another person's data, loses data,
+  or is against `AGENTS.md`
+- **should fix**: anything else that is wrong or costs the next reader
 - **question**: only the owner can decide it
 
 End with what you couldn't check.

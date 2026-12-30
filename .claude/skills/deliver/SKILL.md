@@ -8,6 +8,39 @@ Agents do the parts, and whoever makes a change never says whether it works.
 Open other skills through the links here,
 because another repo in the same thread may have one with the same name.
 
+## Show the line
+
+The owner follows the work on a phone and shouldn't have to ask how it stands.
+Keep one line per station in the checklist of the conversation:
+preflight, challenge, build, each review, each test, pull request.
+Update it whenever the work moves on, not at the end.
+
+A finished line says how long it took and what came out.
+The line in progress says when it started
+and what the whole job has taken so far:
+
+> ✓ Preflight, 6 min: ask. Previews need a Convex account
+>
+> ✓ Review 1, 24 min: failed. Ana's unsent message is saved as Bo's
+>
+> ✱ Build again, since 14:05. So far 1 h 10 min and $12
+
+Take times from the clock and the cost from `cost_usd` in `get_session`.
+Leave the cost out if there is no such tool, and never guess.
+Name what went wrong as plainly as what went well.
+
+## When to stop
+
+Stop when two checks have failed, or after two hours of work.
+Time spent waiting for the owner doesn't count.
+Tell each agent you start how much time is left and to report by then.
+
+Open what there is as "not verified" with
+[pull-request](../pull-request/SKILL.md), as a draft.
+Tell the owner what works, what doesn't, what it took so far
+and the choice you recommend.
+Go on only with their answer, which also sets the next limit.
+
 ## 1. Choose the size
 
 | The work                                                                           | Who takes part                                |

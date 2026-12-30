@@ -12,11 +12,15 @@ Whoever wrote the change doesn't check it, and neither do you if you wrote it.
    which commits the change.
    Don't push yet.
    The commit is what gets checked, so nothing may change it afterwards.
-2. Start the `tester` and the `reviewer` together on that commit,
-   or the one that the table in [deliver](../deliver/SKILL.md) names.
+2. Start the `reviewer` on that commit, and the `tester` after it,
+   or only the one that the table in [deliver](../deliver/SKILL.md) names.
+   If the reviewer finds something that must be fixed, fix that first:
+   testing takes the longest, and the result would be thrown away.
    - Both get the owner's request word for word, the branch
      and the full hash of the commit.
    - Both get the acceptance criteria, and the tester how to start the app.
+   - The tester also gets what changed since the last test,
+     and doesn't repeat what that can't affect.
    - Neither gets your reasoning, the developer's report,
      the other one's findings or what you expect.
 3. Look at `git status` and `git log`.
@@ -34,6 +38,9 @@ start a general agent and tell it to follow only that file.
   Each one you reject goes into the result, with what shows it is wrong.
   If you wrote the change, a "must fix" isn't yours to reject:
   a new agent in the same role decides, with your evidence.
+- Criteria never grow during a check.
+  A finding that isn't a "must fix" and takes more than a few lines
+  becomes an issue, or a line in the result if nobody would miss it.
 - Hand the accepted ones back to whoever wrote the code.
   Each fix goes into the lowest pull request of a stack that has the problem.
 - A fix makes a new commit.
@@ -44,9 +51,11 @@ start a general agent and tell it to follow only that file.
 - After a rebase the results still count
   if `git range-diff` shows no change.
   Put the new commit on top and the one they came from beside them.
-- If the third round still finds something that must be fixed,
-  the approach is wrong.
-  Go back to the facts instead of patching.
+- A check has failed when a test fails a criterion
+  or a review finds a "must fix",
+  unless that only breaks a rule of `AGENTS.md`.
+  Count them for the whole job, also when only one role checked again,
+  because `deliver` says [when to stop](../deliver/SKILL.md#when-to-stop).
 
 ## Result
 

@@ -27,7 +27,13 @@ Someone else wrote it, and nobody has confirmed that it works.
    a missing service, a second run right after the first.
    For a check, break the code in ways the criteria don't name
    and see whether it notices.
+   Stay with what the criteria are about.
+   Anything else that looks broken is one line in your report.
+   If something takes minutes to run out, such as a sign-in,
+   shorten it in your copy and wait for the real one once, at the end.
 5. Stop what you started and run `git worktree remove --force` on the folder.
+6. Report after 45 minutes at the latest, with what you have.
+   What you didn't get to is unverified.
 
 If the app shows something, open every page that the change touches
 at phone size, then on desktop, in light and dark mode.
