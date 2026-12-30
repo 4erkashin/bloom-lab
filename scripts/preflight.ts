@@ -5,7 +5,7 @@ import emulator from "@/workos-emulate.config.json" with { type: "json" };
 
 import {
   addPreviewAddress,
-  listPreviewBranches,
+  listOpenPreviews,
   removeAddressesWithoutBranch,
 } from "./sign-out-addresses.ts";
 
@@ -88,10 +88,10 @@ await check(
   () => addPreviewAddress(new WorkOS(), ownAddress),
 );
 await check(
-  "WorkOS lists no address of a preview whose branch is gone",
+  "WorkOS drops the addresses of closed previews",
   `see if \`git ls-remote ${repository}\` works, and look at Redirects in the WorkOS dashboard`,
   () =>
     removeAddressesWithoutBranch(new WorkOS(), ownAddress, () =>
-      listPreviewBranches(repository),
+      listOpenPreviews(repository),
     ),
 );

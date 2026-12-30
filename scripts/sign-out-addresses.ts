@@ -3,6 +3,7 @@ import { ConflictException, NotFoundException } from "@workos-inc/node";
 import type { WorkOS } from "@workos-inc/node";
 
 const signOutAddresses = "/user_management/logout_uris";
+const previewBranches = "refs/heads/preview/";
 
 /**
  * `https://bloom-lab-git-preview-96-bloom-us.vercel.app/welcome` matches.
@@ -11,11 +12,11 @@ const signOutAddresses = "/user_management/logout_uris";
  * https://vercel.com/docs/deployments/generated-urls
  */
 const previewAddress =
-  /^https:\/\/[\w-]+-git-preview-(\d+)-([\w-]+)\.vercel\.app(\/|$)/;
+  /^https:\/\/[\w-]+-git-preview-(\d+)-([\w-]+)\.vercel\.app\//;
 
 function readPreviewAddress(address: string) {
-  const [, number, team] = previewAddress.exec(address) ?? [];
-  return { number, team };
+  const match = previewAddress.exec(address);
+  return match && { number: Number(match[1]), team: match[2] };
 }
 
 /** Two builds can add or remove the same address at the same time. */
@@ -33,7 +34,7 @@ async function ignoreError(
 }
 
 export async function addPreviewAddress(workos: WorkOS, address: string) {
-  if (!readPreviewAddress(address).number) {
+  if (!readPreviewAddress(address)) {
     throw new Error(`"${address}" isn't the address of a numbered preview`);
   }
 
@@ -43,14 +44,17 @@ export async function addPreviewAddress(workos: WorkOS, address: string) {
   );
 }
 
-export function listPreviewBranches(repository: string) {
+export function listOpenPreviews(repository: string) {
   const lines = execFileSync(
     "git",
-    ["ls-remote", repository, "refs/heads/preview/*"],
+    ["ls-remote", repository, `${previewBranches}*`],
     { encoding: "utf8" },
   );
 
-  return lines.split("\n").map((line) => line.split("refs/heads/")[1]);
+  return lines
+    .split("\n")
+    .map((line) => Number(line.split(previewBranches)[1]))
+    .filter((number) => Number.isInteger(number));
 }
 
 /**
@@ -60,18 +64,20 @@ export function listPreviewBranches(repository: string) {
 export async function removeAddressesWithoutBranch(
   workos: WorkOS,
   ownAddress: string,
-  listBranches: () => (string | undefined)[],
+  listPreviews: () => number[],
 ) {
   const answer = await workos.get<{
     data: { id: string; uri: string; default: boolean }[];
   }>(signOutAddresses, { query: { limit: 100 } });
-  const branches = listBranches();
+  const openPreviews = listPreviews();
   const own = readPreviewAddress(ownAddress);
 
   for (const { id, uri, default: isDefault } of answer.data.data) {
-    const { number, team } = readPreviewAddress(uri);
+    const preview = readPreviewAddress(uri);
     const isClosedPreview =
-      number && team === own.team && !branches.includes(`preview/${number}`);
+      preview &&
+      preview.team === own?.team &&
+      !openPreviews.includes(preview.number);
 
     if (!isClosedPreview || isDefault || uri === ownAddress) {
       continue;

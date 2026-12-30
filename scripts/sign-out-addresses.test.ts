@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-import { WorkOS } from "@workos-inc/node";
+import { UnauthorizedException, WorkOS } from "@workos-inc/node";
 
 import {
   addPreviewAddress,
+  listOpenPreviews,
   removeAddressesWithoutBranch,
 } from "./sign-out-addresses.ts";
 
@@ -61,8 +66,7 @@ for (const built of [preview96, preview97]) {
     const addresses = new Set([...closedPreviews, ...needed]);
 
     await removeAddressesWithoutBranch(pretendWorkOS(addresses), built, () => [
-      "preview/96",
-      "preview/97",
+      96, 97,
     ]);
     assert.deepEqual([...addresses], needed);
   });
@@ -84,10 +88,49 @@ test("A preview that starts right after the branches were read stays", async () 
     preview96,
     () => {
       addresses.add(preview97);
-      return ["preview/96"];
+      return [96];
     },
   );
   assert.deepEqual([...addresses], [preview96, preview97]);
+});
+
+test("Only numbered preview branches count, and an unreadable repository fails", (context) => {
+  const folder = mkdtempSync(join(tmpdir(), "bloom-lab-"));
+  context.after(() => rmSync(folder, { recursive: true, force: true }));
+  const identity = ["-c", "user.name=Ana", "-c", "user.email=ana@example.com"];
+  const git = (...command: string[]) =>
+    execFileSync("git", ["-C", folder, ...identity, ...command]);
+
+  assert.throws(() => listOpenPreviews(folder), { status: 128 });
+
+  git("init", "--quiet");
+  git("commit", "--quiet", "--allow-empty", "--no-gpg-sign", "--message=Start");
+  assert.deepEqual(listOpenPreviews(folder), []);
+
+  for (const branch of ["preview/96", "preview/test", "x/preview/3"]) {
+    git("branch", branch);
+  }
+  assert.deepEqual(listOpenPreviews(folder), [96]);
+});
+
+test("Only a numbered preview is added, and a failed add is an error", async () => {
+  const addresses = new Set<string>();
+  const workos = pretendWorkOS(addresses);
+  const refused = new WorkOS({
+    fetchFn: async () => Response.json({}, { status: 401 }),
+  });
+
+  for (const address of [
+    main,
+    "https://*-git-preview-9-bloom-us.vercel.app/",
+  ]) {
+    await assert.rejects(addPreviewAddress(workos, address), /numbered/);
+  }
+  assert.equal(addresses.size, 0);
+  await assert.rejects(
+    addPreviewAddress(refused, preview96),
+    UnauthorizedException,
+  );
 });
 
 test("Two builds can add the same address", async () => {
@@ -109,7 +152,7 @@ test("Another build can remove the same address first", async () => {
     preview96,
     () => {
       closedPreviews.forEach((address) => addresses.delete(address));
-      return ["preview/96"];
+      return [96];
     },
   );
   assert.deepEqual([...addresses], [preview96]);
