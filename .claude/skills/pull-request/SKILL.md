@@ -13,7 +13,6 @@ Run the commands below inside the repo:
 ## Open
 
 1. Commit the change.
-   Run `pnpm measure` only when the owner asks for it.
 2. Push the branch and open the pull request as the app.
    The owner can't approve one opened under their own name.
 

@@ -1,43 +1,59 @@
-import { rmSync, writeFileSync } from "node:fs";
+import { rmSync } from "node:fs";
+import type { Commit } from "es-git";
 
-import { listCommitsBackTo } from "./commits.ts";
+import { getCommit, listCommitsAfter } from "./commits.ts";
+import { appendToHistory, readHistory } from "./history.ts";
+import type { Entry } from "./history.ts";
 import {
+  compareTime,
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,
-  measureFastestMilliseconds,
 } from "./measurements.ts";
 import { copyAndInstallProjectAt } from "./project-copy.ts";
 
-const baselineTitle = "Check the code with Oxlint (#41)";
-const newestFirst = listCommitsBackTo(baselineTitle);
-const commits = newestFirst.filter(
-  (commit, index) => index < 12 || commit.summary() === baselineTitle,
-);
-const snapshots = [];
-
-for (const commit of commits) {
-  const folder = await copyAndInstallProjectAt(commit);
-
-  snapshots.push({
-    title: commit.summary(),
-    linesOfCode: countLinesOfCode(folder),
-    typeCheckMilliseconds: measureFastestMilliseconds("pnpm typecheck", folder),
-    lintMilliseconds: measureFastestMilliseconds("pnpm oxlint", folder),
-    formatCheckMilliseconds: measureFastestMilliseconds(
-      "pnpm format --check",
-      folder,
-    ),
-    buildMilliseconds: measureFastestMilliseconds("pnpm build", folder),
-    javaScriptDownloadBytes: countJavaScriptDownloadBytesAfterBuild(folder),
-  });
-
-  rmSync(folder, { recursive: true });
+const history = readHistory();
+const baseline = history[0];
+const newest = history.at(-1);
+if (!baseline || !newest) {
+  throw new Error("The history needs a baseline on its first line");
 }
 
-const measured = {
-  baseline: snapshots.at(-1),
-  latest: snapshots[0],
-  snapshots,
-};
-writeFileSync("snapshots.json", JSON.stringify(measured, null, 2) + "\n");
-console.table(snapshots);
+const baselineFolder = await copyAndInstallProjectAt(
+  getCommit(baseline.commit),
+);
+
+async function measure(commit: Commit): Promise<Entry> {
+  const folder = await copyAndInstallProjectAt(commit);
+  const compare = (command: string) =>
+    compareTime(command, folder, baselineFolder);
+
+  try {
+    const relativeToBaseline = {
+      typeCheck: compare("pnpm typecheck"),
+      lint: compare("pnpm oxlint"),
+      formatCheck: compare("pnpm format --check"),
+      build: compare("pnpm build"),
+    };
+
+    return {
+      commit: commit.id(),
+      title: commit.summary() ?? "",
+      linesOfCode: countLinesOfCode(folder),
+      javaScriptDownloadBytes: countJavaScriptDownloadBytesAfterBuild(folder),
+      relativeToBaseline,
+    };
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
+}
+
+for (const commit of listCommitsAfter(newest.commit)) {
+  try {
+    appendToHistory(await measure(commit));
+  } catch (error) {
+    console.log(`::error::Skipped ${commit.summary()}: ${String(error)}`);
+    process.exitCode = 1;
+  }
+}
+
+rmSync(baselineFolder, { recursive: true });

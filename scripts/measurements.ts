@@ -1,7 +1,8 @@
-import { execSync } from "node:child_process";
 import { globSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+
+import { run } from "./run.ts";
 
 export function countLinesOfCode(folder: string) {
   const code = globSync("**/*.{ts,tsx,css}", {
@@ -24,18 +25,31 @@ function measureOnceWithoutCaches(command: string, folder: string) {
   }
 
   const start = performance.now();
-  execSync(command, { cwd: folder, stdio: "inherit" });
+  run(command, folder);
   return performance.now() - start;
 }
 
-export function measureFastestMilliseconds(command: string, folder: string) {
-  const fastest = Math.min(
-    measureOnceWithoutCaches(command, folder),
-    measureOnceWithoutCaches(command, folder),
-    measureOnceWithoutCaches(command, folder),
-  );
+/**
+ * The same build took 4.1 to 6.8 s on eight of GitHub's machines,
+ * so only times from the same machine compare:
+ * https://github.com/4erkashin/bloom-lab/actions/runs/52656937764
+ * Taking turns spreads a slow moment over both folders.
+ */
+export function compareTime(
+  command: string,
+  folder: string,
+  baselineFolder: string,
+) {
+  const times: number[] = [];
+  const baselineTimes: number[] = [];
 
-  return Math.round(fastest);
+  for (let round = 0; round < 3; round++) {
+    times.push(measureOnceWithoutCaches(command, folder));
+    baselineTimes.push(measureOnceWithoutCaches(command, baselineFolder));
+  }
+
+  const relativeToBaseline = Math.min(...times) / Math.min(...baselineTimes);
+  return Number(relativeToBaseline.toFixed(3));
 }
 
 export function countJavaScriptDownloadBytesAfterBuild(folder: string) {
