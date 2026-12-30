@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Open, stack, preview, update or answer a pull request. Use before doing any of these on GitHub.
+description: Open, stack, preview, update or answer a pull request, or release main. Use before doing any of these on GitHub.
 ---
 
 Agents are signed in to GitHub as the owner of this repo.
@@ -72,6 +72,19 @@ A comment on the pull request then links to the preview,
 which is ready once Vercel's check is green.
 Every later push updates the preview,
 except while the pull request has a merge conflict.
+
+## Release
+
+Merging changes nothing at the public address, a tag does.
+The owner adds one such as `v.0.1.0` to a commit on `main`,
+on [GitHub](https://github.com/4erkashin/bloom-lab/releases/new) or with `git`.
+The `Release` workflow then deploys that commit.
+If it fails, its log says why.
+A tag that doesn't start with `v.` releases nothing and shows no error.
+
+To go back, add a new tag to an older commit that already has this workflow.
+
+Add a tag only when the owner asks for a release.
 
 ## Update
 
