@@ -76,22 +76,15 @@ except while the pull request has a merge conflict.
 ## Release
 
 Merging changes nothing at the public address, a tag does.
-The owner adds one such as `v1` or `v0.2.0` to the newest commit on `main`,
+The owner adds one such as `v.0.1.0` to a commit on `main`,
 on [GitHub](https://github.com/4erkashin/bloom-lab/releases/new) or with `git`.
-The `Release` workflow then moves the branch `production` to that commit,
-and Vercel builds it.
-Any other form, such as `v1.0`, releases nothing and shows no error.
+The `Release` workflow then deploys that commit,
+and is red if the build fails: the public address stays as it was.
+A tag that doesn't start with `v.` releases nothing and shows no error.
 
-If the build fails because of the code, fix it on `main` and tag that commit.
-Otherwise redeploy it in Vercel:
-another tag on the same commit builds nothing.
+To go back, add a new tag to the older commit.
 
-Add a tag only when the owner asks for a release,
-and never push to `production` yourself.
-
-A commit older than the released one can't be released.
-To go back, use [Instant Rollback](https://vercel.com/docs/instant-rollback).
-Later releases then don't go live until a deployment is promoted in Vercel.
+Add a tag only when the owner asks for a release.
 
 ## Update
 
