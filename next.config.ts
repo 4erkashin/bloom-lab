@@ -3,7 +3,6 @@ import type { NextConfig } from "next";
 import { vercelDomain } from "./vercel-domain";
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["*.vercel.run"],
   devIndicators: { position: "top-right" },
   env: {
     NEXT_PUBLIC_WORKOS_REDIRECT_URI: vercelDomain && `https://${vercelDomain}`,

@@ -23,7 +23,7 @@ Plan the work as a stack of small pull requests,
 each with at most one new idea of the framework or a service.
 Order them the way a person goes through the feature, starting at the bottom.
 Each one must run on its own and say what doesn't work yet.
-The bottom one shows the plan, the way `scripts/dev-cloud-sandbox.ts` reads,
+The bottom one shows the plan, the way `scripts/measure.ts` reads,
 and each one above makes a part of it real.
 Never add something that nothing uses yet.
 
