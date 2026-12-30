@@ -43,18 +43,19 @@ Go on only with their answer, which also sets the next limit.
 
 ## 1. Choose the size
 
-| The work                                                                           | Who takes part                                |
-| ---------------------------------------------------------------------------------- | --------------------------------------------- |
-| Docs that no agent or program follows                                              | You alone                                     |
-| Words or colors on a page                                                          | You write, the tester opens the page          |
-| Skills, roles and rules, or code that behaves as before                            | You write, the reviewer reads                 |
-| A few lines that change what the app, a script or a workflow does                  | You write, the tester and the reviewer check  |
-| Anything bigger, sign-in, stored data, permissions, money, or facts you don't have | All of it: preflight, challenge, build, check |
+| The work                                                          | Who takes part                                |
+| ----------------------------------------------------------------- | --------------------------------------------- |
+| Docs that no agent or program follows                             | You alone                                     |
+| Words or colors on a page                                         | You write, the tester opens the page          |
+| Skills, roles and rules, or code that behaves as before           | You write, the reviewer reads                 |
+| A few lines that change what the app, a script or a workflow does | You write, the tester and the reviewer check  |
+| Anything bigger, sign-in, stored data, permissions or money       | All of it: preflight, challenge, build, check |
 
 Give the writing to the developer when it is more than a few lines,
 or when several parts can be written at the same time.
 More agents than the table says need a reason.
-When the work outgrows its row, stop and go on from the new one.
+If two rows fit, the lower one counts, also when the work grows into it later.
+If only a fact is missing, ask the researcher just that.
 
 ## 2. Preflight
 
@@ -89,13 +90,15 @@ Include what must never happen, not only what should.
 For the last row of the table, also write the plan in ten lines at most.
 Give both to the reviewer with the request and the preflight,
 to challenge them while changing course costs nothing.
-Change the plan, or show what makes a finding wrong.
+Change the plan where a finding holds.
+If you think a "must fix" is wrong, a new reviewer decides, not you.
 The reviewer's questions for the owner are an **ask**.
 
 ## 4. Build
 
-Build the riskiest step first.
-Go on only when an agent that didn't write it has seen it work.
+Prove the riskiest step before you build the rest,
+in a branch to throw away if it isn't the first pull request.
+Go on only when the tester has seen it work.
 
 The developer gets the owner's request word for word,
 the facts, the plan, the criteria and the branch.
