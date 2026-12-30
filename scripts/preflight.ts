@@ -1,6 +1,7 @@
 import { WorkOS } from "@workos-inc/node";
 
 import { routes } from "@/app/routes";
+import { isProduction, vercelDomain } from "@/vercel-domain";
 import emulator from "@/workos-emulate.config.json" with { type: "json" };
 
 const variables = [
@@ -51,6 +52,14 @@ function requirePattern(name: string, pattern: RegExp) {
   }
 }
 
+function requireDomain() {
+  if (!vercelDomain) {
+    throw new Error("It's missing");
+  }
+
+  return vercelDomain;
+}
+
 async function signInDemoUsers() {
   const workos = new WorkOS();
 
@@ -71,7 +80,13 @@ function coverEveryPreview(domain: string) {
     throw new Error(`"${domain}" isn't the address of a numbered preview`);
   }
 
-  return `https://${everyPreview}${routes.welcome}`;
+  return everyPreview;
+}
+
+function getSignOutAddress(domain: string) {
+  const allowedDomain = isProduction ? domain : coverEveryPreview(domain);
+
+  return `https://${allowedDomain}${routes.welcome}`;
 }
 
 /**
@@ -79,7 +94,7 @@ function coverEveryPreview(domain: string) {
  * This never removes an address: another preview may still need it.
  */
 async function allowSignOut() {
-  const address = coverEveryPreview(process.env.VERCEL_BRANCH_URL ?? "");
+  const address = getSignOutAddress(requireDomain());
   const workos = new WorkOS();
   const answer = await workos.get<{ data: { uri: string }[] }>(
     signOutAddresses,
@@ -95,18 +110,23 @@ async function allowSignOut() {
 for (const { name, purpose, source, pattern } of variables) {
   await check(
     `${name} ${purpose}`,
-    `save it in the Vercel project for Preview. It comes from ${source}`,
+    `save it in the Vercel project for Production and Preview. It comes from ${source}`,
     () => requirePattern(name, pattern),
   );
 }
 
+await check(
+  "Vercel says at which address the app opens",
+  "turn on the system environment variables in the Vercel project",
+  requireDomain,
+);
 await check(
   "WorkOS lets the demo users in",
   "compare both WorkOS values with the dashboard, and the users in Staging with workos-emulate.config.json",
   signInDemoUsers,
 );
 await check(
-  "WorkOS lists the address of previews for signing out",
+  "WorkOS lists the address of this app for signing out",
   "look at Redirects in the WorkOS dashboard",
   allowSignOut,
 );
