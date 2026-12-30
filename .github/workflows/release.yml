@@ -1,0 +1,35 @@
+name: Release
+run-name: Release ${{ github.ref_name }}
+
+on:
+  push:
+    # v1 and v0.2.0 match, v1.0 and v2.0.0-beta don't
+    tags: ["v[0-9]+", "v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  queue: max
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Refuse a commit that isn't on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main; then
+            echo "::error::$GITHUB_REF_NAME isn't on main, so it can't be released"
+            exit 1
+          fi
+      # Vercel's Git integration can't start from a tag: https://vercel.com/docs/git/external-pipelines
+      - name: Move production forward, never back
+        run: |
+          if ! git push origin "$GITHUB_SHA:refs/heads/production"; then
+            echo "::error::production didn't move. If it already has a newer commit, that is on purpose"
+            exit 1
+          fi

@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Open, stack, preview, update or answer a pull request. Use before doing any of these on GitHub.
+description: Open, stack, preview, update or answer a pull request, or release main. Use before doing any of these on GitHub.
 ---
 
 Agents are signed in to GitHub as the owner of this repo.
@@ -72,6 +72,26 @@ A comment on the pull request then links to the preview,
 which is ready once Vercel's check is green.
 Every later push updates the preview,
 except while the pull request has a merge conflict.
+
+## Release
+
+Merging changes nothing at the public address, a tag does.
+The owner adds one such as `v1` or `v0.2.0` to the newest commit on `main`,
+on [GitHub](https://github.com/4erkashin/bloom-lab/releases/new) or with `git`.
+The `Release` workflow then moves the branch `production` to that commit,
+and Vercel builds it.
+Any other form, such as `v1.0`, releases nothing and shows no error.
+
+If the build fails because of the code, fix it on `main` and tag that commit.
+Otherwise redeploy it in Vercel:
+another tag on the same commit builds nothing.
+
+Add a tag only when the owner asks for a release,
+and never push to `production` yourself.
+
+A commit older than the released one can't be released.
+To go back, use [Instant Rollback](https://vercel.com/docs/instant-rollback).
+Later releases then don't go live until a deployment is promoted in Vercel.
 
 ## Update
 
