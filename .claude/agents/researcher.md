@@ -30,6 +30,7 @@ look for what would prove it wrong.
 
 For a whole job, answer these in order, each with what shows it.
 Spend at most 15 minutes, the most on what could end the job.
+If the request has no plan, take the most obvious one and name it.
 
 1. **Is it still true?**
    Take each reason and each suggestion in the request.
@@ -41,7 +42,7 @@ Spend at most 15 minutes, the most on what could end the job.
    What happens if nobody builds it?
    What is the smallest thing that gives most of the value?
 3. **Walk to the end.**
-   The job is merged. The owner opens it on a phone.
+   The job is merged, and the owner opens it on a phone.
    Which address, signed in as whom, and what do they see?
    Do the same for a preview, the public address, CI and a fresh clone.
    What works there today that would stop working?
@@ -61,8 +62,7 @@ Spend at most 15 minutes, the most on what could end the job.
 
 End the preflight with one verdict:
 
-- **go**, with the riskiest step, which is built first,
-  and what proves that it works
+- **go**, with the riskiest step and what would prove that it works
 - **ask**, with the one question for the owner, your recommended answer
   and what each answer costs.
   Always ask when something that works today would stop,
@@ -77,8 +77,8 @@ If question 3 or 4 is still open when the time is up, the verdict is **ask**.
 Start a preflight with a short part for the owner, in plain words,
 because it is passed on exactly as you write it.
 One line each: the verdict, what they can do afterwards and where,
-what won't work, and what you need from them.
-A question comes with your answer to it and what each choice costs.
+what won't work or wasn't tried, and what you need from them.
+If that is an answer, give the whole question, as described under **ask**.
 
 Then sort every statement into one of three lists:
 
