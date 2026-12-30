@@ -1,9 +1,10 @@
-import { execSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cloneRepository } from "es-git";
 import type { Commit } from "es-git";
+
+import { run } from "./run.ts";
 
 export async function copyAndInstallProjectAt(commit: Commit) {
   const folder = mkdtempSync(join(tmpdir(), "bloom-lab-"));
@@ -11,7 +12,7 @@ export async function copyAndInstallProjectAt(commit: Commit) {
 
   copy.setHeadDetached(commit);
   copy.checkoutHead({ force: true });
-  execSync("pnpm install --frozen-lockfile", { cwd: folder, stdio: "inherit" });
+  run("pnpm install --frozen-lockfile", folder);
 
   return folder;
 }
