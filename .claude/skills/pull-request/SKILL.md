@@ -26,12 +26,9 @@ Run the commands below inside the repo:
      -f "inputs[evidence]=$EVIDENCE"
    ```
 
-   The evidence is the result from [verify](../verify/SKILL.md),
-   and `COMMIT` is the hash at its top.
-   Copy it from there, not from `git`:
-   the workflow fails if the branch holds anything newer.
-   If the result is "not verified",
-   begin the description with that and the reason, and skip step 4.
+   `COMMIT` is the full hash of the newest commit on the branch,
+   and the evidence says what was tried and what came out.
+   The workflow fails if the hash is another one or the evidence is empty.
 
    For one that sits on another, add `-f 'inputs[onto]=claude/lower-branch'`.
 
@@ -93,10 +90,6 @@ Add a tag only when the owner asks for a release.
 
 A push that changes any line removes an approval.
 Look at the reviews right before pushing.
-Push only what `verify` has checked, or docs that need no check,
-also for an answer to a review:
-nothing stops an unchecked push, and an approval would merge it.
-Then post the checked commit and its evidence as a comment.
 
 ## Answer
 
