@@ -7,6 +7,9 @@ how we build goes in this file or a skill,
 what we want to build goes in a GitHub issue.
 A chat message doesn't count.
 
+Open, stack, preview, update or answer a pull request, or release `main`,
+with [the `pull-request` skill](.claude/skills/pull-request/SKILL.md).
+
 ## Working with the owner
 
 - When evidence speaks against the owner's idea,
