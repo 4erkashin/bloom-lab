@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-import { previewDomain } from "./preview-domain";
+import { branchDomain, previewDomain } from "./preview-domain";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["*.vercel.run"],
@@ -10,6 +10,17 @@ const nextConfig: NextConfig = {
       previewDomain && `https://${previewDomain}`,
   },
   typedRoutes: true,
+  redirects: () =>
+    branchDomain && previewDomain
+      ? [
+          {
+            source: "/:path*",
+            has: [{ type: "host", value: branchDomain }],
+            destination: `https://${previewDomain}/:path*`,
+            permanent: false,
+          },
+        ]
+      : [],
 };
 
 export default nextConfig;
