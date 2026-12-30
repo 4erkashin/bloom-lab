@@ -21,7 +21,7 @@ const closedPreviews = [
   "https://bloom-lab-git-preview-9-bloom-us.vercel.app/hello",
   "https://old-name-git-preview-9-bloom-us.vercel.app/welcome",
 ];
-const notOurPreviews = [
+const neverRemoved = [
   "https://bloom-lab-*-bloom-us.vercel.app/welcome",
   "https://bloom-lab-git-preview-*-bloom-us.vercel.app/welcome",
   "https://*-git-preview-9-bloom-us.vercel.app/welcome",
@@ -34,7 +34,7 @@ const notOurPreviews = [
 /** @workos/emulate has no sign-out addresses, so this answers like WorkOS. */
 function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
   const answer: typeof fetch = async (input, request) => {
-    const { pathname } = new URL(String(input));
+    const { pathname, searchParams } = new URL(String(input));
     const id = decodeURIComponent(pathname.split("/")[3] ?? "");
 
     if (request?.method === "DELETE") {
@@ -49,7 +49,8 @@ function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
       return Response.json({}, { status });
     }
 
-    const data = [...addresses].map((uri) => ({
+    const limit = Number(searchParams.get("limit") ?? 10);
+    const data = [...addresses].slice(0, limit).map((uri) => ({
       id: encodeURIComponent(uri),
       uri,
       default: uri === defaultAddress,
@@ -62,8 +63,8 @@ function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
 
 for (const built of [preview96, preview97]) {
   test(`Building ${built} removes only closed previews`, async () => {
-    const needed = [main, preview96, preview97, ...notOurPreviews];
-    const addresses = new Set([...closedPreviews, ...needed]);
+    const needed = [main, preview96, preview97, ...neverRemoved];
+    const addresses = new Set([...needed, ...closedPreviews]);
 
     await removeAddressesWithoutBranch(pretendWorkOS(addresses), built, () => [
       96, 97,
@@ -107,10 +108,15 @@ test("Only numbered preview branches count, and an unreadable repository fails",
   git("commit", "--quiet", "--allow-empty", "--no-gpg-sign", "--message=Start");
   assert.deepEqual(listOpenPreviews(folder), []);
 
-  for (const branch of ["preview/96", "preview/test", "x/preview/3"]) {
+  for (const branch of [
+    "preview/96",
+    "preview/97",
+    "preview/test",
+    "x/preview/3",
+  ]) {
     git("branch", branch);
   }
-  assert.deepEqual(listOpenPreviews(folder), [96]);
+  assert.deepEqual(listOpenPreviews(folder), [96, 97]);
 });
 
 test("Only a numbered preview is added, and a failed add is an error", async () => {

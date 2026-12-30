@@ -84,7 +84,7 @@ await check(
 /** WorkOS gives no error for an address it doesn't know, it opens its default one. */
 await check(
   "WorkOS lists the address of this preview for signing out",
-  "look at Redirects in the WorkOS dashboard",
+  "build a branch like `preview/96` with Vercel's system variables turned on, and look at Redirects in the WorkOS dashboard",
   () => addPreviewAddress(new WorkOS(), ownAddress),
 );
 await check(
