@@ -3,18 +3,21 @@ name: research
 description: Find out whether an idea is worth building, with several independent researchers who answer the same questions. Use for every new idea, before any code.
 ---
 
-Start several researchers, each in a thread of its own.
-All get the same brief, and none reads another's work
-or is given a side to defend.
+Start several researchers, each in a thread of its own,
+with the same brief and no side to defend.
+They aren't the `researcher` role in `.claude/agents`,
+which settles the facts for a change.
+A thread that was started this way follows only the next section.
 
 ## What each researcher does
 
+Don't read the other researchers' work.
 Test whatever can be tested.
 Give evidence for and against, say what nobody checked, and don't recommend.
 
 An idea has two finish lines:
 
-- **In the lab:** does the approach work for the owner?
+- **In the lab, which is this repo:** does the approach work for the owner?
 - **In Bloom, the real product:** does it help real users?
   Where only Bloom can answer, write "unknown, needs Bloom" and don't guess.
 

@@ -13,7 +13,7 @@ If trying it would change something real, use a copy or ask first.
 "I haven't checked" only counts together with
 what stopped the check and what would unblock it.
 
-When a later thread would need what this one learned,
+When a later thread would need what you learned,
 write it down where that thread will find it:
 how we build goes in this file or a skill,
 what we want to build goes in a GitHub issue.
