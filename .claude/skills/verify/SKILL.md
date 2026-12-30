@@ -10,7 +10,8 @@ Whoever wrote the change doesn't check it, and neither do you if you wrote it.
 1. Run `pnpm fix` and `pnpm lint`,
    then do step 1 of "Open" in [pull-request](../pull-request/SKILL.md),
    which commits the change.
-   Don't push yet.
+   Don't push yet, unless it is the riskiest step
+   and [only shows online](../deliver/SKILL.md#4-build).
    The commit is what gets checked, so nothing may change it afterwards.
 2. Start the `tester` and the `reviewer` together on that commit,
    or the one that the table in [deliver](../deliver/SKILL.md) names.
