@@ -3,17 +3,20 @@ name: research
 description: Find out whether an idea is worth building, in several independent threads that answer the same questions. Use for every new idea, before any code.
 ---
 
+The project chat plans the work and starts the threads.
+A thread can't start another one.
+
 ## In the project chat
 
-Give several threads the same brief, and none of them a side to defend.
+Give several threads the same research brief,
+and none of them a side to defend.
 Afterwards merge the results and show where they differ.
 
-## In a thread without such a brief
+## In a thread without a research brief
 
-Only the project chat can start threads.
-Ask it to start the research.
+Ask the project chat to start the research.
 
-## In a thread with such a brief
+## In a thread with a research brief
 
 Don't read the other threads' work.
 Test whatever can be tested.
