@@ -102,6 +102,8 @@ The reviewer's questions for the owner are an **ask**.
 
 Prove the riskiest step before you build the rest,
 in a branch to throw away if it isn't the first pull request.
+If it only shows online, open it as "not verified" with the label `preview`,
+and give the tester that address: working on this machine proves nothing then.
 Go on only when the tester has seen it work.
 
 The developer gets the owner's request word for word,

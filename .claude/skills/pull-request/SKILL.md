@@ -94,7 +94,8 @@ Add a tag only when the owner asks for a release.
 
 A push that changes any line removes an approval.
 Look at the reviews right before pushing.
-Push only what `verify` has checked, or docs that need no check,
+Push only what `verify` has checked, docs that need no check,
+or a riskiest step that [only shows online](../deliver/SKILL.md#4-build),
 also for an answer to a review:
 nothing stops an unchecked push, and an approval would merge it.
 Then post the checked commit and its evidence as a comment.
