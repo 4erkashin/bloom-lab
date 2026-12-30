@@ -15,11 +15,12 @@ import {
 const main = "https://bloom-lab-git-main-bloom-us.vercel.app/welcome";
 const preview96 =
   "https://bloom-lab-git-preview-96-bloom-us.vercel.app/welcome";
-const preview97 = "https://bloom-lab-git-preview-97-bloom-us.vercel.app/hello";
+const preview123 =
+  "https://bloom-lab-git-preview-123-bloom-us.vercel.app/hello";
 const closedPreviews = [
   "https://bloom-lab-git-preview-9-bloom-us.vercel.app/welcome",
   "https://bloom-lab-git-preview-9-bloom-us.vercel.app/hello",
-  "https://old-name-git-preview-9-bloom-us.vercel.app/welcome",
+  "https://old-name-git-preview-100-bloom-us.vercel.app/welcome",
 ];
 const neverRemoved = [
   "https://bloom-lab-*-bloom-us.vercel.app/welcome",
@@ -29,6 +30,7 @@ const neverRemoved = [
   "http://localhost:3000/sign-in",
   "https://bloom-lab-git-preview-9-other-team.vercel.app/welcome",
   "https://bloom-lab-git-preview-9-not-bloom-us.vercel.app/welcome",
+  "https://bloom-lab-git-preview-9-bloom-us-too.vercel.app/welcome",
   "https://bloom-lab-git-preview-9-bloom-us.example.com/welcome",
 ];
 
@@ -36,13 +38,13 @@ const neverRemoved = [
 function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
   const answer: typeof fetch = async (input, request) => {
     const { pathname, searchParams } = new URL(String(input));
-    const id = Buffer.from(
-      pathname.split("/")[3] ?? "",
-      "base64url",
-    ).toString();
+    const [, api, list, id = ""] = pathname.split("/");
+    assert.equal(`${api}/${list}`, "user_management/logout_uris");
 
     if (request?.method === "DELETE") {
-      const status = addresses.delete(id) ? 204 : 404;
+      const status = addresses.delete(Buffer.from(id, "base64url").toString())
+        ? 204
+        : 404;
       return new Response(status === 204 ? null : "{}", { status });
     }
 
@@ -65,9 +67,9 @@ function pretendWorkOS(addresses: Set<string>, defaultAddress = main) {
   return new WorkOS({ fetchFn: answer });
 }
 
-for (const built of [preview96, preview97]) {
+for (const built of [preview96, preview123]) {
   test(`Building ${built} removes only closed previews`, async () => {
-    const needed = [main, preview96, preview97, ...neverRemoved];
+    const needed = [main, preview96, preview123, ...neverRemoved];
     /** WorkOS returns at most 100: https://workos.com/docs/reference/authkit/logout-uri */
     while (needed.length + closedPreviews.length < 100) {
       needed.push(`https://example.com/${needed.length}`);
@@ -75,18 +77,18 @@ for (const built of [preview96, preview97]) {
     const addresses = new Set([...needed, ...closedPreviews]);
 
     await removeAddressesWithoutBranch(pretendWorkOS(addresses), built, () => [
-      96, 97,
+      96, 123,
     ]);
     assert.deepEqual([...addresses], needed);
   });
 }
 
 test("The default address and the build's own stay without a branch", async () => {
-  const addresses = new Set([preview96, preview97]);
-  const workos = pretendWorkOS(addresses, preview97);
+  const addresses = new Set([preview96, preview123]);
+  const workos = pretendWorkOS(addresses, preview123);
 
   await removeAddressesWithoutBranch(workos, preview96, () => []);
-  assert.deepEqual([...addresses], [preview96, preview97]);
+  assert.deepEqual([...addresses], [preview96, preview123]);
 });
 
 test("A preview that starts right after the branches were read stays", async () => {
@@ -96,11 +98,11 @@ test("A preview that starts right after the branches were read stays", async () 
     pretendWorkOS(addresses),
     preview96,
     () => {
-      addresses.add(preview97);
+      addresses.add(preview123);
       return [96];
     },
   );
-  assert.deepEqual([...addresses], [preview96, preview97]);
+  assert.deepEqual([...addresses], [preview96, preview123]);
 });
 
 test("Only numbered preview branches count, and an unreadable repository fails", (context) => {
@@ -118,13 +120,13 @@ test("Only numbered preview branches count, and an unreadable repository fails",
 
   for (const branch of [
     "preview/96",
-    "preview/97",
+    "preview/123",
     "preview/test",
     "x/preview/3",
   ]) {
     git("branch", branch);
   }
-  assert.deepEqual(listOpenPreviews(folder), [96, 97]);
+  assert.deepEqual(listOpenPreviews(folder), [123, 96]);
 });
 
 test("Only a numbered preview is added, and a failed add is an error", async () => {
