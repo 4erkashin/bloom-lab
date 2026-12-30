@@ -1,12 +1,14 @@
-import type { Metric, Snapshot } from "./metrics";
-import styles from "./snapshot-table.module.css";
+import type { Entry } from "@/scripts/history";
 
-export function SnapshotTable({
+import styles from "./history-table.module.css";
+import type { Metric } from "./metrics";
+
+export function HistoryTable({
   metrics,
-  snapshots,
+  history,
 }: {
   metrics: Metric[];
-  snapshots: Snapshot[];
+  history: Entry[];
 }) {
   return (
     <section>
@@ -21,17 +23,17 @@ export function SnapshotTable({
             ))}
           </tr>
         </thead>
-        {snapshots.map((snapshot) => (
-          <tbody key={snapshot.title}>
+        {[...history].reverse().map((entry) => (
+          <tbody key={entry.commit}>
             <tr>
               <th colSpan={metrics.length} scope="rowgroup">
-                {snapshot.title}
+                {entry.title}
               </th>
             </tr>
             <tr>
               {metrics.map((metric) => (
                 <td key={metric.name}>
-                  {metric.format(metric.getValue(snapshot))}
+                  {metric.format(metric.getValue(entry))}
                 </td>
               ))}
             </tr>
