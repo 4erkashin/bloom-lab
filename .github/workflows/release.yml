@@ -13,6 +13,7 @@ concurrency: release
 
 jobs:
   deploy:
+    if: github.event.deleted == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -24,10 +25,10 @@ jobs:
             echo "::error::$GITHUB_REF_NAME isn't on main, so it can't be released"
             exit 1
           fi
-      - uses: pnpm/setup@v3
+      - run: npm install --global vercel@69.11.0
       # Vercel builds it, because a build on GitHub wouldn't know the public address: https://vercel.com/docs/cli/deploy#when-not-to-use---prebuilt
       - name: Deploy to the public address
-        run: pnpm dlx vercel@69.11.0 deploy --prod --yes
+        run: vercel deploy --prod --yes
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_lormGdPdSHg8RL9OB9DpePvn

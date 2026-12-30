@@ -78,11 +78,12 @@ except while the pull request has a merge conflict.
 Merging changes nothing at the public address, a tag does.
 The owner adds one such as `v.0.1.0` to a commit on `main`,
 on [GitHub](https://github.com/4erkashin/bloom-lab/releases/new) or with `git`.
-The `Release` workflow then deploys that commit,
-and is red if the build fails: the public address stays as it was.
+The `Release` workflow then deploys that commit.
+If it is red, the public address stays as it was, and its log says why:
+the commit isn't on `main`, or it doesn't build.
 A tag that doesn't start with `v.` releases nothing and shows no error.
 
-To go back, add a new tag to the older commit.
+To go back, add a new tag to an older commit that already has this workflow.
 
 Add a tag only when the owner asks for a release.
 
