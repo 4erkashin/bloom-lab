@@ -4,12 +4,18 @@ import {
   UnprocessableEntityException,
 } from "@workos-inc/node";
 import { redirect } from "next/navigation";
+import { z } from "zod";
 
 import narrowPage from "@/app/narrow-page.module.css";
 import { getFullAddress, routes } from "@/app/routes";
 
 import { SignInForm } from "./form";
 import styles from "./page.module.css";
+
+const Credentials = z.object({
+  email: z.string(),
+  password: z.string(),
+});
 
 function getRefusalOrRethrow(error: unknown) {
   if (
@@ -33,11 +39,11 @@ function getPageToOpen(form: FormData) {
 async function checkPassword(_previousRefusal: string, form: FormData) {
   "use server";
 
+  const credentials = Credentials.parse(Object.fromEntries(form));
+
   try {
-    const answer = await getWorkOS().userManagement.authenticateWithPassword({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
+    const answer =
+      await getWorkOS().userManagement.authenticateWithPassword(credentials);
     await saveSession(answer, getFullAddress(routes.welcome));
   } catch (error) {
     return getRefusalOrRethrow(error);

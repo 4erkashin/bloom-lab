@@ -30,7 +30,6 @@ export default defineConfig({
       },
     ],
     "typescript/no-non-null-assertion": "error",
-    "typescript/no-base-to-string": "off",
     "react/rules-of-hooks": "error",
   },
 });
