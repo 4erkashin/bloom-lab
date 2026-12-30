@@ -1,7 +1,7 @@
 "use client";
 
 import type { OptimisticLocalStore } from "convex/browser";
-import { useMutation, useQuery } from "convex/react";
+import { useConvexAuth, useMutation, useQuery } from "convex/react";
 
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -16,7 +16,6 @@ function showAtOnce(store: OptimisticLocalStore, { text }: { text: string }) {
 
   const newMessage = {
     _id: crypto.randomUUID() as Id<"messages">,
-    _creationTime: Date.now(),
     text,
   };
 
@@ -24,7 +23,8 @@ function showAtOnce(store: OptimisticLocalStore, { text }: { text: string }) {
 }
 
 export function Conversation() {
-  const messages = useQuery(api.messages.list);
+  const { isLoading, isAuthenticated } = useConvexAuth();
+  const messages = useQuery(api.messages.list, isAuthenticated ? {} : "skip");
   const send = useMutation(api.messages.send).withOptimisticUpdate(showAtOnce);
 
   /**
@@ -41,6 +41,15 @@ export function Conversation() {
     void send({ text });
   }
 
+  if (!isLoading && !isAuthenticated) {
+    return (
+      <p>
+        Convex can’t tell who you are, so your last message may not be saved.
+        Reload the page to try again.
+      </p>
+    );
+  }
+
   if (!messages) {
     return <p>Waiting for Convex, the place where messages stay…</p>;
   }
@@ -48,7 +57,7 @@ export function Conversation() {
   return (
     <>
       <p>
-        Nobody answers yet. Everyone sees the same messages. Only the newest
+        Nobody answers yet. Nobody else sees your messages. Only the newest
         messages show.
       </p>
 

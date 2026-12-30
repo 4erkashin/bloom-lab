@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "postinstall": "cp .env.example .env.development",
-    "predev": "convex dev --once < /dev/null || true",
+    "predev": "{ convex init && convex env set --force --from-file .env.development && convex dev --once; } < /dev/null || true",
     "dev": "concurrently pnpm:dev:app pnpm:dev:convex pnpm:dev:workos",
     "dev:app": "next dev",
     "dev:convex": "convex dev",
@@ -40,6 +40,7 @@
     "@vercel/sandbox": "5.4.1",
     "@workos/emulate": "0.24.0",
     "concurrently": "10.1.0",
+    "convex-test": "0.0.76",
     "es-git": "0.7.0",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",

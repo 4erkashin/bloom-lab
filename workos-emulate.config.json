@@ -1,8 +1,16 @@
 {
   "users": [
     {
+      "id": "user_ana",
       "first_name": "Ana",
       "email": "ana@demo.example",
+      "email_verified": true,
+      "password": "test"
+    },
+    {
+      "id": "user_bo",
+      "first_name": "Bo",
+      "email": "bo@demo.example",
       "email_verified": true,
       "password": "test"
     }
