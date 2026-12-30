@@ -3,9 +3,6 @@
   "framework": "nextjs",
   "buildCommand": "oxnode scripts/preflight.ts && pnpm build",
   "git": {
-    "deploymentEnabled": {
-      "**": false,
-      "preview/*": true
-    }
+    "deploymentEnabled": false
   }
 }

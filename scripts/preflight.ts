@@ -117,7 +117,7 @@ for (const { name, purpose, source, pattern } of variables) {
 
 await check(
   "Vercel says at which address the app opens",
-  "turn on the system environment variables in the Vercel project",
+  "turn on the system environment variables in the Vercel project, and build a preview only while its pull request is open",
   requireDomain,
 );
 await check(
