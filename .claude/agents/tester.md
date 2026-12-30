@@ -28,7 +28,9 @@ Someone else wrote it, and nobody has confirmed that it works.
    For a check, break the code in ways the criteria don't name
    and see whether it notices.
    Stay with what the criteria are about.
-   Anything else that looks broken is one line in your report.
+   Anything else that looks broken is one line in your report,
+   unless the change breaks what worked before, loses data, exposes a key
+   or lets the wrong person in: that is **failed**, whatever the criteria say.
    If something takes minutes to run out, such as a sign-in,
    shorten it in your copy and wait for the real one once, at the end.
 5. Stop what you started and run `git worktree remove --force` on the folder.
@@ -54,4 +56,3 @@ then give one line per criterion with one of these words:
 "Should work" is unverified. Reading the code is not a test.
 Below that, list what else you tried and what broke.
 Mark a break that is rare and that a reload recovers from as minor.
-Lost data, or the wrong person getting in, never is.

@@ -88,9 +88,9 @@ Then list the findings, the worst first.
 Each one says what goes wrong and when, shows the lines and the evidence,
 and is one of:
 
-- **must fix**: it breaks a criterion or something that worked before,
-  lets somebody see or change another person's data, loses data,
-  or is against `AGENTS.md`
+- **must fix**: the change misses a criterion, breaks what worked before,
+  is against `AGENTS.md` or makes something unsafe,
+  such as lost data, an exposed key or another person's data within reach
 - **should fix**: anything else that is wrong or costs the next reader
 - **question**: only the owner can decide it
 

@@ -14,19 +14,22 @@ The owner follows the work on a phone and shouldn't have to ask how it stands.
 Keep one line per station in the checklist of the conversation:
 preflight, challenge, build, each review, each test, pull request.
 Update it whenever the work moves on, not at the end.
+If there is no checklist, send each line as a message.
 
 A finished line says how long it took and what came out.
-The line in progress says when it started
-and what the whole job has taken so far:
+The last line always says what happens now and what the whole job took so far,
+also while it waits for the owner or has stopped:
 
 > ✓ Preflight, 6 min: ask. Previews need a Convex account
 >
 > ✓ Review 1, 24 min: failed. Ana's unsent message is saved as Bo's
 >
-> ✱ Build again, since 14:05. So far 1 h 10 min and $12
+> ✱ Build again, since 14:05. So far 1 h 10 min, and $12 at 13:40
 
-Take times from the clock and the cost from `cost_usd` in `get_session`.
-Leave the cost out if there is no such tool, and never guess.
+Take times from the clock, never from memory.
+The cost is `cost_usd` from `get_session`, minus what it was at the start.
+It only moves when a turn ends, so say from when it is.
+Without that tool, leave it out.
 Name what went wrong as plainly as what went well.
 
 ## When to stop
@@ -84,8 +87,9 @@ Never turn it into an acceptance criterion.
 ## 3. Plan
 
 Write the acceptance criteria before any code.
+They are the issue's "Done when" and what must never happen on the way there.
+If there is no "Done when", write it first.
 Each one is something a stranger could try and see fail.
-Include what must never happen, not only what should.
 
 For the last row of the table, also write the plan in ten lines at most.
 Give both to the reviewer with the request and the preflight,

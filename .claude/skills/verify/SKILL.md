@@ -38,8 +38,10 @@ start a general agent and tell it to follow only that file.
   Each one you reject goes into the result, with what shows it is wrong.
   If you wrote the change, a "must fix" isn't yours to reject:
   a new agent in the same role decides, with your evidence.
+- A question for the owner, or a limit on who can use the result,
+  is an **ask** in [deliver](../deliver/SKILL.md#2-preflight), never an issue.
 - Criteria never grow during a check.
-  A finding that isn't a "must fix" and takes more than a few lines
+  Any other finding that isn't a "must fix" and takes more than a few lines
   becomes an issue, or a line in the result if nobody would miss it.
 - Hand the accepted ones back to whoever wrote the code.
   Each fix goes into the lowest pull request of a stack that has the problem.
@@ -51,9 +53,9 @@ start a general agent and tell it to follow only that file.
 - After a rebase the results still count
   if `git range-diff` shows no change.
   Put the new commit on top and the one they came from beside them.
-- A check has failed when a test fails a criterion
-  or a review finds a "must fix",
-  unless that only breaks a rule of `AGENTS.md`.
+- A check of a commit has failed when a "must fix" of the reviewer
+  or a **failed** of the tester turns out to be true.
+  One that only breaks a rule of `AGENTS.md` doesn't count.
   Count them for the whole job, also when only one role checked again,
   because `deliver` says [when to stop](../deliver/SKILL.md#when-to-stop).
 

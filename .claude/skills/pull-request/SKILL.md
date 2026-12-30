@@ -32,7 +32,7 @@ Run the commands below inside the repo:
    the workflow fails if the branch holds anything newer.
    If the result is "not verified",
    begin the description with that and the reason, skip step 4
-   and turn the pull request into a draft.
+   and send a `POST` to `repos/{owner}/{repo}/pulls/1/ccr/convert_to_draft`.
 
    For one that sits on another, add `-f 'inputs[onto]=claude/lower-branch'`.
 
