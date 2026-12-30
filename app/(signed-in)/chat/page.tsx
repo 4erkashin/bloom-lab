@@ -10,7 +10,7 @@ export default function Chat() {
   function sendMessage(form: FormData) {
     const message = form.get("message");
     if (typeof message !== "string") {
-      return;
+      throw new TypeError("The form must send the message as text");
     }
 
     setMessages((earlierMessages) => [...earlierMessages, message]);
