@@ -68,8 +68,9 @@ so move the label when the stack grows.
 gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
 ```
 
-Vercel's check on the pull request then links to the preview,
-and every later push updates it,
+A comment on the pull request then links to the preview,
+which is ready once Vercel's check is green.
+Every later push updates the preview,
 except while the pull request has a merge conflict.
 
 ## Update
