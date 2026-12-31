@@ -9,7 +9,7 @@ import {
   countLinesOfCode,
   measureSeconds,
 } from "./measurements.ts";
-import { copyAndInstallProjectAt } from "./project-copy.ts";
+import { copyProjectAt, installPackages } from "./project-copy.ts";
 
 const history = readHistory();
 const baseline = history[0];
@@ -19,16 +19,17 @@ if (!baseline || !newest) {
 }
 
 const { seconds: baselineSeconds } = baseline;
-const baselineFolder = await copyAndInstallProjectAt(
-  getCommit(baseline.commit),
-);
+const baselineFolder = await copyProjectAt(getCommit(baseline.commit));
+installPackages(baselineFolder);
 
 async function measure(commit: Commit): Promise<Entry> {
-  const folder = await copyAndInstallProjectAt(commit);
+  const folder = await copyProjectAt(commit);
   const time = (command: string, secondsOfBaseline: number) =>
     measureSeconds(command, folder, baselineFolder, secondsOfBaseline);
 
   try {
+    installPackages(folder);
+
     const seconds = {
       typeCheck: time("pnpm typecheck", baselineSeconds.typeCheck),
       lint: time("pnpm oxlint", baselineSeconds.lint),

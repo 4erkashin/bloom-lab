@@ -60,6 +60,13 @@ Each one must run on its own and say what doesn't work yet.
 Check each one before building the next, not everything at the top.
 A small fix stays a single pull request.
 
+## Naming
+
+When a name needs "and",
+check whether one step can fail or be used without the other.
+If so, split them.
+If not, name the result.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
