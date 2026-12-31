@@ -3,7 +3,7 @@ import type { Commit } from "es-git";
 
 import { getCommit, listCommitsAfter } from "./commits.ts";
 import { appendToHistory, readHistory } from "./history.ts";
-import type { Entry } from "./history.ts";
+import type { MeasuredCommit } from "./history.ts";
 import {
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,
@@ -22,7 +22,7 @@ const { seconds: baselineSeconds } = baseline;
 const baselineFolder = await copyProjectAt(getCommit(baseline.commit));
 installPackages(baselineFolder);
 
-async function measure(commit: Commit): Promise<Entry> {
+async function measure(commit: Commit): Promise<MeasuredCommit> {
   const folder = await copyProjectAt(commit);
   const time = (command: string, secondsOfBaseline: number) =>
     measureSeconds(command, folder, baselineFolder, secondsOfBaseline);

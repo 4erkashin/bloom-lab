@@ -1,6 +1,6 @@
 import { appendFileSync, readFileSync } from "node:fs";
 
-export type Entry = {
+export type MeasuredCommit = {
   commit: string;
   javaScriptDownloadBytes: number;
   linesOfCode: number;
@@ -17,13 +17,13 @@ const file = "history.jsonl";
 
 export function parseHistory(text: string) {
   const lines = text.split("\n").filter(Boolean);
-  return lines.map((line) => JSON.parse(line) as Entry);
+  return lines.map((line) => JSON.parse(line) as MeasuredCommit);
 }
 
 export function readHistory() {
   return parseHistory(readFileSync(file, "utf8"));
 }
 
-export function appendToHistory(entry: Entry) {
-  appendFileSync(file, JSON.stringify(entry) + "\n");
+export function appendToHistory(measuredCommit: MeasuredCommit) {
+  appendFileSync(file, JSON.stringify(measuredCommit) + "\n");
 }

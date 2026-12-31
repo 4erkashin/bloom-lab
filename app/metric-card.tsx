@@ -1,4 +1,4 @@
-import type { Entry } from "@/scripts/history";
+import type { MeasuredCommit } from "@/scripts/history";
 
 import styles from "./metric-card.module.css";
 import type { Metric } from "./metrics";
@@ -9,9 +9,9 @@ export function MetricCard({
   latest,
   metric,
 }: {
-  baseline: Entry;
-  history: Entry[];
-  latest: Entry;
+  baseline: MeasuredCommit;
+  history: MeasuredCommit[];
+  latest: MeasuredCommit;
   metric: Metric;
 }) {
   const barsThatFit = 20;
@@ -33,14 +33,16 @@ export function MetricCard({
           className={styles.baseline}
           style={{ bottom: getHeight(metric.getValue(baseline)) }}
         />
-        {shown.map((entry) => (
+        {shown.map((measuredCommit) => (
           <div
-            key={entry.commit}
+            key={measuredCommit.commit}
             className={
-              entry.commit === latest.commit ? styles.latestBar : styles.bar
+              measuredCommit.commit === latest.commit
+                ? styles.latestBar
+                : styles.bar
             }
-            style={{ height: getHeight(metric.getValue(entry)) }}
-            title={`${entry.title}: ${metric.format(metric.getValue(entry))}`}
+            style={{ height: getHeight(metric.getValue(measuredCommit)) }}
+            title={`${measuredCommit.title}: ${metric.format(metric.getValue(measuredCommit))}`}
           />
         ))}
       </div>
