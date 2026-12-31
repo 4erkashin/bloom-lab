@@ -2,6 +2,8 @@
 nodeDownloadMirrors:
   release: https://nodejs.org/dist/
 saveExact: true
+# A day is pnpm's default too, but only a limit written down here stops `pnpm add`. Otherwise it adds an exception by itself
+minimumReleaseAge: 1440
 # One exception to pnpm's rule that a package must be a day old, for this version only
 minimumReleaseAgeExclude:
   - eslint-plugin-perfectionist@5.15.0
