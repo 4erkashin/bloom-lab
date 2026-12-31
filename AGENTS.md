@@ -67,6 +67,10 @@ check whether one step can fail or be used without the other.
 If so, split them.
 If not, name the result.
 
+A name should make sense without opening its file.
+If it leaves the reader asking "of what?",
+put the answer in the name: `MeasuredCommit`, not `Entry`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

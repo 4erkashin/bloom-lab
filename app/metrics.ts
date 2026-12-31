@@ -1,4 +1,4 @@
-import type { Entry } from "@/scripts/history";
+import type { MeasuredCommit } from "@/scripts/history";
 
 import { formatCount, formatKilobytes, formatSeconds } from "./format";
 
@@ -6,44 +6,44 @@ export type Metric = {
   name: string;
   description: string;
   format: (value: number) => string;
-  getValue: (entry: Entry) => number;
+  getValue: (measuredCommit: MeasuredCommit) => number;
 };
 
 export const metrics: Metric[] = [
   {
     name: "Type check",
     description: "Are the types right?",
-    getValue: (entry) => entry.seconds.typeCheck,
+    getValue: (measuredCommit) => measuredCommit.seconds.typeCheck,
     format: formatSeconds,
   },
   {
     name: "Lint",
     description: "Any likely mistakes?",
-    getValue: (entry) => entry.seconds.lint,
+    getValue: (measuredCommit) => measuredCommit.seconds.lint,
     format: formatSeconds,
   },
   {
     name: "Format",
     description: "Is the code tidy?",
-    getValue: (entry) => entry.seconds.formatCheck,
+    getValue: (measuredCommit) => measuredCommit.seconds.formatCheck,
     format: formatSeconds,
   },
   {
     name: "Build",
     description: "Can it ship?",
-    getValue: (entry) => entry.seconds.build,
+    getValue: (measuredCommit) => measuredCommit.seconds.build,
     format: formatSeconds,
   },
   {
     name: "Browser JS",
     description: "Download for the home page",
-    getValue: (entry) => entry.javaScriptDownloadBytes,
+    getValue: (measuredCommit) => measuredCommit.javaScriptDownloadBytes,
     format: formatKilobytes,
   },
   {
     name: "Code",
     description: "Lines of TypeScript and CSS",
-    getValue: (entry) => entry.linesOfCode,
+    getValue: (measuredCommit) => measuredCommit.linesOfCode,
     format: formatCount,
   },
 ];
