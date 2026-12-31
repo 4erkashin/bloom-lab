@@ -1,5 +1,8 @@
 import { defineConfig } from "oxlint";
 
+const writeWithStyleX =
+  "Write styles with StyleX. The colors are in shared/colors.stylex.ts.";
+
 function putFirst(name: string) {
   return {
     customGroups: [{ elementNamePattern: `^${name}$`, groupName: "first" }],
@@ -43,6 +46,10 @@ export default defineConfig({
           {
             patterns: [
               {
+                group: ["*.css", "!./globals.css"],
+                message: writeWithStyleX,
+              },
+              {
                 group: ["@/*/**", "!@/shared/**"],
                 message:
                   "Import a feature through its index.ts, like @/metrics.",
@@ -71,6 +78,7 @@ export default defineConfig({
       "error",
       {
         patterns: [
+          { group: ["*.css"], message: writeWithStyleX },
           {
             group: ["@/**", "!@/shared/**"],
             message:
