@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "oxnode scripts/preflight.ts && pnpm build",
   "git": {
     "deploymentEnabled": false
   }
