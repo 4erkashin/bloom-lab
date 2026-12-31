@@ -1,6 +1,62 @@
+import * as stylex from "@stylexjs/stylex";
+
+import { colors } from "@/shared/colors.stylex";
+
 import type { MeasuredCommit } from "./measuring/measured-commits";
-import styles from "./metric-card.module.css";
 import type { Metric } from "./metrics";
+
+const styles = stylex.create({
+  card: {
+    display: "grid",
+    gridTemplateColumns: "3fr 2fr",
+    gap: "1rem",
+    padding: "1rem",
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: colors.border,
+    borderRadius: "0.75rem",
+    backgroundColor: colors.surface,
+  },
+  name: {
+    margin: 0,
+    fontSize: "1rem",
+  },
+  note: {
+    margin: 0,
+    color: colors.quietText,
+    fontSize: "0.875rem",
+  },
+  value: {
+    display: "block",
+    marginTop: "0.5rem",
+    fontSize: "1.75rem",
+    lineHeight: 1.2,
+  },
+  chart: {
+    position: "relative",
+    display: "flex",
+    alignItems: "flex-end",
+    gap: 2,
+  },
+  baseline: (bottom: string) => ({
+    position: "absolute",
+    bottom,
+    width: "100%",
+    borderTopWidth: 1.5,
+    borderTopStyle: "dashed",
+    borderTopColor: colors.quietText,
+  }),
+  bar: (height: string) => ({
+    flex: 1,
+    height,
+    maxWidth: "1.5rem",
+    borderRadius: "4px 4px 0 0",
+    backgroundColor: colors.quietMark,
+  }),
+  newestBar: {
+    backgroundColor: colors.accent,
+  },
+});
 
 export function MetricCard({
   baseline,
@@ -19,29 +75,32 @@ export function MetricCard({
   const getHeight = (value: number) => `${(value / highest) * 100}%`;
 
   return (
-    <section className={styles.card}>
+    <section {...stylex.props(styles.card)}>
       <div>
-        <h2>{metric.name}</h2>
-        <p>{metric.description}</p>
-        <strong>{metric.format(metric.getValue(newest))}</strong>
-        <p>Baseline {metric.format(metric.getValue(baseline))}</p>
+        <h2 {...stylex.props(styles.name)}>{metric.name}</h2>
+        <p {...stylex.props(styles.note)}>{metric.description}</p>
+        <strong {...stylex.props(styles.value)}>
+          {metric.format(metric.getValue(newest))}
+        </strong>
+        <p {...stylex.props(styles.note)}>
+          Baseline {metric.format(metric.getValue(baseline))}
+        </p>
       </div>
 
-      <div aria-hidden className={styles.chart}>
+      <div aria-hidden {...stylex.props(styles.chart)}>
         <div
-          className={styles.baseline}
-          style={{ bottom: getHeight(metric.getValue(baseline)) }}
+          {...stylex.props(
+            styles.baseline(getHeight(metric.getValue(baseline))),
+          )}
         />
         {shown.map((measuredCommit) => (
           <div
             key={measuredCommit.commit}
-            className={
-              measuredCommit.commit === newest.commit
-                ? styles.newestBar
-                : styles.bar
-            }
-            style={{ height: getHeight(metric.getValue(measuredCommit)) }}
             title={`${measuredCommit.title}: ${metric.format(metric.getValue(measuredCommit))}`}
+            {...stylex.props(
+              styles.bar(getHeight(metric.getValue(measuredCommit))),
+              measuredCommit.commit === newest.commit && styles.newestBar,
+            )}
           />
         ))}
       </div>
