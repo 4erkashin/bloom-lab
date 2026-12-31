@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "typecheck": "next typegen && tsc --build . scripts",
-    "lint": "next typegen && oxlint && pnpm format --check",
     "build": "next build",
-    "start": "next start",
-    "format": "oxfmt",
+    "dev": "next dev",
     "fix": "oxlint --fix && pnpm format",
-    "measure": "node scripts/measure.ts"
+    "format": "oxfmt",
+    "lint": "next typegen && oxlint && pnpm format --check",
+    "measure": "node scripts/measure.ts",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --build . scripts"
   },
   "dependencies": {
     "@stylexjs/stylex": "0.19.2",
