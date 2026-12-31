@@ -30,15 +30,16 @@ function measureOnceWithoutCaches(command: string, folder: string) {
 }
 
 /**
- * The same build took 4.1 to 6.8 s on eight of GitHub's machines,
- * so only times from the same machine compare:
- * https://github.com/4erkashin/bloom-lab/actions/runs/52656937764
+ * The same build took 3.2 to 4.8 s on 16 of GitHub's machines:
+ * https://github.com/4erkashin/bloom-lab/actions/runs/52885170340
+ * The baseline has their average. It runs here too, which shows how fast this machine is.
  * Taking turns spreads a slow moment over both folders.
  */
-export function compareTime(
+export function measureSeconds(
   command: string,
   folder: string,
   baselineFolder: string,
+  baselineSeconds: number,
 ) {
   const times: number[] = [];
   const baselineTimes: number[] = [];
@@ -49,7 +50,7 @@ export function compareTime(
   }
 
   const relativeToBaseline = Math.min(...times) / Math.min(...baselineTimes);
-  return Number(relativeToBaseline.toFixed(3));
+  return Number((relativeToBaseline * baselineSeconds).toFixed(3));
 }
 
 export function countJavaScriptDownloadBytesAfterBuild(folder: string) {

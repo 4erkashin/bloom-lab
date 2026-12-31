@@ -1,6 +1,6 @@
 import type { Entry } from "@/scripts/history";
 
-import { formatCount, formatKilobytes, formatRatio } from "./format";
+import { formatCount, formatKilobytes, formatSeconds } from "./format";
 
 export type Metric = {
   name: string;
@@ -13,26 +13,26 @@ export const metrics: Metric[] = [
   {
     name: "Type check",
     description: "Are the types right?",
-    getValue: (entry) => entry.relativeToBaseline.typeCheck,
-    format: formatRatio,
+    getValue: (entry) => entry.seconds.typeCheck,
+    format: formatSeconds,
   },
   {
     name: "Lint",
     description: "Any likely mistakes?",
-    getValue: (entry) => entry.relativeToBaseline.lint,
-    format: formatRatio,
+    getValue: (entry) => entry.seconds.lint,
+    format: formatSeconds,
   },
   {
     name: "Format",
     description: "Is the code tidy?",
-    getValue: (entry) => entry.relativeToBaseline.formatCheck,
-    format: formatRatio,
+    getValue: (entry) => entry.seconds.formatCheck,
+    format: formatSeconds,
   },
   {
     name: "Build",
     description: "Can it ship?",
-    getValue: (entry) => entry.relativeToBaseline.build,
-    format: formatRatio,
+    getValue: (entry) => entry.seconds.build,
+    format: formatSeconds,
   },
   {
     name: "Browser JS",
