@@ -8,16 +8,16 @@ export function getCommit(id: string) {
 }
 
 export function listCommitsAfter(id: string) {
-  const history = repository
+  const commitIds = repository
     .revwalk()
     .pushRange(`${id}..HEAD`)
     .setSorting(RevwalkSort.Topological | RevwalkSort.Reverse);
   const oldestFirst: Commit[] = [];
 
-  let next = history.next();
+  let next = commitIds.next();
   while (next) {
     oldestFirst.push(repository.getCommit(next));
-    next = history.next();
+    next = commitIds.next();
   }
 
   return oldestFirst;

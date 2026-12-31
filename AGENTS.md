@@ -70,6 +70,26 @@ If not, name the result.
 A name should make sense without opening its file.
 If it leaves the reader asking "of what?",
 put the answer in the name: `MeasuredCommit`, not `Entry`.
+Use one word for one thing: `newest` everywhere, not `latest` in some files.
+
+Read a function call out loud.
+If it sounds like a thing, it should cost nothing and change nothing.
+If it does work, start with a verb.
+[Swift's naming guide](https://www.swift.org/documentation/api-design-guidelines/)
+draws the same line, and JavaScript often does too:
+
+- **Only returns something, a noun:**
+  `x.distance(to: y)` in Swift,
+  `Math.max(a, b)` and `Object.keys(user)` in JavaScript.
+- **Changes or does something, a verb:** `x.sort()` in both.
+
+So `secondsFor("pnpm build")` is wrong for a function that runs the build:
+it sounds like it looks up a number.
+`measureCommand("pnpm build")` says that work happens.
+
+Our own functions start with a verb even when they only return something,
+like `formatSeconds`.
+React components are nouns, like `MetricCard`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

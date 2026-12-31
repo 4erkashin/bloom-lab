@@ -1,31 +1,31 @@
-import { parseHistory } from "@/scripts/history";
+import { parseMeasuredCommits } from "@/scripts/measured-commits";
 
-import { HistoryTable } from "./history-table";
+import { MeasuredCommitsTable } from "./measured-commits-table";
 import { MetricCard } from "./metric-card";
 import { metrics } from "./metrics";
 import styles from "./page.module.css";
 
-const address =
+const measuredCommitsUrl =
   "https://raw.githubusercontent.com/4erkashin/bloom-lab/metrics-history/history.jsonl";
 
-async function fetchHistory() {
-  const response = await fetch(address, {
+async function fetchMeasuredCommits() {
+  const response = await fetch(measuredCommitsUrl, {
     cache: "no-store",
     signal: AbortSignal.timeout(5_000),
   });
   if (!response.ok) {
-    throw new Error(`${address} answered ${response.status}`);
+    throw new Error(`${measuredCommitsUrl} answered ${response.status}`);
   }
 
-  return parseHistory(await response.text());
+  return parseMeasuredCommits(await response.text());
 }
 
 export default async function Home() {
-  const history = await fetchHistory();
-  const baseline = history[0];
-  const latest = history.at(-1);
-  if (!baseline || !latest) {
-    throw new Error("The history is empty");
+  const measuredCommits = await fetchMeasuredCommits();
+  const baseline = measuredCommits[0];
+  const newest = measuredCommits.at(-1);
+  if (!baseline || !newest) {
+    throw new Error("There are no measured commits");
   }
 
   return (
@@ -42,14 +42,17 @@ export default async function Home() {
           <MetricCard
             key={metric.name}
             baseline={baseline}
-            history={history}
-            latest={latest}
+            measuredCommits={measuredCommits}
             metric={metric}
+            newest={newest}
           />
         ))}
       </div>
 
-      <HistoryTable history={history} metrics={metrics} />
+      <MeasuredCommitsTable
+        measuredCommits={measuredCommits}
+        metrics={metrics}
+      />
     </main>
   );
 }

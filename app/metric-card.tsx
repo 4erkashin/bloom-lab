@@ -1,21 +1,21 @@
-import type { MeasuredCommit } from "@/scripts/history";
+import type { MeasuredCommit } from "@/scripts/measured-commits";
 
 import styles from "./metric-card.module.css";
 import type { Metric } from "./metrics";
 
 export function MetricCard({
   baseline,
-  history,
-  latest,
+  measuredCommits,
   metric,
+  newest,
 }: {
   baseline: MeasuredCommit;
-  history: MeasuredCommit[];
-  latest: MeasuredCommit;
+  measuredCommits: MeasuredCommit[];
   metric: Metric;
+  newest: MeasuredCommit;
 }) {
   const barsThatFit = 20;
-  const shown = history.slice(-barsThatFit);
+  const shown = measuredCommits.slice(-barsThatFit);
   const highest = Math.max(...[baseline, ...shown].map(metric.getValue));
   const getHeight = (value: number) => `${(value / highest) * 100}%`;
 
@@ -24,7 +24,7 @@ export function MetricCard({
       <div>
         <h2>{metric.name}</h2>
         <p>{metric.description}</p>
-        <strong>{metric.format(metric.getValue(latest))}</strong>
+        <strong>{metric.format(metric.getValue(newest))}</strong>
         <p>Baseline {metric.format(metric.getValue(baseline))}</p>
       </div>
 
@@ -37,8 +37,8 @@ export function MetricCard({
           <div
             key={measuredCommit.commit}
             className={
-              measuredCommit.commit === latest.commit
-                ? styles.latestBar
+              measuredCommit.commit === newest.commit
+                ? styles.newestBar
                 : styles.bar
             }
             style={{ height: getHeight(metric.getValue(measuredCommit)) }}

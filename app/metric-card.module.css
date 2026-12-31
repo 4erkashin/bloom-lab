@@ -40,7 +40,7 @@
   background: var(--quiet-mark);
 }
 
-.latestBar {
+.newestBar {
   composes: bar;
   background: var(--accent);
 }
