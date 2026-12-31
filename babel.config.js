@@ -1,7 +1,7 @@
 import { join } from "node:path";
 
 export default {
-  presets: ["next/babel"],
+  parserOpts: { plugins: ["typescript", "jsx"] },
   plugins: [
     [
       "@stylexjs/babel-plugin",
