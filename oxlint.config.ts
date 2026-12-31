@@ -78,14 +78,6 @@ export default defineConfig({
       "error",
       { ignoreCase: true, ignoreDeclarationSort: true },
     ],
-    "typescript/no-floating-promises": [
-      "error",
-      {
-        allowForKnownSafeCalls: [
-          { from: "package", name: "test", package: "node:test" },
-        ],
-      },
-    ],
     "typescript/no-non-null-assertion": "error",
   },
   settings: { perfectionist: { type: "natural" } },
