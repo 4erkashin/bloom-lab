@@ -1,7 +1,8 @@
 {
   "plugins": {
     "@stylexjs/postcss-plugin": {
-      "include": ["app/**/*.{ts,tsx}"]
+      "include": ["**/*.{ts,tsx}"],
+      "exclude": ["node_modules/**"]
     }
   }
 }

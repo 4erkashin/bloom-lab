@@ -48,7 +48,7 @@ each with at most one new idea of the framework or a service.
 From the bottom up:
 
 1. **Intent:** the whole feature, readable in one small pull request,
-   the way `scripts/measure.ts` reads.
+   the way `metrics/measuring/measure.ts` reads.
    For large or risky work, build nothing on top until the owner approves it.
 2. **The riskiest part, made real:** the one that would sink the plan.
    In [#64](https://github.com/4erkashin/bloom-lab/issues/64)
@@ -59,6 +59,26 @@ From the bottom up:
 Each one must run on its own and say what doesn't work yet.
 Check each one before building the next, not everything at the top.
 A small fix stays a single pull request.
+
+## Where code lives
+
+Ask what could be deleted in one go.
+Without a feature's folder and its route, the rest should still work.
+
+- **Route:** an address in `app/`, almost empty.
+  `app/page.tsx` only shows the metrics page.
+- **Feature:** something a user would name, in a folder of its own, like `metrics/`.
+  Everything only it needs lives there, scripts and styles too.
+- **Shared:** what two features already use, in `shared/`.
+  Something that might be shared later stays in its feature.
+
+Two rules, checked by `pnpm lint`:
+
+1. Others use a feature only through its `index.ts`.
+2. A feature doesn't import another feature or `app/`.
+   If a page needs two, the route puts them together.
+
+Inside a feature, imports only go down, like `./measuring/measured-commits`.
 
 ## Naming
 

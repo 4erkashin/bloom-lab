@@ -5,7 +5,7 @@ import { getCommit, listCommitsAfter } from "./commits.ts";
 import {
   appendMeasuredCommit,
   readMeasuredCommits,
-} from "./measured-commits.ts";
+} from "./measured-commits-file.ts";
 import type { MeasuredCommit } from "./measured-commits.ts";
 import {
   countJavaScriptDownloadBytesAfterBuild,

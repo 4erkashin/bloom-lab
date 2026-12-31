@@ -1,5 +1,4 @@
-import type { MeasuredCommit } from "@/scripts/measured-commits";
-
+import type { MeasuredCommit } from "./measuring/measured-commits";
 import styles from "./metric-card.module.css";
 import type { Metric } from "./metrics";
 

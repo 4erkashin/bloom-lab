@@ -8,9 +8,9 @@
     "fix": "(oxlint --fix --silent || oxlint --fix --silent || oxlint --fix) && pnpm format",
     "format": "oxfmt",
     "lint": "next typegen && oxlint && pnpm format --check",
-    "measure": "node scripts/measure.ts",
+    "measure": "node metrics/measuring/measure.ts",
     "start": "next start",
-    "typecheck": "next typegen && tsc --build . scripts"
+    "typecheck": "next typegen && tsc --build . metrics/measuring"
   },
   "dependencies": {
     "@stylexjs/stylex": "0.19.2",
