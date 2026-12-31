@@ -9,6 +9,7 @@ A chat message doesn't count.
 
 Open, stack, preview, update or answer a pull request, or release `main`,
 with [the `pull-request` skill](.claude/skills/pull-request/SKILL.md).
+Don't add attribution lines or session links to commits and pull requests.
 
 ## Working with the owner
 
