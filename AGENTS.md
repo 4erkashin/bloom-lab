@@ -24,7 +24,7 @@ with [the `pull-request` skill](.claude/skills/pull-request/SKILL.md).
 
 Research an idea before any code,
 with [the `research` skill](.claude/skills/research/SKILL.md).
-An idea that holds up becomes an issue that is ready for dev,
+An idea that holds up becomes an issue with the label `ready for dev`,
 and building starts from that issue.
 Small fixes and bugs don't need one.
 
