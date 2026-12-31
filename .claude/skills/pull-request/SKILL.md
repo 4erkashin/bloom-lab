@@ -49,7 +49,10 @@ gh api -X POST repos/{owner}/{repo}/stacks/STACK/add --input - <<< '{"pull_reque
 To insert one in the middle, send a `POST` to `stacks/STACK/unstack`,
 set each base again and create a new stack.
 
-The owner approves and merges from the bottom.
+The owner chooses which pull request of a stack to merge.
+It lands together with all the ones below it, so don't ask for an order.
+Merging the top one starts no CI,
+while a merge further down restarts it for every pull request above.
 After each merge, fetch before changing anything:
 GitHub usually rebases the ones above, but not always.
 Then check that each one lists only the files it should touch.
