@@ -1,8 +1,9 @@
 name: Delete preview
 
 on:
-  # `pull_request` doesn't run for one closed with a merge conflict: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request
-  pull_request_target:
+  # Doesn't run for one closed with a merge conflict, so its builds stay.
+  # `pull_request_target` would, but GitHub blocks it in public repositories: https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+  pull_request:
     types: [closed]
 
 permissions: {}
