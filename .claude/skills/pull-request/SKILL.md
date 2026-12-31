@@ -72,6 +72,8 @@ the same build also opens at an address with the number,
 Give the owner that one.
 Every later push updates the preview,
 except while the pull request has a merge conflict.
+Merging or closing the pull request deletes all its builds,
+removing the label doesn't.
 
 ## Release
 

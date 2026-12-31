@@ -1,0 +1,30 @@
+name: Delete preview
+
+on:
+  # `pull_request` doesn't run for one closed with a merge conflict: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  delete:
+    # The same group as in preview.yml, so closing also stops a build that is still being set up
+    concurrency:
+      group: preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install --global vercel@69.11.0
+      - name: Delete every build of this pull request
+        run: |
+          vercel api /v6/deployments --scope bloom-us --paginate \
+            -q projectId=prj_HV7hQRUKC1sxWOCO1CD6kn60F4jn -q "meta-githubPrId=$PULL_REQUEST" > deployments.json
+          # Checked again here, so a filter that Vercel ignores can't delete anything else
+          builds=$(jq -r '.[] | select(.meta.githubPrId == env.PULL_REQUEST and .target != "production") | .uid' deployments.json)
+          for build in $builds; do
+            vercel api "/v13/deployments/$build" --scope bloom-us -X DELETE --confirm-name "/v13/deployments/$build"
+          done
+        env:
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
