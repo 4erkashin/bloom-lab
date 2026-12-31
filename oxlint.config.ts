@@ -79,6 +79,7 @@ export default defineConfig({
       { ignoreCase: true, ignoreDeclarationSort: true },
     ],
     "typescript/no-non-null-assertion": "error",
+    "unicorn/prefer-at": "error",
   },
   settings: { perfectionist: { type: "natural" } },
 });
