@@ -1,1 +1,2 @@
 {"commit":"e262ce9a7cfe5daf5d4c648d921d45251d12b858","title":"Remove WorkOS and show the metrics on the home page (#128)","linesOfCode":624,"javaScriptDownloadBytes":136779,"relativeToBaseline":{"typeCheck":1,"lint":1,"formatCheck":1,"build":1},"seconds":{"typeCheck":0.467,"lint":0.295,"formatCheck":0.098,"build":3.967}}
+{"commit":"47ad3f32aa205503879890960830d41dba5368f4","title":"Show the metrics in seconds (#129)","linesOfCode":625,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.46,"lint":0.287,"formatCheck":0.098,"build":4.027}}
