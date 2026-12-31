@@ -5,7 +5,7 @@ export type Entry = {
   title: string;
   linesOfCode: number;
   javaScriptDownloadBytes: number;
-  relativeToBaseline: {
+  seconds: {
     typeCheck: number;
     lint: number;
     formatCheck: number;

@@ -33,9 +33,8 @@ export default async function Home() {
       <h1>Metrics</h1>
       <p>
         How fast and how big the codebase is after each change. The dashed line
-        is the baseline: “{baseline.title}”. Times are relative to it, so 1.25×
-        takes a quarter longer. On their own, builds can move by 10% and the
-        quick checks by 30%.
+        is the baseline: “{baseline.title}”. Times are for an average GitHub
+        machine. The same code can still come out 13% faster or slower.
       </p>
 
       <div className={styles.metrics}>

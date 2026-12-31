@@ -5,9 +5,9 @@ import { getCommit, listCommitsAfter } from "./commits.ts";
 import { appendToHistory, readHistory } from "./history.ts";
 import type { Entry } from "./history.ts";
 import {
-  compareTime,
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,
+  measureSeconds,
 } from "./measurements.ts";
 import { copyAndInstallProjectAt } from "./project-copy.ts";
 
@@ -18,21 +18,22 @@ if (!baseline || !newest) {
   throw new Error("The history needs a baseline on its first line");
 }
 
+const { seconds: baselineSeconds } = baseline;
 const baselineFolder = await copyAndInstallProjectAt(
   getCommit(baseline.commit),
 );
 
 async function measure(commit: Commit): Promise<Entry> {
   const folder = await copyAndInstallProjectAt(commit);
-  const compare = (command: string) =>
-    compareTime(command, folder, baselineFolder);
+  const time = (command: string, secondsOfBaseline: number) =>
+    measureSeconds(command, folder, baselineFolder, secondsOfBaseline);
 
   try {
-    const relativeToBaseline = {
-      typeCheck: compare("pnpm typecheck"),
-      lint: compare("pnpm oxlint"),
-      formatCheck: compare("pnpm format --check"),
-      build: compare("pnpm build"),
+    const seconds = {
+      typeCheck: time("pnpm typecheck", baselineSeconds.typeCheck),
+      lint: time("pnpm oxlint", baselineSeconds.lint),
+      formatCheck: time("pnpm format --check", baselineSeconds.formatCheck),
+      build: time("pnpm build", baselineSeconds.build),
     };
 
     return {
@@ -40,7 +41,7 @@ async function measure(commit: Commit): Promise<Entry> {
       title: commit.summary() ?? "",
       linesOfCode: countLinesOfCode(folder),
       javaScriptDownloadBytes: countJavaScriptDownloadBytesAfterBuild(folder),
-      relativeToBaseline,
+      seconds,
     };
   } finally {
     rmSync(folder, { recursive: true });

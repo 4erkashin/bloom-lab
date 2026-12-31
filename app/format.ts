@@ -1,5 +1,5 @@
-export function formatRatio(ratio: number) {
-  return `${ratio.toFixed(2)}×`;
+export function formatSeconds(seconds: number) {
+  return `${seconds.toFixed(2)} s`;
 }
 
 export function formatKilobytes(bytes: number) {
