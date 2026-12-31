@@ -20,7 +20,7 @@ async function fetchHistory() {
   return parseHistory(await response.text());
 }
 
-export default async function Metrics() {
+export default async function Home() {
   const history = await fetchHistory();
   const baseline = history[0];
   const latest = history.at(-1);

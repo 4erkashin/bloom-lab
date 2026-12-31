@@ -3,7 +3,6 @@ import * as stylex from "@stylexjs/stylex";
 const ink = "#1e1b3b";
 
 export const colors = stylex.defineVars({
-  "--ink": ink,
   "--page": "light-dark(#faf8f5, #121020)",
   "--surface": "light-dark(#ffffff, #1c1930)",
   "--border": "light-dark(#e4dfd6, #37334f)",
