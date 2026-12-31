@@ -5,8 +5,8 @@ import { formatCount, formatKilobytes, formatSeconds } from "./format";
 export type Metric = {
   name: string;
   description: string;
-  getValue: (entry: Entry) => number;
   format: (value: number) => string;
+  getValue: (entry: Entry) => number;
 };
 
 export const metrics: Metric[] = [

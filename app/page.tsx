@@ -41,15 +41,15 @@ export default async function Home() {
         {metrics.map((metric) => (
           <MetricCard
             key={metric.name}
-            metric={metric}
-            history={history}
             baseline={baseline}
+            history={history}
             latest={latest}
+            metric={metric}
           />
         ))}
       </div>
 
-      <HistoryTable metrics={metrics} history={history} />
+      <HistoryTable history={history} metrics={metrics} />
     </main>
   );
 }

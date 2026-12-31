@@ -59,7 +59,7 @@ export function countJavaScriptDownloadBytesAfterBuild(folder: string) {
       join(folder, ".next/diagnostics/route-bundle-stats.json"),
       "utf8",
     ),
-  ) as { route: string; firstLoadChunkPaths: string[] }[];
+  ) as { firstLoadChunkPaths: string[]; route: string }[];
   const homePage = routes.find(({ route }) => route === "/");
   if (!homePage) {
     throw new Error("The build reported no home page");
