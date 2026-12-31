@@ -1,6 +1,5 @@
-import type { MeasuredCommit } from "@/scripts/measured-commits";
-
 import { formatCount, formatKilobytes, formatSeconds } from "./format";
+import type { MeasuredCommit } from "./measuring/measured-commits";
 
 export type Metric = {
   name: string;

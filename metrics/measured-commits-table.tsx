@@ -1,6 +1,5 @@
-import type { MeasuredCommit } from "@/scripts/measured-commits";
-
 import styles from "./measured-commits-table.module.css";
+import type { MeasuredCommit } from "./measuring/measured-commits";
 import type { Metric } from "./metrics";
 
 export function MeasuredCommitsTable({

@@ -35,6 +35,23 @@ export default defineConfig({
         ],
       },
     },
+    {
+      files: ["app/**"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              {
+                group: ["@/*/**", "!@/shared/**"],
+                message:
+                  "Import a feature through its index.ts, like @/metrics.",
+              },
+            ],
+          },
+        ],
+      },
+    },
   ],
   plugins: [
     "import",
@@ -49,6 +66,19 @@ export default defineConfig({
     curly: "error",
     "import/consistent-type-specifier-style": "error",
     "import/no-relative-parent-imports": "error",
+    // Holds for every folder except app/, so a new feature is covered from its first file
+    "no-restricted-imports": [
+      "error",
+      {
+        patterns: [
+          {
+            group: ["@/**", "!@/shared/**"],
+            message:
+              "A feature doesn't import another feature or app/. Let the route put them together.",
+          },
+        ],
+      },
+    ],
     "no-use-before-define": "error",
     "perfectionist/sort-interfaces": ["error", putFirst("name")],
     "perfectionist/sort-jsx-props": ["error", putFirst("key")],

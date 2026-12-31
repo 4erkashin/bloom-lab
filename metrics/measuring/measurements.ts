@@ -16,11 +16,12 @@ export function countLinesOfCode(folder: string) {
 }
 
 function measureOnceWithoutCaches(command: string, folder: string) {
-  for (const cache of [
-    ".next",
-    "tsconfig.tsbuildinfo",
-    "scripts/tsconfig.tsbuildinfo",
-  ]) {
+  // Older commits keep the type check's cache in other folders
+  const typeCheckCaches = globSync("**/*.tsbuildinfo", {
+    cwd: folder,
+    exclude: ["node_modules", ".next"],
+  });
+  for (const cache of [".next", ...typeCheckCaches]) {
     rmSync(join(folder, cache), { recursive: true, force: true });
   }
 
