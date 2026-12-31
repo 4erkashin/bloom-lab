@@ -1,4 +1,4 @@
-import type { MeasuredCommit } from "@/scripts/history";
+import type { MeasuredCommit } from "@/scripts/measured-commits";
 
 import { formatCount, formatKilobytes, formatSeconds } from "./format";
 

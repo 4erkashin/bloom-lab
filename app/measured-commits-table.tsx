@@ -1,13 +1,13 @@
-import type { MeasuredCommit } from "@/scripts/history";
+import type { MeasuredCommit } from "@/scripts/measured-commits";
 
-import styles from "./history-table.module.css";
+import styles from "./measured-commits-table.module.css";
 import type { Metric } from "./metrics";
 
-export function HistoryTable({
-  history,
+export function MeasuredCommitsTable({
+  measuredCommits,
   metrics,
 }: {
-  history: MeasuredCommit[];
+  measuredCommits: MeasuredCommit[];
   metrics: Metric[];
 }) {
   return (
@@ -23,7 +23,7 @@ export function HistoryTable({
             ))}
           </tr>
         </thead>
-        {[...history].reverse().map((measuredCommit) => (
+        {[...measuredCommits].reverse().map((measuredCommit) => (
           <tbody key={measuredCommit.commit}>
             <tr>
               <th colSpan={metrics.length} scope="rowgroup">

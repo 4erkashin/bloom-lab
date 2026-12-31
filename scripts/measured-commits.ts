@@ -13,17 +13,17 @@ export type MeasuredCommit = {
   title: string;
 };
 
-const file = "history.jsonl";
+const measuredCommitsFile = "history.jsonl";
 
-export function parseHistory(text: string) {
+export function parseMeasuredCommits(text: string) {
   const lines = text.split("\n").filter(Boolean);
   return lines.map((line) => JSON.parse(line) as MeasuredCommit);
 }
 
-export function readHistory() {
-  return parseHistory(readFileSync(file, "utf8"));
+export function readMeasuredCommits() {
+  return parseMeasuredCommits(readFileSync(measuredCommitsFile, "utf8"));
 }
 
-export function appendToHistory(measuredCommit: MeasuredCommit) {
-  appendFileSync(file, JSON.stringify(measuredCommit) + "\n");
+export function appendMeasuredCommit(measuredCommit: MeasuredCommit) {
+  appendFileSync(measuredCommitsFile, JSON.stringify(measuredCommit) + "\n");
 }
