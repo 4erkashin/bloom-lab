@@ -4,15 +4,15 @@ import styles from "./metric-card.module.css";
 import type { Metric } from "./metrics";
 
 export function MetricCard({
-  metric,
-  history,
   baseline,
+  history,
   latest,
+  metric,
 }: {
-  metric: Metric;
-  history: Entry[];
   baseline: Entry;
+  history: Entry[];
   latest: Entry;
+  metric: Metric;
 }) {
   const barsThatFit = 20;
   const shown = history.slice(-barsThatFit);
@@ -28,7 +28,7 @@ export function MetricCard({
         <p>Baseline {metric.format(metric.getValue(baseline))}</p>
       </div>
 
-      <div className={styles.chart} aria-hidden>
+      <div aria-hidden className={styles.chart}>
         <div
           className={styles.baseline}
           style={{ bottom: getHeight(metric.getValue(baseline)) }}

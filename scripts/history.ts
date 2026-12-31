@@ -2,15 +2,15 @@ import { appendFileSync, readFileSync } from "node:fs";
 
 export type Entry = {
   commit: string;
-  title: string;
-  linesOfCode: number;
   javaScriptDownloadBytes: number;
+  linesOfCode: number;
   seconds: {
-    typeCheck: number;
-    lint: number;
-    formatCheck: number;
     build: number;
+    formatCheck: number;
+    lint: number;
+    typeCheck: number;
   };
+  title: string;
 };
 
 const file = "history.jsonl";

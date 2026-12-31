@@ -4,11 +4,11 @@ import styles from "./history-table.module.css";
 import type { Metric } from "./metrics";
 
 export function HistoryTable({
-  metrics,
   history,
+  metrics,
 }: {
-  metrics: Metric[];
   history: Entry[];
+  metrics: Metric[];
 }) {
   return (
     <section>

@@ -2,3 +2,6 @@
 nodeDownloadMirrors:
   release: https://nodejs.org/dist/
 saveExact: true
+# One exception to pnpm's rule that a package must be a day old, for this version only
+minimumReleaseAgeExclude:
+  - eslint-plugin-perfectionist@5.15.0
