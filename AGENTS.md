@@ -24,6 +24,9 @@ with [the `pull-request` skill](.claude/skills/pull-request/SKILL.md).
 
 Research an idea before any code,
 with [the `research` skill](.claude/skills/research/SKILL.md).
+An idea that holds up becomes an issue that is ready for dev,
+and building starts from that issue.
+Small fixes and bugs don't need one.
 
 Return early: first test the assumption that would sink the plan if it's wrong.
 If it is wrong, stop and tell the owner.
@@ -33,6 +36,25 @@ Ask the owner before building if the result may not be worth it,
 if they can't try it on their phone,
 or if it needs an account, secret or payment only they can give.
 Don't build around it while the question is open.
+
+## Building in a stack
+
+Build a feature as a stack of small pull requests,
+each with at most one new idea of the framework or a service.
+From the bottom up:
+
+1. **Intent:** the whole feature, readable in one small pull request,
+   the way `scripts/measure.ts` reads.
+   For large or risky work, build nothing on top until the owner approves it.
+2. **The riskiest part, made real:** the one that would sink the plan.
+   In [#64](https://github.com/4erkashin/bloom-lab/issues/64)
+   that was whether the chat works on a preview, not only on a laptop.
+3. **The other parts,** made real one by one.
+4. **Polish,** and a check of the whole feature on the owner's phone.
+
+Each one must run on its own and say what doesn't work yet.
+Check each one before building the next, not everything at the top.
+A small fix stays a single pull request.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

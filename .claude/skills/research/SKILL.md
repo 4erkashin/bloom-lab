@@ -12,6 +12,17 @@ Give several threads the same research brief,
 and none of them a side to defend.
 Afterwards merge the results and show where they differ.
 
+Then write the outcome into a GitHub issue.
+It is ready for dev when it has all of these:
+
+- **Answers:** a short one for each of the four groups of questions below,
+  taken from the merged results.
+  "Unknown, needs Bloom" is a valid answer.
+- **Where it must work:** for example on a preview, opened on a phone.
+- **What it needs from the owner:** for example an account or a payment,
+  or "nothing".
+- **The owner's yes.**
+
 ## In a thread without a research brief
 
 Ask the project chat to start the research.
