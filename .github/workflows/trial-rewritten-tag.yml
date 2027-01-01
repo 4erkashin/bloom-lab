@@ -1,4 +1,4 @@
-name: Trial old-version
+name: Trial rewritten-tag
 on:
   push:
     branches: [claude/project-thread-16fiig]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  trial-old-version:
+  trial-rewritten-tag:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:

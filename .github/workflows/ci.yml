@@ -18,6 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: pnpm/setup@v3.2.0
+      - name: Verify the lockfile
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          time gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Give each command its own .next folder
         run: |
           cp --archive --link . ../typecheck
