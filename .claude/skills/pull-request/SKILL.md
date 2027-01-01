@@ -145,7 +145,7 @@ Until the patch is in, the changed workflow may not start at all.
 
    ```sh
    job=$(gh api repos/{owner}/{repo}/commits/"$(git rev-parse HEAD)"/check-runs \
-     --jq '.check_runs[] | select(.name == "locked-actions") | .id')
+     --jq '[.check_runs[] | select(.name == "locked-actions" and .conclusion == "failure")] | max_by(.completed_at).id')
    gh api repos/{owner}/{repo}/actions/jobs/"$job"/logs \
      | sed -E 's/^\xef\xbb\xbf?//; s/^[0-9T:.-]+Z //' \
      | sed -n '/^diff --git/,/##\[error\]/p' | grep -v '##\[error\]' | git apply
