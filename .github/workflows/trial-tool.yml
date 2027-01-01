@@ -1,0 +1,29 @@
+name: Trial tool
+on:
+  push:
+    branches: [claude/project-thread-16fiig]
+permissions:
+  contents: read
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for a in actions/checkout pnpm/setup actions/create-github-app-token actions/upload-artifact actions/download-artifact; do
+            echo "== $a"; gh api "repos/$a/releases?per_page=100" --jq '.[]|select(.prerelease|not)|"\(.tag_name) \(.published_at) immutable=\(.immutable)"' | head -25
+          done
+      - run: gh --version; time gh extension install github/gh-actions-lock --pin v0.5.1
+      - run: rm .github/workflows/trial-tool.yml
+      - name: Floating
+        run: |
+          time gh actions-lock --no-interactive --no-narrow
+          git diff -- ':!.github/workflows/trial-tool.yml'; cat .github/workflows/actions.lock; rm .github/workflows/actions.lock
+      - name: Full versions
+        run: |
+          time gh actions-lock --no-interactive
+          git diff -- ':!.github/workflows/trial-tool.yml'; cat .github/workflows/actions.lock
+          time gh actions-lock --verify; time gh actions-lock --verify-local
