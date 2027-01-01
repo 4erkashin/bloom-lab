@@ -4,5 +4,11 @@
     "config:recommended",
     ":dependencyDashboardApproval",
     "security:minimumReleaseAgeNpm"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    }
   ]
 }

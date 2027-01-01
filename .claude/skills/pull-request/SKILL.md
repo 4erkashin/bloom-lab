@@ -126,8 +126,40 @@ If it fails, its log says why.
 A tag that doesn't start with `v.` releases nothing and shows no error.
 
 To go back, add a new tag to an older commit that already has this workflow.
+If a locked action stops the release, older commits with the same lock stop too.
+The owner can then use [Instant Rollback](https://vercel.com/docs/instant-rollback) in Vercel,
+and has to promote a deployment there before new releases go live again.
 
 Add a tag only when the owner asks for a release.
+
+## Add or update an action
+
+`.github/workflows/actions.lock` holds the exact commit of every action our workflows use.
+Only GitHub's tool may write it, and that tool doesn't run in cloud threads.
+So the workflow `Locked actions` runs it on every push,
+and if something is missing, it fails and prints the patch.
+Until the patch is in, the changed workflow may not start at all.
+
+1. Change only the `uses:` line, commit and push.
+2. Once `locked-actions` has failed, apply its patch, commit and push again:
+
+   ```sh
+   job=$(gh api repos/{owner}/{repo}/commits/"$(git rev-parse HEAD)"/check-runs \
+     --jq '.check_runs[] | select(.name == "locked-actions") | .id')
+   gh api repos/{owner}/{repo}/actions/jobs/"$job"/logs \
+     | sed -E 's/^\xef\xbb\xbf?//; s/^[0-9T:.-]+Z //' \
+     | sed -n '/^diff --git/,/##\[error\]/p' | grep -v '##\[error\]' | git apply
+   ```
+
+If the log has no patch, it says what is wrong.
+On "Pinned commit not in upstream history", stop and tell the owner:
+someone may have moved the tag to other code.
+Never run the tool with `--accept-moved`.
+If the owner agrees, name another version and follow the steps above.
+
+If `create-github-app-token` is the action that is stuck,
+opening a pull request from `main` fails too.
+Use `-f ref=` with the branch that has the fix.
 
 ## Fix what a review found
 

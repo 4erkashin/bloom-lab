@@ -1,0 +1,29 @@
+name: Locked actions
+
+on:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+jobs:
+  # Only `run:` steps: with an action of its own, this job couldn't start when that action is the one to fix.
+  locked-actions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --revision "$GITHUB_SHA" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
+      - name: Get the tool
+        run: |
+          gh release download v0.5.1 --repo github/gh-actions-lock --pattern '*linux-amd64' --output "$RUNNER_TEMP/gh-actions-lock"
+          echo "94009f287cfcc046ff371824824c203a8a44c981ca2dac344052744897c29c3a  $RUNNER_TEMP/gh-actions-lock" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/gh-actions-lock"
+      - name: Lock the actions, and fail with a patch if something changed
+        run: |
+          "$RUNNER_TEMP/gh-actions-lock" --no-interactive
+          git add --all
+          git diff --cached --exit-code

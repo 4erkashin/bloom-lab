@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - uses: pnpm/setup@v3
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/setup@v3.2.0
       - name: Give each command its own .next folder
         run: |
           cp --archive --link . ../typecheck
