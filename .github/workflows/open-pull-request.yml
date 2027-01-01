@@ -54,7 +54,10 @@ jobs:
           CHECKED_COMMIT: ${{ inputs.checked_commit }}
           EVIDENCE: ${{ inputs.evidence }}
 
-      - run: gh pr create --head "$BRANCH" --base "$ONTO" --title "$TITLE" --body "$DESCRIPTION" --reviewer "$GITHUB_REPOSITORY_OWNER"
+      - id: open
+        run: |
+          url=$(gh pr create --head "$BRANCH" --base "$ONTO" --title "$TITLE" --body "$DESCRIPTION" --reviewer "$GITHUB_REPOSITORY_OWNER")
+          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ steps.agent.outputs.token }}
           GH_REPO: ${{ github.repository }}
@@ -72,21 +75,23 @@ jobs:
 
             </details>
 
-      # Merging a lower one would otherwise close the issue before the rest is merged
+      # Merging a lower one would otherwise close the issue before the rest is merged.
+      # hand-back-closes.yml reads "finished by" and undoes this.
       - name: Let only the topmost pull request close the issue
-        if: inputs.onto != 'main'
         run: |
-          issue=$(sed -nE 's/^Closes #([0-9]+).*/\1/p' <<< "$DESCRIPTION" | head -n 1)
-          [[ -n "$issue" ]] || exit 0
-          gh pr list --limit 100 --json number,headRefName,body > open.json
-          jq -c --arg closes "(?<start>^|\n)Closes #$issue\\b" --arg part "Part of #$issue" '
-            .[] | select(.headRefName != env.BRANCH and (.body | test($closes)))
-            | { number, body: (.body | sub($closes; .start + $part)) }
-          ' open.json | while read -r lower; do
-            jq '{ body }' <<< "$lower" | gh api -X PATCH "repos/$GH_REPO/pulls/$(jq .number <<< "$lower")" --input - --jq .html_url
+          issues=$(sed -nE 's/^Closes #([0-9]+).*/\1/p' <<< "$DESCRIPTION" | paste -sd '|')
+          branch=$ONTO
+          while [[ -n "$issues" && "$branch" != main ]]; do
+            lower=$(gh pr list --head "$branch" --json number,body,baseRefName --jq '.[0] // empty')
+            [[ -n "$lower" ]] || break
+            jq -r .body <<< "$lower" > old.md
+            sed -E "s/^Closes #($issues)\b/Part of #\1, finished by #$NEW/" old.md > new.md
+            cmp -s old.md new.md || gh api -X PATCH "repos/$GH_REPO/pulls/$(jq .number <<< "$lower")" -F body=@new.md --jq .html_url
+            branch=$(jq -r .baseRefName <<< "$lower")
           done
         env:
           GH_TOKEN: ${{ steps.agent.outputs.token }}
           GH_REPO: ${{ github.repository }}
-          BRANCH: ${{ inputs.branch }}
+          ONTO: ${{ inputs.onto }}
+          NEW: ${{ steps.open.outputs.number }}
           DESCRIPTION: ${{ inputs.description }}

@@ -1,0 +1,45 @@
+name: Hand back Closes
+
+on:
+  # Doesn't run for one closed with a merge conflict
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  hand-back:
+    if: "!github.event.pull_request.merged && !github.event.pull_request.head.repo.fork"
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      # open-pull-request.yml moved `Closes` from the lower pull request to this one
+      - name: Let the pull request below close the issue again
+        run: |
+          issues=$(sed -nE 's/^Closes #([0-9]+).*/\1/p' <<< "$DESCRIPTION" | paste -sd '|')
+          [[ -n "$issues" ]] || exit 0
+          gh pr list --state all --limit 200 --json number,state,body > pull-requests.json
+
+          hand_back_from() {
+            local line="^Part of #($issues), finished by #$1\b" number
+            for number in $(jq -r --arg text "finished by #$1\\b" '.[] | select(.body | test($text)) | .number' pull-requests.json); do
+              jq -r --argjson number "$number" '.[] | select(.number == $number) | .body' pull-requests.json > old.md
+              case $(jq -r --argjson number "$number" '.[] | select(.number == $number) | .state' pull-requests.json) in
+                OPEN)
+                  sed -E "s/$line/Closes #\1/" old.md > new.md
+                  cmp -s old.md new.md || gh api -X PATCH "repos/$GH_REPO/pulls/$number" -F body=@new.md --jq .html_url
+                  ;;
+                # Everything that will be merged for the issue is merged
+                MERGED) sed -nE "s/$line.*/\1/p" old.md | xargs -r -n 1 gh issue close ;;
+                CLOSED) hand_back_from "$number" ;;
+              esac
+            done
+          }
+          hand_back_from "$CLOSED"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          CLOSED: ${{ github.event.pull_request.number }}
+          DESCRIPTION: ${{ github.event.pull_request.body }}
