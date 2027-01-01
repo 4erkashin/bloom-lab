@@ -1,22 +1,24 @@
 ---
 name: research
-description: Find out whether an idea is worth building, in several independent threads that answer the same questions. Use for every new idea, before any code.
+description: Find out whether an idea is worth building, with one researcher and a fixed list of questions. Use for every new idea, before any code.
 ---
 
-The project chat plans the work and starts the threads.
+The project chat plans the work and starts the thread.
 A thread can't start another one.
 
 ## In the project chat
 
-Give several threads the same research brief,
-and none of them a side to defend.
-Afterwards merge the results and show where they differ.
+Give one thread the research brief, and no side to defend.
+Put in what the owner says must be true,
+for example that a preview has to open on a phone.
+If that is missing and could change the answer, ask the owner first.
 
-Then write the outcome into a GitHub issue.
+If the idea holds up and is more than a small fix,
+write the outcome into a GitHub issue.
 It needs all of these:
 
 - **Answers:** a short one for each of the four groups of questions below,
-  taken from the merged results.
+  taken from the research.
   "Unknown, needs Bloom" is a valid answer.
 - **Where it must work:** for example on a preview, opened on a phone.
 - **What it needs from the owner:** for example an account or a payment,
@@ -35,9 +37,17 @@ Ask the project chat to start the research.
 
 ## In a thread with a research brief
 
-Don't read the other threads' work.
 Test whatever can be tested.
 Give evidence for and against, say what nobody checked, and don't recommend.
+Read the original of every source the decision rests on and link it.
+If you only saw a summary, say so next to the claim.
+
+The owner decides from your message, not from a file attached to it.
+So the message itself says:
+
+- whether anything is broken today, or the idea is a matter of taste,
+- what speaks against the idea,
+- what would stop it from being merged today.
 
 An idea has two finish lines:
 
