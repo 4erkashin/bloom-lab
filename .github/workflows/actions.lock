@@ -20,8 +20,6 @@ workflows:
     '.github/workflows/preview.yml': []
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
-    '.github/workflows/trial-release.yml':
-        - 'actions/checkout@v7.0.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'

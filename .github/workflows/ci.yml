@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: pnpm/setup@v3.2.0
+      - uses: pnpm/setup@v3.1.2
       - name: Verify the lockfile
         run: |
           gh extension install github/gh-actions-lock --pin v0.5.1
