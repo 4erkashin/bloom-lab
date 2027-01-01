@@ -60,6 +60,9 @@ What changes and why, in one or two sentences.
 ```
 
 Leave out a line that has nothing to say, except the last two.
+Only the pull request that finishes an issue closes it.
+The others in the stack say `Part of #1`,
+because merging one with `Closes` closes the issue too early.
 Show the key interfaces as a short code block if that says it faster.
 The answers from the research stay in the issue, so link it and don't repeat them.
 What you tried goes into the evidence, which GitHub shows folded.
@@ -91,7 +94,10 @@ Then check that each one lists only the files it should touch.
 
 Add the label `preview` only when the owner asks for it.
 They may also add it themselves.
+If something has to be checked on a preview, ask the owner for one.
 In a stack, the top pull request shows everything below it too.
+When a fix goes on top of a pull request with a preview,
+tell the owner that this preview doesn't have the fix.
 
 ```sh
 gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
