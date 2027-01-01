@@ -1,0 +1,13 @@
+name: Trial old-version
+on:
+  push:
+    branches: [claude/project-thread-16fiig]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  trial-old-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7.0.0

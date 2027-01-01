@@ -1,0 +1,18 @@
+name: Trial release
+on:
+  push:
+    branches: [claude/project-thread-16fiig]
+permissions:
+  contents: read
+concurrency: trial-release
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - run: echo "the real one deploys here"
