@@ -3,6 +3,8 @@ name: Metrics
 on:
   push:
     branches: [main]
+    # No run if a merge changed nothing else: text can't make the app slower or bigger
+    paths-ignore: ["**.md"]
 
 permissions: {}
 
