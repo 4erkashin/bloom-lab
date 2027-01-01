@@ -34,14 +34,44 @@ Run the commands below inside the repo:
 
 3. The command prints nothing, even if the workflow fails later.
    Check that the pull request is there.
-4. Turn on auto-merge with squash, so the owner's approval merges it.
+4. Turn on auto-merge, so the owner's approval merges it.
    Skip this in a stack, where GitHub doesn't allow it.
+
+   ```sh
+   gh api -X PUT repos/{owner}/{repo}/pulls/1/ccr/auto_merge -f merge_method=squash
+   ```
+
+   Addresses with `ccr` exist only in cloud threads.
+
+## Describe
+
+The owner skips walls of text, so the shorter the better:
+
+```markdown
+Closes #1.
+
+What changes and why, in one or two sentences.
+
+**Key interfaces:** what other code or people use that is new or different, by name.
+
+**Can it be undone?** Yes or no, and how.
+
+**What could it break?** The worst that could realistically happen.
+```
+
+Leave out a line that has nothing to say, except the last two.
+Show the key interfaces as a short code block if that says it faster.
+The answers from the research stay in the issue, so link it and don't repeat them.
+What you tried goes into the evidence, which GitHub shows folded.
 
 ## Stack
 
-Use GitHub's own stacks, listed from the bottom up:
+Use GitHub's own stacks, listed from the bottom up.
+GitHub refuses a pull request that still has auto-merge, so turn that off first
+and tell the owner that their approval alone no longer merges it.
 
 ```sh
+gh api -X DELETE repos/{owner}/{repo}/pulls/1/ccr/auto_merge
 gh api -X POST repos/{owner}/{repo}/stacks --input - <<< '{"pull_requests":[1,2]}'
 gh api -X POST repos/{owner}/{repo}/stacks/STACK/add --input - <<< '{"pull_requests":[3]}'
 ```
@@ -59,9 +89,9 @@ Then check that each one lists only the files it should touch.
 
 ## Preview
 
-To let someone try a change, add the label `preview`.
-In a stack, only the top pull request gets it,
-so move the label when the stack grows.
+Add the label `preview` only when the owner asks for it.
+They may also add it themselves.
+In a stack, the top pull request shows everything below it too.
 
 ```sh
 gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
@@ -91,10 +121,24 @@ To go back, add a new tag to an older commit that already has this workflow.
 
 Add a tag only when the owner asks for a release.
 
-## Update
+## Fix what a review found
 
-A push that changes any line removes an approval.
-Look at the reviews right before pushing.
+Leave a reviewed pull request as it is,
+so its comments stay next to the lines they are about.
+This also goes for Claude's automatic review.
+
+1. Open the fix as a new pull request on top of the stack.
+   On top of a single pull request, it makes a stack of two.
+   If the reviewed one is already merged, start from `main`.
+2. Answer the comment with a link to the fix.
+   If you don't fix it, answer why.
+3. Leave the conversation open.
+   Only the owner resolves it, and until then GitHub blocks the merge.
+
+Push to a reviewed pull request only if it can't be merged otherwise,
+for example because CI fails.
+Look at the reviews right before,
+because a push that changes any line removes an approval.
 
 ## Answer
 
