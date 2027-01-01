@@ -30,3 +30,4 @@
 {"commit":"20aacf900898d6f57996c6db7c4f5ba588af2840","title":"Ignore deleted branches and repeated runs when locking actions (#174)","linesOfCode":777,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.519,"lint":0.56,"formatCheck":0.104,"build":3.579}}
 {"commit":"d38878d4fb7285dda62648d59283508813d97685","title":"Update actions/download-artifact action to v8.0.2 (#176)","linesOfCode":777,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.493,"lint":0.589,"formatCheck":0.096,"build":3.411}}
 {"commit":"d776d5ef6dc53953b5d66c62c08eaab5bc0994fb","title":"Say where the time limit comes from and when a re-run is too late (#182)","linesOfCode":765,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.515,"lint":0.615,"formatCheck":0.1,"build":3.453}}
+{"commit":"c8fc1f1e0614d5bf234194af78d2c7b286287cd3","title":"Trial 1: packages can't be installed"}
