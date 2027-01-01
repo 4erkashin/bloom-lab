@@ -6,7 +6,10 @@ on:
 
 permissions: {}
 
-concurrency: metrics
+# One run per merge, and each waits for its turn: without `max`, a third run cancels the second
+concurrency:
+  group: metrics
+  queue: max
 
 env:
   BRANCH: metrics-history
@@ -23,16 +26,14 @@ jobs:
       - uses: pnpm/setup@v3.2.0
       - run: git show "origin/$BRANCH:history.jsonl" > history.jsonl
       - run: pnpm measure
-        timeout-minutes: 45
+        timeout-minutes: 5
       - uses: actions/upload-artifact@v7.0.2
-        if: ${{ !cancelled() }}
         with:
           name: history
           path: history.jsonl
 
   save:
     needs: measure
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
