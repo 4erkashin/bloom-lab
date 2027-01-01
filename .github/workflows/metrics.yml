@@ -2,17 +2,17 @@ name: Metrics
 
 on:
   push:
-    branches: [main]
+    branches: [claude/project-thread-4a6vkl-trial]
 
 permissions: {}
 
 # One run per merge, and each waits for its turn: without `max`, a third run cancels the second
 concurrency:
-  group: metrics
+  group: metrics-trial
   queue: max
 
 env:
-  BRANCH: metrics-history
+  BRANCH: claude/project-thread-4a6vkl-trial-history
 
 jobs:
   measure:
@@ -30,6 +30,7 @@ jobs:
       # One commit took 28 to 44 s in nine runs
       - id: measure
         run: |
+          if [[ "$(git log -1 --format=%s)" == *chance* && "$GITHUB_RUN_ATTEMPT" == 1 ]]; then exit 1; fi
           pnpm measure
           echo "measured_commit=$(cat measured-commit.json)" >> "$GITHUB_OUTPUT"
         timeout-minutes: 5
