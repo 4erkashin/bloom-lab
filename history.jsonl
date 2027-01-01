@@ -32,4 +32,4 @@
 {"commit":"d776d5ef6dc53953b5d66c62c08eaab5bc0994fb","title":"Say where the time limit comes from and when a re-run is too late (#182)","linesOfCode":765,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.515,"lint":0.615,"formatCheck":0.1,"build":3.453}}
 {"commit":"c8fc1f1e0614d5bf234194af78d2c7b286287cd3","title":"Trial 1: packages can't be installed"}
 {"commit":"734c97474b4ba0fbb9e7e218006b78f76c65694b","title":"Trial 2: fails by chance, once","linesOfCode":767,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.508,"lint":0.566,"formatCheck":0.094,"build":3.475}}
-{"commit":"f72297845c5322294a6c9f3d2befd4d3e2984d01","title":"Trial 4: cancelled by hand"}
+{"commit":"7aca4a5f47a7d710a0220e3b6e68a0144883227a","title":"Trial 3: works","linesOfCode":767,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.508,"lint":0.612,"formatCheck":0.097,"build":3.539}}
