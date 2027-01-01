@@ -1,7 +1,7 @@
 import * as stylex from "@stylexjs/stylex";
 
-import { MeasuredCommitsTable } from "./measured-commits-table";
-import { parseMeasuredCommits } from "./measuring/measured-commits";
+import { HistoryTable } from "./history-table";
+import { isMeasured, parseHistory } from "./measuring/measured-commits";
 import { MetricCard } from "./metric-card";
 import { metrics } from "./metrics";
 import { pageStyles } from "./page-styles";
@@ -14,23 +14,24 @@ const styles = stylex.create({
   },
 });
 
-const measuredCommitsUrl =
+const historyUrl =
   "https://raw.githubusercontent.com/4erkashin/bloom-lab/metrics-history/history.jsonl";
 
-async function fetchMeasuredCommits() {
-  const response = await fetch(measuredCommitsUrl, {
+async function fetchHistory() {
+  const response = await fetch(historyUrl, {
     cache: "no-store",
     signal: AbortSignal.timeout(5_000),
   });
   if (!response.ok) {
-    throw new Error(`${measuredCommitsUrl} answered ${response.status}`);
+    throw new Error(`${historyUrl} answered ${response.status}`);
   }
 
-  return parseMeasuredCommits(await response.text());
+  return parseHistory(await response.text());
 }
 
 export async function MetricsPage() {
-  const measuredCommits = await fetchMeasuredCommits();
+  const history = await fetchHistory();
+  const measuredCommits = history.filter(isMeasured);
   const baseline = measuredCommits[0];
   const newest = measuredCommits.at(-1);
   if (!baseline || !newest) {
@@ -58,10 +59,7 @@ export async function MetricsPage() {
         ))}
       </div>
 
-      <MeasuredCommitsTable
-        measuredCommits={measuredCommits}
-        metrics={metrics}
-      />
+      <HistoryTable history={history} metrics={metrics} />
     </main>
   );
 }

@@ -2,7 +2,11 @@ import * as stylex from "@stylexjs/stylex";
 
 import { colors } from "@/shared/colors.stylex";
 
-import type { MeasuredCommit } from "./measuring/measured-commits";
+import { isMeasured } from "./measuring/measured-commits";
+import type {
+  MeasuredCommit,
+  UnmeasuredCommit,
+} from "./measuring/measured-commits";
 import type { Metric } from "./metrics";
 
 const styles = stylex.create({
@@ -19,7 +23,7 @@ const styles = stylex.create({
     color: colors.quietText,
     fontWeight: "normal",
   },
-  measuredCommit: {
+  change: {
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: colors.border,
@@ -30,13 +34,16 @@ const styles = stylex.create({
   value: {
     padding: "0.25rem 0 0.75rem",
   },
+  unmeasured: {
+    color: colors.quietText,
+  },
 });
 
-export function MeasuredCommitsTable({
-  measuredCommits,
+export function HistoryTable({
+  history,
   metrics,
 }: {
-  measuredCommits: MeasuredCommit[];
+  history: (MeasuredCommit | UnmeasuredCommit)[];
   metrics: Metric[];
 }) {
   return (
@@ -56,26 +63,32 @@ export function MeasuredCommitsTable({
             ))}
           </tr>
         </thead>
-        {[...measuredCommits].reverse().map((measuredCommit) => (
-          <tbody
-            key={measuredCommit.commit}
-            {...stylex.props(styles.measuredCommit)}
-          >
+        {[...history].reverse().map((commit) => (
+          <tbody key={commit.commit} {...stylex.props(styles.change)}>
             <tr>
               <th
                 colSpan={metrics.length}
                 scope="rowgroup"
                 {...stylex.props(styles.title)}
               >
-                {measuredCommit.title}
+                {commit.title}
               </th>
             </tr>
             <tr>
-              {metrics.map((metric) => (
-                <td key={metric.name} {...stylex.props(styles.value)}>
-                  {metric.format(metric.getValue(measuredCommit))}
+              {isMeasured(commit) ? (
+                metrics.map((metric) => (
+                  <td key={metric.name} {...stylex.props(styles.value)}>
+                    {metric.format(metric.getValue(commit))}
+                  </td>
+                ))
+              ) : (
+                <td
+                  colSpan={metrics.length}
+                  {...stylex.props(styles.value, styles.unmeasured)}
+                >
+                  Couldn’t be measured
                 </td>
-              ))}
+              )}
             </tr>
           </tbody>
         ))}
