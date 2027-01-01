@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      measured_commit: ${{ steps.measure.outputs.measured_commit }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -28,35 +30,48 @@ jobs:
       - uses: pnpm/setup@v3.2.0
       - run: git show "origin/$BRANCH:history.jsonl" > history.jsonl
       # One commit took 28 to 44 s in nine runs
-      - run: pnpm measure
+      - id: measure
+        run: |
+          pnpm measure
+          echo "measured_commit=$(cat measured-commit.json)" >> "$GITHUB_OUTPUT"
         timeout-minutes: 5
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: history
-          path: history.jsonl
 
   save:
     needs: measure
+    # Every merge gets its line, also when measuring it failed or was cancelled
+    if: always()
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ env.BRANCH }}
-      - uses: actions/download-artifact@v8.0.2
-        with:
-          name: history
-      - name: Save the new lines
+          fetch-depth: 0
+      # Installs nothing, because that can be the very thing that failed
+      - name: Save this commit's line
         run: |
-          removed_lines=$(git diff --numstat | cut -f 2)
-          if (( removed_lines > 0 )); then
-            echo "::error::The history changed after this run measured. Re-run all jobs, unless a newer commit is measured by now: then this one can't be added anymore, see https://github.com/$GITHUB_REPOSITORY/issues/180"
-            exit 1
-          fi
+          git switch "$BRANCH"
+
+          # If a commit has several lines, the last one counts:
+          # new numbers replace an older line, and "couldn't be measured" replaces nothing
+          {
+            title=$(git log -1 --format=%s "$GITHUB_SHA")
+            jq --null-input --arg title "$title" '{ commit: env.GITHUB_SHA, $title }'
+            cat history.jsonl
+            echo "$MEASURED_COMMIT"
+          } > "$RUNNER_TEMP/lines.jsonl"
+
+          # In the order of main, because a re-run can come after newer commits
+          git rev-list --reverse "origin/$GITHUB_REF_NAME" > "$RUNNER_TEMP/commits.txt"
+          jq --null-input --raw-input --compact-output --slurpfile lines "$RUNNER_TEMP/lines.jsonl" \
+            '($lines | INDEX(.commit)) as $line_of | inputs | $line_of[.] // empty' \
+            "$RUNNER_TEMP/commits.txt" > history.jsonl
+
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit --all --message "Measure $GITHUB_SHA"
             git push
           fi
+        env:
+          MEASURED_COMMIT: ${{ needs.measure.outputs.measured_commit }}
