@@ -8,25 +8,6 @@ permissions:
   contents: read
 
 jobs:
-  hyperfine:
-    strategy:
-      matrix:
-        machine: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: pnpm/setup@v3.2.0
-      - run: cargo install hyperfine@2.0.0 --locked
-      - run: pnpm install --frozen-lockfile
-      - run: node trial/compare.ts e262ce9a7cfe5daf5d4c648d921d45251d12b858 d38878d4fb7285dda62648d59283508813d97685 ${{ matrix.machine }}
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: compare-${{ matrix.machine }}
-          path: compare-*.json
-
   lighthouse:
     strategy:
       matrix:
@@ -36,75 +17,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: pnpm/setup@v3.2.0
-      - run: pnpm install --frozen-lockfile && pnpm build
+      # The trial script would fail the type check of the build
+      - run: rm trial/compare.ts && pnpm install --frozen-lockfile && pnpm build
       - run: npx --yes @lhci/cli@0.18.0 autorun --config=trial/lighthouserc.json
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: lighthouse-${{ matrix.machine }}
           path: lighthouse-reports
-
-  history:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Get the action as plain files, so it needs no entry in actions.lock
-        run: |
-          git clone --quiet --depth 1 --branch v1 https://github.com/benchmark-action/github-action-benchmark gab
-          git -C gab log -1 --format=%H
-          git show origin/metrics-history:history.jsonl > history.jsonl
-          git config --global user.name trial
-          git config --global user.email trial@example.com
-          git branch gh-pages "$(git commit-tree "$(git mktree < /dev/null)" -m empty)"
-          for pr in 137 141 138 152; do
-            grep "(#$pr)" history.jsonl | jq '[{name:"Build",unit:"s",value:.seconds.build},{name:"Lint",unit:"s",value:.seconds.lint},{name:"Browser JS",unit:"bytes",value:.javaScriptDownloadBytes}]' > "$pr.json"
-            echo "C$pr=$(grep "(#$pr)" history.jsonl | jq -r .commit)" >> "$GITHUB_ENV"
-          done
-      - uses: ./gab
-        with:
-          tool: customSmallerIsBetter
-          output-file-path: 137.json
-          benchmark-commit: ${{ env.C137 }}
-          github-token: ${{ github.token }}
-          skip-fetch-gh-pages: true
-          summary-always: true
-          alert-threshold: "110%"
-      - uses: ./gab
-        with:
-          tool: customSmallerIsBetter
-          output-file-path: 141.json
-          benchmark-commit: ${{ env.C141 }}
-          github-token: ${{ github.token }}
-          skip-fetch-gh-pages: true
-          summary-always: true
-          alert-threshold: "110%"
-      - name: A late one, which belongs between the two
-        uses: ./gab
-        with:
-          tool: customSmallerIsBetter
-          output-file-path: 138.json
-          benchmark-commit: ${{ env.C138 }}
-          github-token: ${{ github.token }}
-          skip-fetch-gh-pages: true
-          summary-always: true
-          alert-threshold: "110%"
-      - name: The build got 18% slower here
-        id: slower
-        continue-on-error: true
-        uses: ./gab
-        with:
-          tool: customSmallerIsBetter
-          output-file-path: 152.json
-          benchmark-commit: ${{ env.C152 }}
-          github-token: ${{ github.token }}
-          skip-fetch-gh-pages: true
-          summary-always: true
-          fail-on-alert: true
-          alert-threshold: "110%"
-      - run: echo "${{ steps.slower.outcome }}" && git worktree add pages gh-pages && ls -R pages | head
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          name: pages
-          path: pages/dev
