@@ -21,6 +21,10 @@ workflows:
     '.github/workflows/preview.yml': []
     '.github/workflows/release.yml':
         - 'actions/checkout@v7.0.1'
+    '.github/workflows/trial.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'actions/upload-artifact@v7.0.2'
+        - 'pnpm/setup@v3.2.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
