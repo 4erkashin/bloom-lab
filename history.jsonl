@@ -19,3 +19,4 @@
 {"commit":"ef1d5d1b9056c9d15ef0d0219d2505d51739a439","title":"Keep attribution lines out of commits and pull requests (#155)","linesOfCode":777,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.52,"lint":0.547,"formatCheck":0.097,"build":3.606}}
 {"commit":"24962bfbfad7e8d7931bf1394e5e4e28e58cc009","title":"Run oxlint once in pnpm fix (#158)","linesOfCode":777,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.517,"lint":0.571,"formatCheck":0.101,"build":3.579}}
 {"commit":"9d347fd1c5e108decb31c11687294b55cdc1392d","title":"Delete previews with a trigger GitHub allows here (#160)","linesOfCode":777,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.508,"lint":0.596,"formatCheck":0.093,"build":3.61}}
+{"commit":"b0d1074908145e7e3788faf5bd766018139fab35","title":"Match the research skill to how we research (#163)","linesOfCode":777,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.513,"lint":0.563,"formatCheck":0.1,"build":3.55}}
