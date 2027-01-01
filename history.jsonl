@@ -33,5 +33,5 @@
 {"commit":"c8fc1f1e0614d5bf234194af78d2c7b286287cd3","title":"Trial 1: packages can't be installed"}
 {"commit":"734c97474b4ba0fbb9e7e218006b78f76c65694b","title":"Trial 2: fails by chance, once","linesOfCode":767,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.508,"lint":0.566,"formatCheck":0.094,"build":3.475}}
 {"commit":"7aca4a5f47a7d710a0220e3b6e68a0144883227a","title":"Trial 3: works","linesOfCode":767,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.508,"lint":0.612,"formatCheck":0.097,"build":3.539}}
-{"commit":"2bd6a76c9eaece028becdb7c69ada89b5251a22d","title":"Trial 5: fails by chance, once"}
+{"commit":"2bd6a76c9eaece028becdb7c69ada89b5251a22d","title":"Trial 5: fails by chance, once","linesOfCode":767,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.518,"lint":0.577,"formatCheck":0.098,"build":3.534}}
 {"commit":"60b8d3f700de253bf51e8e171c4efacff6dce5f9","title":"Trial 6: works","linesOfCode":767,"javaScriptDownloadBytes":136779,"seconds":{"typeCheck":0.523,"lint":0.591,"formatCheck":0.102,"build":3.651}}
