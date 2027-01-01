@@ -60,11 +60,15 @@ jobs:
             echo "$MEASURED_COMMIT"
           } > "$RUNNER_TEMP/lines.jsonl"
 
-          # In the order of main, because a re-run can come after newer commits
-          git rev-list --reverse "origin/$GITHUB_REF_NAME" > "$RUNNER_TEMP/commits.txt"
-          jq --null-input --raw-input --compact-output --slurpfile lines "$RUNNER_TEMP/lines.jsonl" \
-            '($lines | INDEX(.commit)) as $line_of | inputs | $line_of[.] // empty' \
-            "$RUNNER_TEMP/commits.txt" > history.jsonl
+          # A re-run can come after newer commits, so the lines are put in the order of main.
+          # The checkout's own `origin/main` ends at this commit, so get the real one.
+          git fetch origin "$GITHUB_REF_NAME"
+          git rev-list --reverse FETCH_HEAD > "$RUNNER_TEMP/main.txt"
+          jq --slurp --compact-output --rawfile main "$RUNNER_TEMP/main.txt" '
+            ($main | split("\n")) as $main
+            | group_by(.commit) | map(last)
+            | sort_by(.commit as $commit | $main | index($commit))[]
+          ' "$RUNNER_TEMP/lines.jsonl" > history.jsonl
 
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
