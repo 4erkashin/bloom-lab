@@ -10,6 +10,7 @@ permissions:
 jobs:
   # Only `run:` steps: with an action of its own, this job couldn't start when that action is the one to fix.
   locked-actions:
+    if: github.event.deleted == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
