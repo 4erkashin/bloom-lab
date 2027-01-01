@@ -63,8 +63,7 @@ Leave out a line that has nothing to say, except the last two.
 While more of the issue is still to come, say `Part of #1`,
 because merging one with `Closes` closes the issue.
 A review fix says `Closes #1` if any pull request below it does.
-The workflow then changes that one to `Part of #1, finished by #2`,
-and another one changes it back if the fix is closed without a merge.
+A workflow keeps the issue open until all of them are merged.
 Don't edit a description, because that adds an attribution line.
 Show the key interfaces as a short code block if that says it faster.
 The answers from the research stay in the issue, so link it and don't repeat them.

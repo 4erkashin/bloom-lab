@@ -1,0 +1,45 @@
+name: Keep issue open
+
+# GitHub closes an issue at the first merge that says `Closes #1`.
+# This keeps it open until every pull request that says so is merged or closed.
+on:
+  pull_request:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  keep-open:
+    if: "!github.event.pull_request.head.repo.fork"
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Match each issue to its open pull requests
+        run: |
+          list_unfinished() {
+            gh api --paginate "repos/$GH_REPO/pulls?state=open&per_page=100" \
+              --jq ".[] | select(.body // \"\" | test(\"(^|\\n)Closes #$1\\\\b\")) | .number"
+          }
+          set_state() {
+            gh api -X PATCH "repos/$GH_REPO/issues/$1" -f state="$2" --jq '"#\(.number) is \(.state)"'
+          }
+
+          for issue in $(sed -nE 's/^Closes #([0-9]+).*/\1/p' <<< "$DESCRIPTION"); do
+            unfinished=$(list_unfinished "$issue")
+            if [[ "$MERGED" == true && -n "$unfinished" ]]; then
+              set_state "$issue" open
+              # The last one may have been merged in the meantime
+              [[ -n "$(list_unfinished "$issue")" ]] || set_state "$issue" closed
+            elif [[ "$MERGED" == false && -z "$unfinished" ]]; then
+              reopened_by=$(gh api --paginate "repos/$GH_REPO/issues/$issue/events?per_page=100" \
+                --jq '.[] | select(.event == "reopened") | .actor.login' | tail -n 1)
+              [[ "$reopened_by" != "github-actions[bot]" ]] || set_state "$issue" closed
+            fi
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          DESCRIPTION: ${{ github.event.pull_request.body }}
