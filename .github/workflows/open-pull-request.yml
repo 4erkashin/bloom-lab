@@ -54,10 +54,7 @@ jobs:
           CHECKED_COMMIT: ${{ inputs.checked_commit }}
           EVIDENCE: ${{ inputs.evidence }}
 
-      - id: open
-        run: |
-          url=$(gh pr create --head "$BRANCH" --base "$ONTO" --title "$TITLE" --body "$DESCRIPTION" --reviewer "$GITHUB_REPOSITORY_OWNER")
-          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+      - run: gh pr create --head "$BRANCH" --base "$ONTO" --title "$TITLE" --body "$DESCRIPTION" --reviewer "$GITHUB_REPOSITORY_OWNER"
         env:
           GH_TOKEN: ${{ steps.agent.outputs.token }}
           GH_REPO: ${{ github.repository }}
@@ -74,24 +71,3 @@ jobs:
             ${{ inputs.evidence }}
 
             </details>
-
-      # Merging a lower one would otherwise close the issue before the rest is merged.
-      # hand-back-closes.yml reads "finished by" and undoes this.
-      - name: Let only the topmost pull request close the issue
-        run: |
-          issues=$(sed -nE 's/^Closes #([0-9]+).*/\1/p' <<< "$DESCRIPTION" | paste -sd '|')
-          branch=$ONTO
-          while [[ -n "$issues" && "$branch" != main ]]; do
-            lower=$(gh pr list --head "$branch" --json number,body,baseRefName --jq '.[0] // empty')
-            [[ -n "$lower" ]] || break
-            jq -r .body <<< "$lower" > old.md
-            sed -E "s/^Closes #($issues)\b/Part of #\1, finished by #$NEW/" old.md > new.md
-            cmp -s old.md new.md || gh api -X PATCH "repos/$GH_REPO/pulls/$(jq .number <<< "$lower")" -F body=@new.md --jq .html_url
-            branch=$(jq -r .baseRefName <<< "$lower")
-          done
-        env:
-          GH_TOKEN: ${{ steps.agent.outputs.token }}
-          GH_REPO: ${{ github.repository }}
-          ONTO: ${{ inputs.onto }}
-          NEW: ${{ steps.open.outputs.number }}
-          DESCRIPTION: ${{ inputs.description }}
