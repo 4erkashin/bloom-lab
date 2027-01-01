@@ -60,11 +60,11 @@ What changes and why, in one or two sentences.
 ```
 
 Leave out a line that has nothing to say, except the last two.
-In a stack, only the topmost pull request for an issue says `Closes #1`.
-The ones below say `Part of #1`,
-because merging one with `Closes` closes the issue too early.
-When another goes on top, for example a review fix, move `Closes` there.
-Editing a description keeps the approval.
+While more of the issue is still to come, say `Part of #1`,
+because merging one with `Closes` closes the issue.
+A review fix says `Closes #1` if the pull request it fixes does.
+The workflow then changes that one to `Part of #1` by itself.
+Don't edit a description, because that adds an attribution line.
 Show the key interfaces as a short code block if that says it faster.
 The answers from the research stay in the issue, so link it and don't repeat them.
 What you tried goes into the evidence, which GitHub shows folded.
