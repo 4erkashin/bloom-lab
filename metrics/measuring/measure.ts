@@ -27,7 +27,7 @@ if (!baseline || !newest) {
 const commit = getCheckedOutCommit();
 if (!isCheckedOutCommitAfter(newest.commit)) {
   throw new Error(
-    `${commit.summary()} isn't newer than the last measured commit: ${newest.title}`,
+    `${commit.summary()} isn't newer than the newest measured commit: ${newest.title}`,
   );
 }
 
