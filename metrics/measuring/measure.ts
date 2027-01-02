@@ -1,7 +1,8 @@
 import { rmSync } from "node:fs";
 
 import { getCheckedOutCommit, getCommit } from "./commits.ts";
-import { readBaseline, writeMeasuredCommit } from "./files.ts";
+import { readBaseline } from "./history-file.ts";
+import { writeMeasuredCommit } from "./measured-commit-file.ts";
 import {
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,

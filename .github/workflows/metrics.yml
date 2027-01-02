@@ -68,7 +68,7 @@ jobs:
           jq --slurp --compact-output --rawfile main "$RUNNER_TEMP/main.txt" '
             ($main | split("\n")) as $main
             | group_by(.commit) | map(last)
-            | sort_by(.commit as $commit | $main | index($commit))[]
+            | sort_by(.commit as $commit | $main | index($commit) // error("\($commit) is not on main"))[]
           ' "$RUNNER_TEMP/lines.jsonl" > history.jsonl
 
           if ! git diff --quiet; then
