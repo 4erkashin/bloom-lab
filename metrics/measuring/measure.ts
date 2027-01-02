@@ -1,14 +1,7 @@
 import { rmSync } from "node:fs";
 
-import {
-  getCheckedOutCommit,
-  getCommit,
-  isCheckedOutCommitAfter,
-} from "./commits.ts";
-import {
-  appendMeasuredCommit,
-  readMeasuredCommits,
-} from "./measured-commits-file.ts";
+import { getCheckedOutCommit, getCommit } from "./commits.ts";
+import { readBaseline, writeMeasuredCommit } from "./files.ts";
 import {
   countJavaScriptDownloadBytesAfterBuild,
   countLinesOfCode,
@@ -16,20 +9,9 @@ import {
 } from "./measurements.ts";
 import { copyProjectAt, installPackages } from "./project-copy.ts";
 
-const measuredCommits = readMeasuredCommits();
-const baseline = measuredCommits[0];
-const newest = measuredCommits.at(-1);
-if (!baseline || !newest) {
-  throw new Error("The measured commits need a baseline on the first line");
-}
-
+const baseline = readBaseline();
 // A merged stack is one change, so only its last commit is measured
 const commit = getCheckedOutCommit();
-if (!isCheckedOutCommitAfter(newest.commit)) {
-  throw new Error(
-    `${commit.summary()} isn't newer than the newest measured commit: ${newest.title}`,
-  );
-}
 
 const { seconds: baselineSeconds } = baseline;
 const baselineFolder = await copyProjectAt(getCommit(baseline.commit));
@@ -51,7 +33,7 @@ try {
     build: measureCommand("pnpm build", baselineSeconds.build),
   };
 
-  appendMeasuredCommit({
+  writeMeasuredCommit({
     commit: commit.id(),
     title: commit.summary() ?? "",
     linesOfCode: countLinesOfCode(folder),
